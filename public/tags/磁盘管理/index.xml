@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>磁盘管理 on 我的 Hugo 博客</title><link>https://example.com/tags/%E7%A3%81%E7%9B%98%E7%AE%A1%E7%90%86/</link><description>Recent content in 磁盘管理 on 我的 Hugo 博客</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Fri, 26 Jun 2026 15:41:26 +0800</lastBuildDate><atom:link href="https://example.com/tags/%E7%A3%81%E7%9B%98%E7%AE%A1%E7%90%86/index.xml" rel="self" type="application/rss+xml"/><item><title>Linux 磁盘分区、格式化、目录挂载</title><link>https://example.com/posts/linux-disk-partition-mount/</link><pubDate>Fri, 26 Jun 2026 15:41:26 +0800</pubDate><guid>https://example.com/posts/linux-disk-partition-mount/</guid><description>&lt;p&gt;实验环境: Citrix虚拟化, RHEL6.4系统环境
+本文目的: 熟悉Linux的基本磁盘分区、格式化、目录挂载。&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;a href="https://www.cnblogs.com/jyzhao/p/4778657.html#1"&gt;显示当前主机目录&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.cnblogs.com/jyzhao/p/4778657.html#2"&gt;磁盘分区&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.cnblogs.com/jyzhao/p/4778657.html#3"&gt;磁盘格式化&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.cnblogs.com/jyzhao/p/4778657.html#4"&gt;挂载目录&lt;/a&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h1 id="1-显示当前主机目录"&gt;1. 显示当前主机目录&lt;/h1&gt;
+&lt;p&gt;命令&lt;code&gt;df -h&lt;/code&gt;&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#f92672"&gt;[&lt;/span&gt;root@localhost ~&lt;span style="color:#f92672"&gt;]&lt;/span&gt;&lt;span style="color:#75715e"&gt;# df -h&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;Filesystem Size Used Avail Use% Mounted on
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;/dev/mapper/VolGroup-lv_root
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; 26G 2.9G 22G 13% /
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;tmpfs 1.9G &lt;span style="color:#ae81ff"&gt;0&lt;/span&gt; 1.9G 0% /dev/shm
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;/dev/xvda1 485M 32M 428M 7% /boot
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h1 id="2-磁盘分区"&gt;2. 磁盘分区&lt;/h1&gt;
+&lt;h2 id="21-显示机器当前的磁盘"&gt;2.1 显示机器当前的磁盘:&lt;/h2&gt;
+&lt;p&gt;命令&lt;code&gt;fdisk -l&lt;/code&gt;&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-python" data-lang="python"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;[root&lt;span style="color:#a6e22e"&gt;@localhost&lt;/span&gt; &lt;span style="color:#f92672"&gt;~&lt;/span&gt;]&lt;span style="color:#75715e"&gt;# fdisk -l /dev/xvdb &lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;Disk &lt;span style="color:#f92672"&gt;/&lt;/span&gt;dev&lt;span style="color:#f92672"&gt;/&lt;/span&gt;xvdb: &lt;span style="color:#ae81ff"&gt;53.7&lt;/span&gt; GB, &lt;span style="color:#ae81ff"&gt;53687091200&lt;/span&gt; bytes
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#ae81ff"&gt;255&lt;/span&gt; heads, &lt;span style="color:#ae81ff"&gt;63&lt;/span&gt; sectors&lt;span style="color:#f92672"&gt;/&lt;/span&gt;track, &lt;span style="color:#ae81ff"&gt;6527&lt;/span&gt; cylinders
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;Units &lt;span style="color:#f92672"&gt;=&lt;/span&gt; cylinders of &lt;span style="color:#ae81ff"&gt;16065&lt;/span&gt; &lt;span style="color:#f92672"&gt;*&lt;/span&gt; &lt;span style="color:#ae81ff"&gt;512&lt;/span&gt; &lt;span style="color:#f92672"&gt;=&lt;/span&gt; &lt;span style="color:#ae81ff"&gt;8225280&lt;/span&gt; bytes
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;Sector size (logical&lt;span style="color:#f92672"&gt;/&lt;/span&gt;physical): &lt;span style="color:#ae81ff"&gt;512&lt;/span&gt; bytes &lt;span style="color:#f92672"&gt;/&lt;/span&gt; &lt;span style="color:#ae81ff"&gt;512&lt;/span&gt; bytes
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;I&lt;span style="color:#f92672"&gt;/&lt;/span&gt;O size (minimum&lt;span style="color:#f92672"&gt;/&lt;/span&gt;optimal): &lt;span style="color:#ae81ff"&gt;512&lt;/span&gt; bytes &lt;span style="color:#f92672"&gt;/&lt;/span&gt; &lt;span style="color:#ae81ff"&gt;512&lt;/span&gt; bytes
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;Disk identifier: &lt;span style="color:#ae81ff"&gt;0x00000000&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;注:这里知道新增磁盘为/dev/xvdb,就直接指定了,缩减显示篇幅。&lt;/p&gt;</description></item></channel></rss>

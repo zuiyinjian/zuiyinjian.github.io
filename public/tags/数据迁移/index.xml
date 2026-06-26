@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>数据迁移 on 我的 Hugo 博客</title><link>https://example.com/tags/%E6%95%B0%E6%8D%AE%E8%BF%81%E7%A7%BB/</link><description>Recent content in 数据迁移 on 我的 Hugo 博客</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Fri, 26 Jun 2026 15:41:26 +0800</lastBuildDate><atom:link href="https://example.com/tags/%E6%95%B0%E6%8D%AE%E8%BF%81%E7%A7%BB/index.xml" rel="self" type="application/rss+xml"/><item><title>玩客云 Docker 及 Gitea 数据迁移到外置硬盘完整记录</title><link>https://example.com/posts/onecloud-docker-gitea-migration/</link><pubDate>Fri, 26 Jun 2026 15:41:26 +0800</pubDate><guid>https://example.com/posts/onecloud-docker-gitea-migration/</guid><description>&lt;h2 id="一环境信息"&gt;一、环境信息&lt;/h2&gt;
+&lt;table&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th style="text-align: left"&gt;项目&lt;/th&gt;
+					&lt;th style="text-align: left"&gt;详情&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td style="text-align: left"&gt;设备&lt;/td&gt;
+					&lt;td style="text-align: left"&gt;玩客云 (OneCloud)&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style="text-align: left"&gt;操作系统&lt;/td&gt;
+					&lt;td style="text-align: left"&gt;Armbian / Debian&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style="text-align: left"&gt;外置硬盘挂载点&lt;/td&gt;
+					&lt;td style="text-align: left"&gt;&lt;code&gt;/media/laosong&lt;/code&gt;&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style="text-align: left"&gt;硬盘格式&lt;/td&gt;
+					&lt;td style="text-align: left"&gt;ext4&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style="text-align: left"&gt;面板工具&lt;/td&gt;
+					&lt;td style="text-align: left"&gt;1Panel&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style="text-align: left"&gt;迁移日期&lt;/td&gt;
+					&lt;td style="text-align: left"&gt;2026-06-23&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;hr&gt;
+&lt;h2 id="二迁移前磁盘状态"&gt;二、迁移前磁盘状态&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;root@onecloud:~# lsblk
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;NAME MAJ:MIN RM SIZE RO TYPE MOUNTPOINTS
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;sda 8:0 &lt;span style="color:#ae81ff"&gt;0&lt;/span&gt; 465.8G &lt;span style="color:#ae81ff"&gt;0&lt;/span&gt; disk
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;├─sda1 8:1 &lt;span style="color:#ae81ff"&gt;0&lt;/span&gt; 200M &lt;span style="color:#ae81ff"&gt;0&lt;/span&gt; part
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;└─sda2 8:2 &lt;span style="color:#ae81ff"&gt;0&lt;/span&gt; 465.6G &lt;span style="color:#ae81ff"&gt;0&lt;/span&gt; part
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;mmcblk1 179:0 &lt;span style="color:#ae81ff"&gt;0&lt;/span&gt; 7.3G &lt;span style="color:#ae81ff"&gt;0&lt;/span&gt; disk
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;├─mmcblk1p1 179:1 &lt;span style="color:#ae81ff"&gt;0&lt;/span&gt; 256M &lt;span style="color:#ae81ff"&gt;0&lt;/span&gt; part /boot
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;└─mmcblk1p2 179:2 &lt;span style="color:#ae81ff"&gt;0&lt;/span&gt; 7G &lt;span style="color:#ae81ff"&gt;0&lt;/span&gt; part /var/log.hdd
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; /
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;root@onecloud:~# blkid /dev/sda1
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;/dev/sda1: UUID&lt;span style="color:#f92672"&gt;=&lt;/span&gt;&lt;span style="color:#e6db74"&gt;&amp;#34;43823741-6590-4f7d-b1e4-527a3c7019e2&amp;#34;&lt;/span&gt; BLOCK_SIZE&lt;span style="color:#f92672"&gt;=&lt;/span&gt;&lt;span style="color:#e6db74"&gt;&amp;#34;4096&amp;#34;&lt;/span&gt; TYPE&lt;span style="color:#f92672"&gt;=&lt;/span&gt;&lt;span style="color:#e6db74"&gt;&amp;#34;ext4&amp;#34;&lt;/span&gt; PARTUUID&lt;span style="color:#f92672"&gt;=&lt;/span&gt;&lt;span style="color:#e6db74"&gt;&amp;#34;43955ec2-925c-8344-8fd3-255c24e86c15&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;hr&gt;
+&lt;h2 id="三硬盘格式化与开机自动挂载"&gt;三、硬盘格式化与开机自动挂载&lt;/h2&gt;
+&lt;h3 id="31-重新分区清除旧分区表"&gt;3.1 重新分区（清除旧分区表）&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;sudo fdisk /dev/sda
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;交互操作步骤：&lt;/p&gt;</description></item></channel></rss>
