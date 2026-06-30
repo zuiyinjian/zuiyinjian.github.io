@@ -34,7 +34,13 @@ sudo cp -a /opt /media/laosong/opt
 # 或使用 rsync（支持断点续传，推荐）
 sudo rsync -av /opt/ /media/laosong/opt/
 &lt;/code&gt;&lt;/pre&gt;&lt;h3 id="33-验证复制完整性"&gt;3.3 验证复制完整性&lt;/h3&gt;
-&lt;p&gt;bash&lt;/p&gt;</description></item><item><title>Debian/Ubuntu 使用源码编译安装 Nginx</title><link>https://example.com/posts/compile-install-nginx/</link><pubDate>Fri, 26 Jun 2026 15:41:26 +0800</pubDate><guid>https://example.com/posts/compile-install-nginx/</guid><description>&lt;h2 id="前言"&gt;前言&lt;/h2&gt;
+&lt;p&gt;bash&lt;/p&gt;</description></item><item><title>关于我</title><link>https://example.com/about/</link><pubDate>Tue, 30 Jun 2026 10:00:00 +0800</pubDate><guid>https://example.com/about/</guid><description>&lt;h1 id="关于我"&gt;关于我&lt;/h1&gt;
+&lt;p&gt;欢迎来到我的个人博客！&lt;/p&gt;
+&lt;p&gt;这里记录了我在技术领域的学习心得和实践经验。&lt;/p&gt;
+&lt;h2 id="联系方式"&gt;联系方式&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://space.bilibili.com/337405147"&gt;我的 B站&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</description></item><item><title>Debian/Ubuntu 使用源码编译安装 Nginx</title><link>https://example.com/posts/compile-install-nginx/</link><pubDate>Fri, 26 Jun 2026 15:41:26 +0800</pubDate><guid>https://example.com/posts/compile-install-nginx/</guid><description>&lt;h2 id="前言"&gt;前言&lt;/h2&gt;
 &lt;p&gt;Nginx是一款轻量级的 HTTP 服务器，也可以用于服务端的反向代理和负载均衡。在 Debian/Ubuntu 系统可以通过 apt 进行安装，但是这里主要讲如何通过源码进行编译安装。演示的系统是 Debian，Ubuntu系统尚未测试，可参考。&lt;/p&gt;
 &lt;h2 id="环境准备"&gt;环境准备&lt;/h2&gt;
 &lt;h3 id="1查询软件包更新"&gt;1.查询软件包更新&lt;/h3&gt;
@@ -1036,4 +1042,4 @@ python-devel
 aiohttp
 magic
 &lt;/code&gt;&lt;/pre&gt;&lt;h3 id="常用命令"&gt;常用命令&lt;/h3&gt;
-&lt;p&gt;但是一般是直接面板内操作就行&lt;/p&gt;</description></item><item><title>My First Post</title><link>https://example.com/posts/my-first-post/</link><pubDate>Fri, 26 Jun 2026 09:41:02 +0800</pubDate><guid>https://example.com/posts/my-first-post/</guid><description>&lt;p&gt;这是我的第一篇 Hugo 博客文章！欢迎来到我的网站。&lt;/p&gt;</description></item></channel></rss>
+&lt;p&gt;但是一般是直接面板内操作就行&lt;/p&gt;</description></item></channel></rss>

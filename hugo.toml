@@ -29,44 +29,28 @@ theme = "hugo-theme-m10c"                       # 使用的主题名称
 # ============================================
 # 社交链接配置
 # ============================================
-  [[params.social]]                            # 每个社交链接为一个数组项[reference:11][reference:12]
-    icon = "brand-github"                      # 图标名，品牌图标需加 brand- 前缀[reference:13]
-    name = "我的 GitHub"                       # 链接显示名称
-    url = "https://github.com/你的用户名"      # 链接地址
-
   [[params.social]]
-    icon = "brand-x"                           # X (原 Twitter)
-    name = "我的 X"
-    url = "https://x.com/你的用户名"
-
-  [[params.social]]
-    icon = "brand-mastodon"                    # Mastodon
-    name = "我的 Mastodon"
-    url = "https://mastodon.social/@你的用户名"
+    icon = "brand-bilibili"
+    name = "我的 B站"
+    url = "https://space.bilibili.com/337405147"
 
 # ============================================
 # 导航菜单配置
 # ============================================
-[[menu.main]]                                  # 主菜单[reference:14][reference:15]
-  identifier = "home"                          # 菜单项唯一标识
-  name = "首页"                                # 菜单显示名称
-  url = "/"                                    # 链接地址
-  weight = 10                                  # 排序权重，数值越小越靠前
-
 [[menu.main]]
-  identifier = "posts"
-  name = "所有文章"
-  url = "/posts/"
-  weight = 20
+  identifier = "home"
+  name = "主页"
+  url = "/"
+  weight = 10
 
 [[menu.main]]
   identifier = "tags"
   name = "标签"
   url = "/tags/"
-  weight = 30
+  weight = 20
 
 [[menu.main]]
   identifier = "about"
   name = "关于我"
   url = "/about/"
-  weight = 40
+  weight = 30
