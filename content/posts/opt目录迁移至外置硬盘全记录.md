@@ -1,7 +1,7 @@
 +++
 title = "Opt目录迁移至外置硬盘全记录"
 date = 2026-06-30T19:20:14+08:00
-draft = true
+draft = false
 tags = ["玩客云","Armbian","1Panel","Docker"]
 +++
 
