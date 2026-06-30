@@ -12,7 +12,7 @@ theme = "hugo-theme-m10c"                       # 使用的主题名称
 [params]
   author = "你的名字"                           # 作者名称[reference:0][reference:1]
   description = "一个热爱技术与生活的博主"      # 站点描述，会显示在侧边栏[reference:2][reference:3]
-  avatar = "/images/avatar.jpg"                # 头像图片路径，放在 static/images/ 下[reference:4]
+  avatar = "/images/avatar.png"
   favicon = "/favicon.ico"                     # 网站图标路径[reference:5][reference:6]
   menu_item_separator = " - "                  # 菜单项之间的分隔符[reference:7][reference:8]
 

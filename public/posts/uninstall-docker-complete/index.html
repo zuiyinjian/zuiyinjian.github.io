@@ -16,7 +16,7 @@ dpkg -l | grep docker 卸载相应的包
 sudo apt-get autoremove docker-ce-* 删除docker的相关配置&目录
 sudo rm -rf /etc/systemd/system/docker.service.d sudo rm -rf /var/lib/docker sudo rm /etc/apparmor.d/docker sudo groupdel docker sudo rm -rf /var/run/docker.sock 确定docker卸载完毕
 docker --version 最后可以再执行一遍检查：
-sudo find / -name &#34;*docker*&#34; -exec `rm -rf` {} + 删除所有相关文件即可。"><meta property="og:locale" content="zh_cn"><meta property="og:type" content="article"><meta property="article:section" content="posts"><meta property="article:published_time" content="2026-06-26T15:41:26+08:00"><meta property="article:modified_time" content="2026-06-26T15:41:26+08:00"><meta property="article:tag" content="Linux"><meta property="article:tag" content="Docker"><meta property="article:tag" content="卸载"><meta property="article:tag" content="Debian"></head><body><header class=app-header><a href=/><img class=app-header-avatar src=/images/avatar.jpg alt=你的名字></a>
+sudo find / -name &#34;*docker*&#34; -exec `rm -rf` {} + 删除所有相关文件即可。"><meta property="og:locale" content="zh_cn"><meta property="og:type" content="article"><meta property="article:section" content="posts"><meta property="article:published_time" content="2026-06-26T15:41:26+08:00"><meta property="article:modified_time" content="2026-06-26T15:41:26+08:00"><meta property="article:tag" content="Linux"><meta property="article:tag" content="Docker"><meta property="article:tag" content="卸载"><meta property="article:tag" content="Debian"></head><body><header class=app-header><a href=/><img class=app-header-avatar src=/images/avatar.png alt=你的名字></a>
 <span class=app-header-title>我的 Hugo 博客</span><nav class=app-header-menu><a class=app-header-menu-item href=/>主页</a>
 -
 <a class=app-header-menu-item href=/tags/>标签</a>
