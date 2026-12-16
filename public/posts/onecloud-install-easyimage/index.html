@@ -1,49 +1,157 @@
-<!doctype html><html lang=zh-cn><head><title>玩客云使用1panel安装easyimage // 我的 Hugo 博客</title><link rel="shortcut icon" href=/favicon.ico><meta charset=utf-8><meta name=generator content="Hugo 0.163.3"><meta name=viewport content="width=device-width,initial-scale=1"><meta name=author content="你的名字"><meta name=description content><link rel=stylesheet href=/css/main.min.569d8ddcbe7450b0f770ca9e4226a20fd9519775a3c0f99b3781d50c767af0ee.css><meta name=twitter:card content="summary"><meta name=twitter:title content="玩客云使用1panel安装easyimage"><meta name=twitter:description content="开头说两句 生命在于折腾，作为一个会修电脑的程序员，前段时间在PDD收了两个玩客云，一个在连着打印机，另一个也不能让它闲着，于是就有了这个实验笔记，留作以后查找使用
+<!doctype html>
+<html lang="zh-cn">
+  <head>
+    <title>玩客云使用1panel安装easyimage // 我的 Hugo 博客</title>
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <meta charset="utf-8" />
+    <meta name="generator" content="Hugo 0.163.3">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="author" content="你的名字" />
+    <meta name="description" content="" />
+    <link rel="stylesheet" href="/css/main.min.569d8ddcbe7450b0f770ca9e4226a20fd9519775a3c0f99b3781d50c767af0ee.css" />
+    
+
+    
+    
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="玩客云使用1panel安装easyimage">
+	<meta name="twitter:description" content="开头说两句 生命在于折腾，作为一个会修电脑的程序员，前段时间在PDD收了两个玩客云，一个在连着打印机，另一个也不能让它闲着，于是就有了这个实验笔记，留作以后查找使用
 为什么要装1panel？
 因为我不会装宝塔… 看到1panel还有专门为armv7做的文档 不想一个一个编译PHP环境 我是个懒人，所以不折腾，直接上 为什么要装easyimage？
-想用图库 不想花钱 瞎折腾 安装 安装1panel # 这个是debian的 直接认到armv7 真好 curl -sSL https://resource.fit2cloud.com/1panel/package/quick_start.sh -o quick_start.sh && bash quick_start.sh 安装easyimage 直接去easyimage官方下载安装包 上传到网站根目录，解压 结束 遇到的问题 easyimage 没有什么大问题，就是广场缩略图不显示，一番百度+Google
+想用图库 不想花钱 瞎折腾 安装 安装1panel # 这个是debian的 直接认到armv7 真好 curl -sSL https://resource.fit2cloud.com/1panel/package/quick_start.sh -o quick_start.sh &amp;&amp; bash quick_start.sh 安装easyimage 直接去easyimage官方下载安装包 上传到网站根目录，解压 结束 遇到的问题 easyimage 没有什么大问题，就是广场缩略图不显示，一番百度&#43;Google
 可惜我对docker不是太懂
 只有从php方向下手了，一阵 var_dump();die();
 找到是 glob() 这个函数的问题，那么问题又来了，我还是不懂，就下面的主要看懂了，于是乎就随便给了别的flags，结束完工！！！
-[video] # 共享文件夹备注 comment = blog file folder # 文件夹的真实路径 path = /laosong/video # 新建文件的权限 create mask = 0744 # 文件夹的权限 directory mask = 0744 # 有效的访问用户 valid users = livemvp # 局域网内是否可见 browseable = yes # 是否可写 writable = yes # 是否只读 read only = no # 是否公开（指是否可以无账号访问） public = no # 是否访客开放（指是否可以无账号访问） guest ok = no"><meta property="og:url" content="https://example.com/posts/onecloud-install-easyimage/"><meta property="og:site_name" content="我的 Hugo 博客"><meta property="og:title" content="玩客云使用1panel安装easyimage"><meta property="og:description" content="开头说两句 生命在于折腾，作为一个会修电脑的程序员，前段时间在PDD收了两个玩客云，一个在连着打印机，另一个也不能让它闲着，于是就有了这个实验笔记，留作以后查找使用
+[video] # 共享文件夹备注 comment = blog file folder # 文件夹的真实路径 path = /laosong/video # 新建文件的权限 create mask = 0744 # 文件夹的权限 directory mask = 0744 # 有效的访问用户 valid users = livemvp # 局域网内是否可见 browseable = yes # 是否可写 writable = yes # 是否只读 read only = no # 是否公开（指是否可以无账号访问） public = no # 是否访客开放（指是否可以无账号访问） guest ok = no">
+
+    <meta property="og:url" content="https://example.com/posts/onecloud-install-easyimage/">
+	<meta property="og:site_name" content="我的 Hugo 博客">
+	<meta property="og:title" content="玩客云使用1panel安装easyimage">
+	<meta property="og:description" content="开头说两句 生命在于折腾，作为一个会修电脑的程序员，前段时间在PDD收了两个玩客云，一个在连着打印机，另一个也不能让它闲着，于是就有了这个实验笔记，留作以后查找使用
 为什么要装1panel？
 因为我不会装宝塔… 看到1panel还有专门为armv7做的文档 不想一个一个编译PHP环境 我是个懒人，所以不折腾，直接上 为什么要装easyimage？
-想用图库 不想花钱 瞎折腾 安装 安装1panel # 这个是debian的 直接认到armv7 真好 curl -sSL https://resource.fit2cloud.com/1panel/package/quick_start.sh -o quick_start.sh && bash quick_start.sh 安装easyimage 直接去easyimage官方下载安装包 上传到网站根目录，解压 结束 遇到的问题 easyimage 没有什么大问题，就是广场缩略图不显示，一番百度+Google
+想用图库 不想花钱 瞎折腾 安装 安装1panel # 这个是debian的 直接认到armv7 真好 curl -sSL https://resource.fit2cloud.com/1panel/package/quick_start.sh -o quick_start.sh &amp;&amp; bash quick_start.sh 安装easyimage 直接去easyimage官方下载安装包 上传到网站根目录，解压 结束 遇到的问题 easyimage 没有什么大问题，就是广场缩略图不显示，一番百度&#43;Google
 可惜我对docker不是太懂
 只有从php方向下手了，一阵 var_dump();die();
 找到是 glob() 这个函数的问题，那么问题又来了，我还是不懂，就下面的主要看懂了，于是乎就随便给了别的flags，结束完工！！！
-[video] # 共享文件夹备注 comment = blog file folder # 文件夹的真实路径 path = /laosong/video # 新建文件的权限 create mask = 0744 # 文件夹的权限 directory mask = 0744 # 有效的访问用户 valid users = livemvp # 局域网内是否可见 browseable = yes # 是否可写 writable = yes # 是否只读 read only = no # 是否公开（指是否可以无账号访问） public = no # 是否访客开放（指是否可以无账号访问） guest ok = no"><meta property="og:locale" content="zh_cn"><meta property="og:type" content="article"><meta property="article:section" content="posts"><meta property="article:published_time" content="2026-06-26T15:41:26+08:00"><meta property="article:modified_time" content="2026-06-26T15:41:26+08:00"><meta property="article:tag" content="玩客云"><meta property="article:tag" content="1Panel"><meta property="article:tag" content="EasyImage"><meta property="article:tag" content="图床"></head><body><header class=app-header><a href=/><img class=app-header-avatar src=/images/avatar.png alt=你的名字></a>
-<span class=app-header-title>我的 Hugo 博客</span><nav class=app-header-menu><a class=app-header-menu-item href=/>主页</a>
--
-<a class=app-header-menu-item href=/tags/>标签</a>
--
-<a class=app-header-menu-item href=/about/>关于我</a></nav><p>一个热爱技术与生活的博主</p><div class=app-header-social><a href=https://space.bilibili.com/337405147 target=_blank rel="noreferrer noopener me"><svg class="icon icon-brand-bilibili" viewBox="0 0 24 24" fill="currentColor"><title>Bilibili</title><path d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858.0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234.0 01-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373s.653.124.92.373L9.653 4.44c.071.071.134.142.187.213h4.267a.836.836.0 01.16-.213l2.853-2.747c.267-.249.573-.373.92-.373s.662.151.929.4.391.551.391.907c0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373.0.684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c0-.373.129-.689.386-.947.258-.257.574-.386.947-.386zm8 0c.373.0.684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373z"/></svg></a></div></header><main class=app-container><article class=post><header class=post-header><h1 class=post-title>玩客云使用1panel安装easyimage</h1><div class=post-meta><div><svg class="icon icon-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><title>calendar</title><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-Jun 26, 2026</div><div><svg class="icon icon-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><title>clock</title><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-1 min read</div><div><svg class="icon icon-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><title>tag</title><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83.0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
-<a class=tag href=/tags/%E7%8E%A9%E5%AE%A2%E4%BA%91/>玩客云</a>
-<a class=tag href=/tags/1panel/>1Panel</a>
-<a class=tag href=/tags/easyimage/>EasyImage</a>
-<a class=tag href=/tags/%E5%9B%BE%E5%BA%8A/>图床</a></div></div></header><div class=post-content><h2 id=开头说两句>开头说两句</h2><p>生命在于折腾，作为一个会修电脑的程序员，前段时间在PDD收了两个玩客云，一个在连着打印机，另一个也不能让它闲着，于是就有了这个实验笔记，留作以后查找使用</p><p>为什么要装1panel？</p><ol><li>因为我不会装宝塔&mldr;</li><li>看到1panel还有专门为armv7做的文档</li><li>不想一个一个编译PHP环境</li><li>我是个懒人，所以不折腾，直接上</li></ol><p>为什么要装easyimage？</p><ol><li>想用图库</li><li>不想花钱</li><li>瞎折腾</li></ol><h2 id=安装>安装</h2><h3 id=安装1panel>安装1panel</h3><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-bash data-lang=bash><span style=display:flex><span><span style=color:#75715e># 这个是debian的 直接认到armv7 真好</span>
-</span></span><span style=display:flex><span>curl -sSL https://resource.fit2cloud.com/1panel/package/quick_start.sh -o quick_start.sh <span style=color:#f92672>&amp;&amp;</span> bash quick_start.sh
-</span></span></code></pre></div><h3 id=安装easyimage>安装easyimage</h3><ul><li>直接去<a href=https://github.com/icret/EasyImages2.0>easyimage官方</a>下载安装包</li><li>上传到网站根目录，解压</li><li>结束</li></ul><h2 id=遇到的问题>遇到的问题</h2><h3 id=easyimage>easyimage</h3><p>没有什么大问题，就是广场缩略图不显示，一番百度+Google</p><p>可惜我对docker不是太懂</p><p>只有从php方向下手了，一阵 <code>var_dump();die();</code></p><p>找到是 glob() 这个函数的问题，那么问题又来了，我还是不懂，就下面的主要看懂了，于是乎就随便给了别的flags，结束完工！！！</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-ini data-lang=ini><span style=display:flex><span><span style=color:#66d9ef>[video]</span>
-</span></span><span style=display:flex><span>   <span style=color:#75715e># 共享文件夹备注</span>
-</span></span><span style=display:flex><span>   <span style=color:#a6e22e>comment</span> <span style=color:#f92672>=</span> <span style=color:#e6db74>blog file folder
-</span></span></span><span style=display:flex><span><span style=color:#e6db74>   # 文件夹的真实路径
-</span></span></span><span style=display:flex><span><span style=color:#e6db74>   path = /laosong/video
-</span></span></span><span style=display:flex><span><span style=color:#e6db74>   # 新建文件的权限
-</span></span></span><span style=display:flex><span><span style=color:#e6db74>   create mask = 0744
-</span></span></span><span style=display:flex><span><span style=color:#e6db74>   # 文件夹的权限
-</span></span></span><span style=display:flex><span><span style=color:#e6db74>   directory mask = 0744
-</span></span></span><span style=display:flex><span><span style=color:#e6db74>   # 有效的访问用户
-</span></span></span><span style=display:flex><span><span style=color:#e6db74>   valid users = livemvp
-</span></span></span><span style=display:flex><span><span style=color:#e6db74>   # 局域网内是否可见
-</span></span></span><span style=display:flex><span><span style=color:#e6db74>   browseable = yes
-</span></span></span><span style=display:flex><span><span style=color:#e6db74>   # 是否可写
-</span></span></span><span style=display:flex><span><span style=color:#e6db74>   writable = yes
-</span></span></span><span style=display:flex><span><span style=color:#e6db74>   # 是否只读
-</span></span></span><span style=display:flex><span><span style=color:#e6db74>   read only = no
-</span></span></span><span style=display:flex><span><span style=color:#e6db74>   # 是否公开（指是否可以无账号访问）
-</span></span></span><span style=display:flex><span><span style=color:#e6db74>   public = no
-</span></span></span><span style=display:flex><span><span style=color:#e6db74>   # 是否访客开放（指是否可以无账号访问）
-</span></span></span><span style=display:flex><span><span style=color:#e6db74>   guest ok = no</span>
-</span></span></code></pre></div></div><div class=post-footer></div></article></main></body></html>
+[video] # 共享文件夹备注 comment = blog file folder # 文件夹的真实路径 path = /laosong/video # 新建文件的权限 create mask = 0744 # 文件夹的权限 directory mask = 0744 # 有效的访问用户 valid users = livemvp # 局域网内是否可见 browseable = yes # 是否可写 writable = yes # 是否只读 read only = no # 是否公开（指是否可以无账号访问） public = no # 是否访客开放（指是否可以无账号访问） guest ok = no">
+	<meta property="og:locale" content="zh_cn">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2026-06-26T15:41:26+08:00">
+		<meta property="article:modified_time" content="2026-06-26T15:41:26+08:00">
+		<meta property="article:tag" content="玩客云">
+		<meta property="article:tag" content="1Panel">
+		<meta property="article:tag" content="EasyImage">
+		<meta property="article:tag" content="图床">
+
+
+  </head>
+  <body>
+    <header class="app-header">
+      <a href="/"><img class="app-header-avatar" src="/images/avatar.png" alt="你的名字" /></a>
+      <span class="app-header-title">我的 Hugo 博客</span>
+      <nav class="app-header-menu">
+          <a class="app-header-menu-item" href="/">主页</a>
+             - 
+          
+          <a class="app-header-menu-item" href="/tags/">标签</a>
+             - 
+          
+          <a class="app-header-menu-item" href="/about/">关于我</a>
+      </nav>
+      <p>一个热爱技术与生活的博主</p>
+      <div class="app-header-social">
+        
+          <a href="https://space.bilibili.com/337405147" target="_blank" rel="noreferrer noopener me">
+            <svg class="icon icon-brand-bilibili" viewBox="0 0 24 24" fill="currentColor"><title>Bilibili</title><path d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 0 1-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373.347 0 .653.124.92.373L9.653 4.44c.071.071.134.142.187.213h4.267a.836.836 0 0 1 .16-.213l2.853-2.747c.267-.249.573-.373.92-.373.347 0 .662.151.929.4.267.249.391.551.391.907 0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c0-.373.129-.689.386-.947.258-.257.574-.386.947-.386zm8 0c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373Z"/></svg>
+          </a>
+        
+      </div>
+    </header>
+    <main class="app-container">
+      
+  <article class="post">
+    <header class="post-header">
+      <h1 class ="post-title">玩客云使用1panel安装easyimage</h1>
+      <div class="post-meta">
+        <div>
+          <svg class="icon icon-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><title>calendar</title><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          Jun 26, 2026
+        </div>
+        <div>
+          <svg class="icon icon-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><title>clock</title><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          1 min read
+        </div>
+        <div>
+          <svg class="icon icon-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><title>tag</title><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+              <a class="tag" href="/tags/%E7%8E%A9%E5%AE%A2%E4%BA%91/">玩客云</a>
+              <a class="tag" href="/tags/1panel/">1Panel</a>
+              <a class="tag" href="/tags/easyimage/">EasyImage</a>
+              <a class="tag" href="/tags/%E5%9B%BE%E5%BA%8A/">图床</a>
+        </div>
+      </div>
+    </header>
+    <div class="post-content">
+      <h2 id="开头说两句">开头说两句</h2>
+<p>生命在于折腾，作为一个会修电脑的程序员，前段时间在PDD收了两个玩客云，一个在连着打印机，另一个也不能让它闲着，于是就有了这个实验笔记，留作以后查找使用</p>
+<p>为什么要装1panel？</p>
+<ol>
+<li>因为我不会装宝塔&hellip;</li>
+<li>看到1panel还有专门为armv7做的文档</li>
+<li>不想一个一个编译PHP环境</li>
+<li>我是个懒人，所以不折腾，直接上</li>
+</ol>
+<p>为什么要装easyimage？</p>
+<ol>
+<li>想用图库</li>
+<li>不想花钱</li>
+<li>瞎折腾</li>
+</ol>
+<h2 id="安装">安装</h2>
+<h3 id="安装1panel">安装1panel</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 这个是debian的 直接认到armv7 真好</span>
+</span></span><span style="display:flex;"><span>curl -sSL https://resource.fit2cloud.com/1panel/package/quick_start.sh -o quick_start.sh <span style="color:#f92672">&amp;&amp;</span> bash quick_start.sh
+</span></span></code></pre></div><h3 id="安装easyimage">安装easyimage</h3>
+<ul>
+<li>直接去<a href="https://github.com/icret/EasyImages2.0">easyimage官方</a>下载安装包</li>
+<li>上传到网站根目录，解压</li>
+<li>结束</li>
+</ul>
+<h2 id="遇到的问题">遇到的问题</h2>
+<h3 id="easyimage">easyimage</h3>
+<p>没有什么大问题，就是广场缩略图不显示，一番百度+Google</p>
+<p>可惜我对docker不是太懂</p>
+<p>只有从php方向下手了，一阵 <code>var_dump();die();</code></p>
+<p>找到是 glob() 这个函数的问题，那么问题又来了，我还是不懂，就下面的主要看懂了，于是乎就随便给了别的flags，结束完工！！！</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ini" data-lang="ini"><span style="display:flex;"><span><span style="color:#66d9ef">[video]</span>
+</span></span><span style="display:flex;"><span>   <span style="color:#75715e"># 共享文件夹备注</span>
+</span></span><span style="display:flex;"><span>   <span style="color:#a6e22e">comment</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">blog file folder
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   # 文件夹的真实路径
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   path = /laosong/video
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   # 新建文件的权限
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   create mask = 0744
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   # 文件夹的权限
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   directory mask = 0744
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   # 有效的访问用户
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   valid users = livemvp
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   # 局域网内是否可见
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   browseable = yes
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   # 是否可写
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   writable = yes
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   # 是否只读
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   read only = no
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   # 是否公开（指是否可以无账号访问）
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   public = no
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   # 是否访客开放（指是否可以无账号访问）
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   guest ok = no</span>
+</span></span></code></pre></div>
+    </div>
+    <div class="post-footer">
+      
+    </div>
+  </article>
+
+    </main>
+  </body>
+</html>

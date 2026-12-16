@@ -1,27 +1,24 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>WordPress on 我的 Hugo 博客</title><link>https://example.com/tags/wordpress/</link><description>Recent content in WordPress on 我的 Hugo 博客</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Fri, 26 Jun 2026 15:41:26 +0800</lastBuildDate><atom:link href="https://example.com/tags/wordpress/index.xml" rel="self" type="application/rss+xml"/><item><title>玩客云搭建WordPress环境（lnmp）教程</title><link>https://example.com/posts/onecloud-wordpress-lnmp/</link><pubDate>Fri, 26 Jun 2026 15:41:26 +0800</pubDate><guid>https://example.com/posts/onecloud-wordpress-lnmp/</guid><description>&lt;h2 id="准备环境"&gt;准备环境&lt;/h2&gt;
-&lt;p&gt;环境：Linux aml-s812 5.9.0-rc7-aml-s812 #20.10 SMP Sun Nov 22 13:29:35 CST 2020 armv7l armv7l armv7l GNU/Linux&lt;/p&gt;
-&lt;p&gt;其他：一个不需要太聪明的大脑以及一点点时间和一点点耐心&lt;/p&gt;
-&lt;h2 id="安装软件"&gt;安装软件&lt;/h2&gt;
-&lt;h3 id="登录玩客云"&gt;登录玩客云&lt;/h3&gt;
-&lt;h3 id="更新"&gt;更新&lt;/h3&gt;
-&lt;p&gt;更新软件信息和更新软件&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;apt update
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;apt upgrade -y
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id="安装nginx"&gt;安装nginx&lt;/h3&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;apt-get -y install nginx
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;然后就安装成功了&lt;/p&gt;
-&lt;p&gt;输入玩客云ip地址我这里是：10.0.0.109&lt;/p&gt;
-&lt;h3 id="安装php74"&gt;安装php7.4&lt;/h3&gt;
-&lt;p&gt;复制回车运行，然后等&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;apt install -y php7.4 php7.4-fpm php7.4-mysql php7.4-gd php7.4-curl php7.4-mbstring php7.4-xml php7.4-xmlrpc php7.4-json php7.4-zip php7.4-intl php7.4-xsl
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;php -v
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;查询版本号&lt;/p&gt;
-&lt;h3 id="安装mariadb"&gt;安装MariaDB&lt;/h3&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;apt install -y mariadb-server
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;mysql -v
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;查询版本号&lt;/p&gt;
-&lt;h2 id="配置环境"&gt;配置环境&lt;/h2&gt;
-&lt;h3 id="配置nginx"&gt;配置nginx&lt;/h3&gt;
-&lt;p&gt;首先输入 vim /etc/nginx/sites-enabled/default，打开nginx配置文件&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;vim /etc/nginx/sites-enabled/default
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;在44行前面添加index.php，56行和60行以及63行去除行头#号&lt;/p&gt;</description></item></channel></rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>WordPress on 我的 Hugo 博客</title>
+		<link>https://example.com/tags/wordpress/</link>
+		<description>Recent content in WordPress on 我的 Hugo 博客</description>
+		<generator>Hugo</generator>
+		<language>zh-cn</language>
+		
+		
+		
+		
+			<lastBuildDate>Fri, 26 Jun 2026 15:41:26 +0800</lastBuildDate>
+		
+			<atom:link href="https://example.com/tags/wordpress/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>玩客云搭建WordPress环境（lnmp）教程</title>
+				<link>https://example.com/posts/onecloud-wordpress-lnmp/</link>
+				<pubDate>Fri, 26 Jun 2026 15:41:26 +0800</pubDate>
+				<guid>https://example.com/posts/onecloud-wordpress-lnmp/</guid>
+				<description>&lt;h2 id=&#34;准备环境&#34;&gt;准备环境&lt;/h2&gt;&#xA;&lt;p&gt;环境：Linux aml-s812 5.9.0-rc7-aml-s812 #20.10 SMP Sun Nov 22 13:29:35 CST 2020 armv7l armv7l armv7l GNU/Linux&lt;/p&gt;&#xA;&lt;p&gt;其他：一个不需要太聪明的大脑以及一点点时间和一点点耐心&lt;/p&gt;&#xA;&lt;h2 id=&#34;安装软件&#34;&gt;安装软件&lt;/h2&gt;&#xA;&lt;h3 id=&#34;登录玩客云&#34;&gt;登录玩客云&lt;/h3&gt;&#xA;&lt;h3 id=&#34;更新&#34;&gt;更新&lt;/h3&gt;&#xA;&lt;p&gt;更新软件信息和更新软件&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;apt update&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;apt upgrade -y&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;安装nginx&#34;&gt;安装nginx&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;apt-get -y install nginx&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;然后就安装成功了&lt;/p&gt;&#xA;&lt;p&gt;输入玩客云ip地址我这里是：10.0.0.109&lt;/p&gt;&#xA;&lt;h3 id=&#34;安装php74&#34;&gt;安装php7.4&lt;/h3&gt;&#xA;&lt;p&gt;复制回车运行，然后等&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;apt install -y php7.4 php7.4-fpm php7.4-mysql php7.4-gd php7.4-curl php7.4-mbstring php7.4-xml php7.4-xmlrpc php7.4-json php7.4-zip php7.4-intl php7.4-xsl&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;php -v&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;查询版本号&lt;/p&gt;&#xA;&lt;h3 id=&#34;安装mariadb&#34;&gt;安装MariaDB&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;apt install -y mariadb-server&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;mysql -v&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;查询版本号&lt;/p&gt;&#xA;&lt;h2 id=&#34;配置环境&#34;&gt;配置环境&lt;/h2&gt;&#xA;&lt;h3 id=&#34;配置nginx&#34;&gt;配置nginx&lt;/h3&gt;&#xA;&lt;p&gt;首先输入 vim /etc/nginx/sites-enabled/default，打开nginx配置文件&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;vim /etc/nginx/sites-enabled/default&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;在44行前面添加index.php，56行和60行以及63行去除行头#号&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

@@ -1,1 +1,45 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Categories on 我的 Hugo 博客</title><link>https://example.com/categories/</link><description>Recent content in Categories on 我的 Hugo 博客</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Fri, 26 Jun 2026 15:41:26 +0800</lastBuildDate><atom:link href="https://example.com/categories/index.xml" rel="self" type="application/rss+xml"/><item><title>Hugo</title><link>https://example.com/categories/hugo/</link><pubDate>Fri, 26 Jun 2026 15:41:26 +0800</pubDate><guid>https://example.com/categories/hugo/</guid><description/></item><item><title>Linux</title><link>https://example.com/categories/linux/</link><pubDate>Fri, 26 Jun 2026 15:41:26 +0800</pubDate><guid>https://example.com/categories/linux/</guid><description/></item><item><title>工具软件</title><link>https://example.com/categories/%E5%B7%A5%E5%85%B7%E8%BD%AF%E4%BB%B6/</link><pubDate>Fri, 26 Jun 2026 15:41:26 +0800</pubDate><guid>https://example.com/categories/%E5%B7%A5%E5%85%B7%E8%BD%AF%E4%BB%B6/</guid><description/></item><item><title>玩客云</title><link>https://example.com/categories/%E7%8E%A9%E5%AE%A2%E4%BA%91/</link><pubDate>Fri, 26 Jun 2026 15:41:26 +0800</pubDate><guid>https://example.com/categories/%E7%8E%A9%E5%AE%A2%E4%BA%91/</guid><description/></item></channel></rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Categories on 我的 Hugo 博客</title>
+		<link>https://example.com/categories/</link>
+		<description>Recent content in Categories on 我的 Hugo 博客</description>
+		<generator>Hugo</generator>
+		<language>zh-cn</language>
+		
+		
+		
+		
+			<lastBuildDate>Fri, 26 Jun 2026 15:41:26 +0800</lastBuildDate>
+		
+			<atom:link href="https://example.com/categories/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Hugo</title>
+				<link>https://example.com/categories/hugo/</link>
+				<pubDate>Fri, 26 Jun 2026 15:41:26 +0800</pubDate>
+				<guid>https://example.com/categories/hugo/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Linux</title>
+				<link>https://example.com/categories/linux/</link>
+				<pubDate>Fri, 26 Jun 2026 15:41:26 +0800</pubDate>
+				<guid>https://example.com/categories/linux/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>工具软件</title>
+				<link>https://example.com/categories/%E5%B7%A5%E5%85%B7%E8%BD%AF%E4%BB%B6/</link>
+				<pubDate>Fri, 26 Jun 2026 15:41:26 +0800</pubDate>
+				<guid>https://example.com/categories/%E5%B7%A5%E5%85%B7%E8%BD%AF%E4%BB%B6/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>玩客云</title>
+				<link>https://example.com/categories/%E7%8E%A9%E5%AE%A2%E4%BA%91/</link>
+				<pubDate>Fri, 26 Jun 2026 15:41:26 +0800</pubDate>
+				<guid>https://example.com/categories/%E7%8E%A9%E5%AE%A2%E4%BA%91/</guid>
+				<description></description>
+			</item>
+	</channel>
+</rss>

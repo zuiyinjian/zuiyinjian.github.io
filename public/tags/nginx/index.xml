@@ -1,107 +1,31 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Nginx on 我的 Hugo 博客</title><link>https://example.com/tags/nginx/</link><description>Recent content in Nginx on 我的 Hugo 博客</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Fri, 26 Jun 2026 15:41:26 +0800</lastBuildDate><atom:link href="https://example.com/tags/nginx/index.xml" rel="self" type="application/rss+xml"/><item><title>Debian/Ubuntu 使用源码编译安装 Nginx</title><link>https://example.com/posts/compile-install-nginx/</link><pubDate>Fri, 26 Jun 2026 15:41:26 +0800</pubDate><guid>https://example.com/posts/compile-install-nginx/</guid><description>&lt;h2 id="前言"&gt;前言&lt;/h2&gt;
-&lt;p&gt;Nginx是一款轻量级的 HTTP 服务器，也可以用于服务端的反向代理和负载均衡。在 Debian/Ubuntu 系统可以通过 apt 进行安装，但是这里主要讲如何通过源码进行编译安装。演示的系统是 Debian，Ubuntu系统尚未测试，可参考。&lt;/p&gt;
-&lt;h2 id="环境准备"&gt;环境准备&lt;/h2&gt;
-&lt;h3 id="1查询软件包更新"&gt;1.查询软件包更新&lt;/h3&gt;
-&lt;pre tabindex="0"&gt;&lt;code&gt;apt update
-&lt;/code&gt;&lt;/pre&gt;&lt;h3 id="2安装gcc编译器"&gt;2.安装gcc编译器&lt;/h3&gt;
-&lt;pre tabindex="0"&gt;&lt;code&gt;apt install -y build-essential
-&lt;/code&gt;&lt;/pre&gt;&lt;h3 id="3安装正则库"&gt;3.安装正则库&lt;/h3&gt;
-&lt;pre tabindex="0"&gt;&lt;code&gt;apt install -y libpcre3 libpcre3-dev
-&lt;/code&gt;&lt;/pre&gt;&lt;h3 id="4安装zlib库"&gt;4.安装zlib库&lt;/h3&gt;
-&lt;pre tabindex="0"&gt;&lt;code&gt;apt install -y zlib1g-dev
-&lt;/code&gt;&lt;/pre&gt;&lt;h3 id="5安装openssl库"&gt;5.安装OpenSSL库&lt;/h3&gt;
-&lt;pre tabindex="0"&gt;&lt;code&gt;apt install -y openssl libssl-dev
-&lt;/code&gt;&lt;/pre&gt;&lt;h3 id="6ufw-防火墙放行服务端口"&gt;6.UFW 防火墙放行服务端口&lt;/h3&gt;
-&lt;pre tabindex="0"&gt;&lt;code&gt;ufw allow http
-ufw allow https
-&lt;/code&gt;&lt;/pre&gt;&lt;h3 id="7下载nginx源码"&gt;7.下载Nginx源码&lt;/h3&gt;
-&lt;pre tabindex="0"&gt;&lt;code&gt;wget https://nginx.org/download/nginx-1.24.0.tar.gz
-&lt;/code&gt;&lt;/pre&gt;&lt;blockquote&gt;
-&lt;p&gt;最新版下载地址可以在 Nginx 官网查看并复制&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;h3 id="8解压源码压缩包"&gt;8.解压源码压缩包&lt;/h3&gt;
-&lt;pre tabindex="0"&gt;&lt;code&gt;tar -xf nginx-1.24.0.tar.gz
-&lt;/code&gt;&lt;/pre&gt;&lt;h3 id="9进入源码文件夹"&gt;9.进入源码文件夹&lt;/h3&gt;
-&lt;pre tabindex="0"&gt;&lt;code&gt;cd nginx-1.24.0
-&lt;/code&gt;&lt;/pre&gt;&lt;h2 id="编译并安装"&gt;编译并安装&lt;/h2&gt;
-&lt;h3 id="1编译前的配置整块复制粘贴"&gt;1.编译前的配置（整块复制粘贴）&lt;/h3&gt;
-&lt;pre tabindex="0"&gt;&lt;code&gt;./configure \
---prefix=/usr/local/nginx \
---user=www-data \
---group=www-data \
---sbin-path=/usr/local/nginx/sbin/nginx \
---conf-path=/usr/local/nginx/nginx.conf \
---error-log-path=/var/log/nginx/error.log \
---http-log-path=/var/log/nginx/access.log \
---pid-path=/var/run/nginx.pid \
---lock-path=/var/run/nginx.lock \
---http-client-body-temp-path=/var/cache/nginx/client_temp \
---http-proxy-temp-path=/var/cache/nginx/proxy_temp \
---http-fastcgi-temp-path=/var/cache/nginx/fastcgi_temp \
---http-uwsgi-temp-path=/var/cache/nginx/uwsgi_temp \
---http-scgi-temp-path=/var/cache/nginx/scgi_temp \
---with-file-aio \
---with-threads \
---with-http_addition_module \
---with-http_auth_request_module \
---with-http_dav_module \
---with-http_flv_module \
---with-http_gunzip_module \
---with-http_gzip_static_module \
---with-http_mp4_module \
---with-http_random_index_module \
---with-http_realip_module \
---with-http_secure_link_module \
---with-http_slice_module \
---with-http_ssl_module \
---with-http_stub_status_module \
---with-http_sub_module \
---with-http_v2_module \
---with-mail \
---with-mail_ssl_module \
---with-stream \
---with-stream_realip_module \
---with-stream_ssl_module \
---with-stream_ssl_preread_module
-&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;输出内容：&lt;/p&gt;</description></item><item><title>FFmpeg + Nginx 实现 B 站推流直播</title><link>https://example.com/posts/nginx-ffmpeg-streaming/</link><pubDate>Fri, 26 Jun 2026 15:41:26 +0800</pubDate><guid>https://example.com/posts/nginx-ffmpeg-streaming/</guid><description>&lt;h1 id="简介"&gt;简介&lt;/h1&gt;
-&lt;p&gt;本教程以b站为例，介绍如何利用一台云服务器实现b站不间断推流直播。其他直播平台操作步骤大致相同，详细请参考平台介绍。&lt;/p&gt;
-&lt;h1 id="硬件要求"&gt;硬件要求&lt;/h1&gt;
-&lt;p&gt;一台云服务器（带宽最好2M以上）&lt;/p&gt;
-&lt;h1 id="配置教程"&gt;配置教程&lt;/h1&gt;
-&lt;h2 id="搭建nginx-rtmp服务器"&gt;搭建nginx rtmp服务器&lt;/h2&gt;
-&lt;p&gt;操作步骤参考树莓派FFmpeg搭配rtmp服务器实现直播推流
-也可以直接执行一键安装脚本&lt;/p&gt;
-&lt;pre tabindex="0"&gt;&lt;code&gt;sudo apt-get update
-sudo apt install build-essential -y
-sudo apt install libssl-dev -y
-gcc --version
-g++ --version
-
-
-cd /usr/local
-wget github.com/PCRE2Project/pcre2/releases/download/pcre2-10.40/pcre2-10.40.tar.gz
-tar -zxf pcre2-10.40.tar.gz
-cd pcre2-10.40
-./configure
-make
-sudo make install
-cd ..
-wget http://zlib.net/zlib-1.2.13.tar.gz
-tar -zxf zlib-1.2.13.tar.gz
-cd zlib-1.2.13
-./configure
-make
-sudo make install
-cd ..
-sudo apt install libssl-dev
-
-wget https://nginx.org/download/nginx-1.24.0.tar.gz
-wget https://nginx.org/download/nginx-1.22.1.tar.gz
-tar zxf nginx-1.22.1.tar.gz
-git clone https://mirror.ghproxy.com/https://github.com/winshining/nginx-http-flv-module.git
-cd nginx-1.22.1
-./configure --add-module=/usr/local/nginx-http-flv-module
-make
-sudo make install
-&lt;/code&gt;&lt;/pre&gt;&lt;h2 id="获取b站推流码"&gt;获取b站推流码&lt;/h2&gt;
-&lt;p&gt;传送门：https://link.bilibili.com/p/center/index#/my-room/start-live&lt;/p&gt;</description></item></channel></rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Nginx on 我的 Hugo 博客</title>
+		<link>https://example.com/tags/nginx/</link>
+		<description>Recent content in Nginx on 我的 Hugo 博客</description>
+		<generator>Hugo</generator>
+		<language>zh-cn</language>
+		
+		
+		
+		
+			<lastBuildDate>Fri, 26 Jun 2026 15:41:26 +0800</lastBuildDate>
+		
+			<atom:link href="https://example.com/tags/nginx/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Debian/Ubuntu 使用源码编译安装 Nginx</title>
+				<link>https://example.com/posts/compile-install-nginx/</link>
+				<pubDate>Fri, 26 Jun 2026 15:41:26 +0800</pubDate>
+				<guid>https://example.com/posts/compile-install-nginx/</guid>
+				<description>&lt;h2 id=&#34;前言&#34;&gt;前言&lt;/h2&gt;&#xA;&lt;p&gt;Nginx是一款轻量级的 HTTP 服务器，也可以用于服务端的反向代理和负载均衡。在 Debian/Ubuntu 系统可以通过 apt 进行安装，但是这里主要讲如何通过源码进行编译安装。演示的系统是 Debian，Ubuntu系统尚未测试，可参考。&lt;/p&gt;&#xA;&lt;h2 id=&#34;环境准备&#34;&gt;环境准备&lt;/h2&gt;&#xA;&lt;h3 id=&#34;1查询软件包更新&#34;&gt;1.查询软件包更新&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;apt update&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&#34;2安装gcc编译器&#34;&gt;2.安装gcc编译器&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;apt install -y build-essential&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&#34;3安装正则库&#34;&gt;3.安装正则库&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;apt install -y libpcre3 libpcre3-dev&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&#34;4安装zlib库&#34;&gt;4.安装zlib库&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;apt install -y zlib1g-dev&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&#34;5安装openssl库&#34;&gt;5.安装OpenSSL库&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;apt install -y openssl libssl-dev&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&#34;6ufw-防火墙放行服务端口&#34;&gt;6.UFW 防火墙放行服务端口&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;ufw allow http&#xA;ufw allow https&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&#34;7下载nginx源码&#34;&gt;7.下载Nginx源码&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;wget https://nginx.org/download/nginx-1.24.0.tar.gz&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;blockquote&gt;&#xA;&lt;p&gt;最新版下载地址可以在 Nginx 官网查看并复制&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;h3 id=&#34;8解压源码压缩包&#34;&gt;8.解压源码压缩包&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;tar -xf nginx-1.24.0.tar.gz&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&#34;9进入源码文件夹&#34;&gt;9.进入源码文件夹&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;cd nginx-1.24.0&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&#34;编译并安装&#34;&gt;编译并安装&lt;/h2&gt;&#xA;&lt;h3 id=&#34;1编译前的配置整块复制粘贴&#34;&gt;1.编译前的配置（整块复制粘贴）&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;./configure \&#xA;--prefix=/usr/local/nginx \&#xA;--user=www-data \&#xA;--group=www-data \&#xA;--sbin-path=/usr/local/nginx/sbin/nginx \&#xA;--conf-path=/usr/local/nginx/nginx.conf \&#xA;--error-log-path=/var/log/nginx/error.log \&#xA;--http-log-path=/var/log/nginx/access.log \&#xA;--pid-path=/var/run/nginx.pid \&#xA;--lock-path=/var/run/nginx.lock \&#xA;--http-client-body-temp-path=/var/cache/nginx/client_temp \&#xA;--http-proxy-temp-path=/var/cache/nginx/proxy_temp \&#xA;--http-fastcgi-temp-path=/var/cache/nginx/fastcgi_temp \&#xA;--http-uwsgi-temp-path=/var/cache/nginx/uwsgi_temp \&#xA;--http-scgi-temp-path=/var/cache/nginx/scgi_temp \&#xA;--with-file-aio \&#xA;--with-threads \&#xA;--with-http_addition_module \&#xA;--with-http_auth_request_module \&#xA;--with-http_dav_module \&#xA;--with-http_flv_module \&#xA;--with-http_gunzip_module \&#xA;--with-http_gzip_static_module \&#xA;--with-http_mp4_module \&#xA;--with-http_random_index_module \&#xA;--with-http_realip_module \&#xA;--with-http_secure_link_module \&#xA;--with-http_slice_module \&#xA;--with-http_ssl_module \&#xA;--with-http_stub_status_module \&#xA;--with-http_sub_module \&#xA;--with-http_v2_module \&#xA;--with-mail \&#xA;--with-mail_ssl_module \&#xA;--with-stream \&#xA;--with-stream_realip_module \&#xA;--with-stream_ssl_module \&#xA;--with-stream_ssl_preread_module&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;输出内容：&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>FFmpeg &#43; Nginx 实现 B 站推流直播</title>
+				<link>https://example.com/posts/nginx-ffmpeg-streaming/</link>
+				<pubDate>Fri, 26 Jun 2026 15:41:26 +0800</pubDate>
+				<guid>https://example.com/posts/nginx-ffmpeg-streaming/</guid>
+				<description>&lt;h1 id=&#34;简介&#34;&gt;简介&lt;/h1&gt;&#xA;&lt;p&gt;本教程以b站为例，介绍如何利用一台云服务器实现b站不间断推流直播。其他直播平台操作步骤大致相同，详细请参考平台介绍。&lt;/p&gt;&#xA;&lt;h1 id=&#34;硬件要求&#34;&gt;硬件要求&lt;/h1&gt;&#xA;&lt;p&gt;一台云服务器（带宽最好2M以上）&lt;/p&gt;&#xA;&lt;h1 id=&#34;配置教程&#34;&gt;配置教程&lt;/h1&gt;&#xA;&lt;h2 id=&#34;搭建nginx-rtmp服务器&#34;&gt;搭建nginx rtmp服务器&lt;/h2&gt;&#xA;&lt;p&gt;操作步骤参考树莓派FFmpeg搭配rtmp服务器实现直播推流&#xA;也可以直接执行一键安装脚本&lt;/p&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;sudo apt-get update&#xA;sudo apt install build-essential -y&#xA;sudo apt install libssl-dev -y&#xA;gcc --version&#xA;g++ --version&#xA;&#xA;&#xA;cd /usr/local&#xA;wget github.com/PCRE2Project/pcre2/releases/download/pcre2-10.40/pcre2-10.40.tar.gz&#xA;tar -zxf pcre2-10.40.tar.gz&#xA;cd pcre2-10.40&#xA;./configure&#xA;make&#xA;sudo make install&#xA;cd ..&#xA;wget http://zlib.net/zlib-1.2.13.tar.gz&#xA;tar -zxf zlib-1.2.13.tar.gz&#xA;cd zlib-1.2.13&#xA;./configure&#xA;make&#xA;sudo make install&#xA;cd ..&#xA;sudo apt install libssl-dev&#xA;&#xA;wget https://nginx.org/download/nginx-1.24.0.tar.gz&#xA;wget https://nginx.org/download/nginx-1.22.1.tar.gz&#xA;tar zxf nginx-1.22.1.tar.gz&#xA;git clone https://mirror.ghproxy.com/https://github.com/winshining/nginx-http-flv-module.git&#xA;cd nginx-1.22.1&#xA;./configure --add-module=/usr/local/nginx-http-flv-module&#xA;make&#xA;sudo make install&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&#34;获取b站推流码&#34;&gt;获取b站推流码&lt;/h2&gt;&#xA;&lt;p&gt;传送门：https://link.bilibili.com/p/center/index#/my-room/start-live&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

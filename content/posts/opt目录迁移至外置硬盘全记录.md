@@ -33,9 +33,7 @@ tags = ["玩客云","Armbian","1Panel","Docker"]
 
 ### 3.1 停止 1Panel 服务和 Docker 容器
 
-bash
-
-```
+```bash
 # 停止 1Panel（使用内置管理命令）
 sudo 1pctl stop
 
@@ -47,9 +45,7 @@ docker stop $(docker ps -q)
 
 ### 3.2 复制 `/opt` 到外置硬盘
 
-bash
-
-```
+```bash
 # 使用 cp -a 保留权限与属性
 sudo cp -a /opt /media/laosong/opt
 
@@ -61,9 +57,7 @@ sudo rsync -av /opt/ /media/laosong/opt/
 
 ### 3.3 验证复制完整性
 
-bash
-
-```
+```bash
 sudo du -sh /opt /media/laosong/opt
 ```
 
@@ -82,9 +76,7 @@ text
 
 ### 3.4 重命名原目录（作为备份）
 
-bash
-
-```
+```bash
 sudo mv /opt /opt.bak
 ```
 
@@ -92,9 +84,7 @@ sudo mv /opt /opt.bak
 
 ### 3.5 创建软链接
 
-bash
-
-```
+```bash
 sudo ln -s /media/laosong/opt /opt
 ```
 
@@ -102,9 +92,7 @@ sudo ln -s /media/laosong/opt /opt
 
 ### 3.6 验证软链接
 
-bash
-
-```
+```bash
 ls -ld /opt
 ```
 
@@ -122,9 +110,7 @@ lrwxrwxrwx 1 root root 18 Jun 30 03:05 /opt -> /media/laosong/opt
 
 ### 3.7 启动服务
 
-bash
-
-```
+```bash
 # 启动 1Panel
 sudo 1pctl start
 
@@ -136,9 +122,7 @@ docker start $(docker ps -aq)
 
 ### 3.8 删除备份（确认服务正常后执行）
 
-bash
-
-```
+```bash
 sudo rm -rf /opt.bak
 ```
 
@@ -173,9 +157,7 @@ sudo rm -rf /opt.bak
 
 **必须配置**，否则系统重启后 `/media/laosong` 丢失，软链接失效。
 
-bash
-
-```
+```bash
 # 查看文件系统类型
 blkid /dev/sda1   # 记录 TYPE 字段，如 ext4
 
@@ -190,9 +172,7 @@ sudo mount -a
 
 ### 5.2 定期清理日志与 Docker 缓存
 
-bash
-
-```
+```bash
 # 清理 Docker 无用镜像、容器、网络、构建缓存
 docker system prune -a -f
 
@@ -204,9 +184,7 @@ sudo journalctl --vacuum-size=100M
 
 ### 5.3 回滚方案（万一异常）
 
-bash
-
-```
+```bash
 sudo rm -f /opt                # 删除软链接
 sudo mv /opt.bak /opt          # 恢复原目录
 sudo 1pctl start
