@@ -24,8 +24,8 @@ jobs:
       - name: 将内网地址替换为正式域名
         run: |
           find public -type f -exec sed -i \
-            -e 's|http://192\.168\.0\.189:8088|https://sydrz.com|g' \
-            -e 's|192\.168\.0\.189:8088|sydrz.com|g' {} +
+            -e 's|http://192\.168\.0\.189:8088|https://blog.sydrz.com|g' \
+            -e 's|192\.168\.0\.189:8088|blog.sydrz.com|g' {} +
 
       - name: 校验无内网地址残留
         run: |
@@ -40,4 +40,4 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./public
           publish_branch: gh-pages
-          cname: sydrz.com
+          cname: blog.sydrz.com
