@@ -20,7 +20,7 @@ apt update apt install qbittorrent-nox wget https://mirror.ghproxy.com/https://g
 vim /etc/systemd/system/qbittorrent-nox.service 输入以下文本保存
 [Unit] Description=qBittorrent-nox After=network.target [Service] User=root Type=forking RemainAfterExit=yes ExecStart=/usr/bin/qbittorrent-nox -d [Install] WantedBy=multi-user.target [Unit] Description=qBittorrent-nox After=network.target [Service] User=root Type=exec Restart=always RestartSec=5 ExecStart=/root/bin/qbittorrent-nox [Install] WantedBy=multi-user.target 输入以下命令 #启动 qbittorrent-nox 并创建服务配置">
 
-    <meta property="og:url" content="https://example.com/posts/install-qbittorrent-nox/">
+    <meta property="og:url" content="http://192.168.0.189:8088/posts/install-qbittorrent-nox/">
 	<meta property="og:site_name" content="我的 Hugo 博客">
 	<meta property="og:title" content="安装qBittorrent-nox 并设置开机自启">
 	<meta property="og:description" content="安装qBittorrent-nox 并设置开机自启 安装 qBittorrent-nox

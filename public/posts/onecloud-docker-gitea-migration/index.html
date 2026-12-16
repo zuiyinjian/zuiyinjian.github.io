@@ -17,7 +17,7 @@
 	<meta name="twitter:title" content="玩客云 Docker 及 Gitea 数据迁移到外置硬盘完整记录">
 	<meta name="twitter:description" content="一、环境信息 项目 详情 设备 玩客云 (OneCloud) 操作系统 Armbian / Debian 外置硬盘挂载点 /media/laosong 硬盘格式 ext4 面板工具 1Panel 迁移日期 2026-06-23 二、迁移前磁盘状态 root@onecloud:~# lsblk NAME MAJ:MIN RM SIZE RO TYPE MOUNTPOINTS sda 8:0 0 465.8G 0 disk ├─sda1 8:1 0 200M 0 part └─sda2 8:2 0 465.6G 0 part mmcblk1 179:0 0 7.3G 0 disk ├─mmcblk1p1 179:1 0 256M 0 part /boot └─mmcblk1p2 179:2 0 7G 0 part /var/log.hdd / root@onecloud:~# blkid /dev/sda1 /dev/sda1: UUID=&#34;43823741-6590-4f7d-b1e4-527a3c7019e2&#34; BLOCK_SIZE=&#34;4096&#34; TYPE=&#34;ext4&#34; PARTUUID=&#34;43955ec2-925c-8344-8fd3-255c24e86c15&#34; 三、硬盘格式化与开机自动挂载 3.1 重新分区（清除旧分区表） sudo fdisk /dev/sda 交互操作步骤：">
 
-    <meta property="og:url" content="https://example.com/posts/onecloud-docker-gitea-migration/">
+    <meta property="og:url" content="http://192.168.0.189:8088/posts/onecloud-docker-gitea-migration/">
 	<meta property="og:site_name" content="我的 Hugo 博客">
 	<meta property="og:title" content="玩客云 Docker 及 Gitea 数据迁移到外置硬盘完整记录">
 	<meta property="og:description" content="一、环境信息 项目 详情 设备 玩客云 (OneCloud) 操作系统 Armbian / Debian 外置硬盘挂载点 /media/laosong 硬盘格式 ext4 面板工具 1Panel 迁移日期 2026-06-23 二、迁移前磁盘状态 root@onecloud:~# lsblk NAME MAJ:MIN RM SIZE RO TYPE MOUNTPOINTS sda 8:0 0 465.8G 0 disk ├─sda1 8:1 0 200M 0 part └─sda2 8:2 0 465.6G 0 part mmcblk1 179:0 0 7.3G 0 disk ├─mmcblk1p1 179:1 0 256M 0 part /boot └─mmcblk1p2 179:2 0 7G 0 part /var/log.hdd / root@onecloud:~# blkid /dev/sda1 /dev/sda1: UUID=&#34;43823741-6590-4f7d-b1e4-527a3c7019e2&#34; BLOCK_SIZE=&#34;4096&#34; TYPE=&#34;ext4&#34; PARTUUID=&#34;43955ec2-925c-8344-8fd3-255c24e86c15&#34; 三、硬盘格式化与开机自动挂载 3.1 重新分区（清除旧分区表） sudo fdisk /dev/sda 交互操作步骤：">
