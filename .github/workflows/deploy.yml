@@ -13,23 +13,26 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build-deploy:
+  deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout（含主题 submodule）
+      - name: Checkout
         uses: actions/checkout@v4
-        with:
-          submodules: recursive
-          fetch-depth: 0
 
-      - name: 安装 Hugo
-        uses: peaceiris/actions-hugo@v3
-        with:
-          hugo-version: 'latest'
-          extended: true
+      # 仓库里的 public/ 已由本地 hugo 生成，但 baseURL 指向内网。
+      # 这里直接把内网地址替换成正式域名，无需在 CI 重装 Hugo / 拉主题，稳定且可复现。
+      - name: 将内网地址替换为正式域名
+        run: |
+          find public -type f -exec sed -i \
+            -e 's|http://192\.168\.0\.189:8088|https://sydrz.com|g' \
+            -e 's|192\.168\.0\.189:8088|sydrz.com|g' {} +
 
-      - name: 构建（使用正式域名）
-        run: hugo --minify -b https://sydrz.com/
+      - name: 校验无内网地址残留
+        run: |
+          if grep -rl '192\.168\.0\.189' public > /dev/null 2>&1; then
+            echo "仍有内网地址残留"; exit 1
+          fi
+          echo "链接替换完成，无内网地址残留"
 
       - name: 部署到 gh-pages 分支
         uses: peaceiris/actions-gh-pages@v4
