@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 	<channel>
 		<title>B站 on 我的 Hugo 博客</title>
-		<link>https://sydrz.com/tags/b%E7%AB%99/</link>
+		<link>https://blog.sydrz.com/tags/b%E7%AB%99/</link>
 		<description>Recent content in B站 on 我的 Hugo 博客</description>
 		<generator>Hugo</generator>
 		<language>zh-cn</language>
@@ -12,12 +12,12 @@
 		
 			<lastBuildDate>Fri, 26 Jun 2026 15:41:26 +0800</lastBuildDate>
 		
-			<atom:link href="https://sydrz.com/tags/b%E7%AB%99/index.xml" rel="self" type="application/rss+xml" />
+			<atom:link href="https://blog.sydrz.com/tags/b%E7%AB%99/index.xml" rel="self" type="application/rss+xml" />
 			<item>
 				<title>FFmpeg &#43; Nginx 实现 B 站推流直播</title>
-				<link>https://sydrz.com/posts/nginx-ffmpeg-streaming/</link>
+				<link>https://blog.sydrz.com/posts/nginx-ffmpeg-streaming/</link>
 				<pubDate>Fri, 26 Jun 2026 15:41:26 +0800</pubDate>
-				<guid>https://sydrz.com/posts/nginx-ffmpeg-streaming/</guid>
+				<guid>https://blog.sydrz.com/posts/nginx-ffmpeg-streaming/</guid>
 				<description>&lt;h1 id=&#34;简介&#34;&gt;简介&lt;/h1&gt;&#xA;&lt;p&gt;本教程以b站为例，介绍如何利用一台云服务器实现b站不间断推流直播。其他直播平台操作步骤大致相同，详细请参考平台介绍。&lt;/p&gt;&#xA;&lt;h1 id=&#34;硬件要求&#34;&gt;硬件要求&lt;/h1&gt;&#xA;&lt;p&gt;一台云服务器（带宽最好2M以上）&lt;/p&gt;&#xA;&lt;h1 id=&#34;配置教程&#34;&gt;配置教程&lt;/h1&gt;&#xA;&lt;h2 id=&#34;搭建nginx-rtmp服务器&#34;&gt;搭建nginx rtmp服务器&lt;/h2&gt;&#xA;&lt;p&gt;操作步骤参考树莓派FFmpeg搭配rtmp服务器实现直播推流&#xA;也可以直接执行一键安装脚本&lt;/p&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;sudo apt-get update&#xA;sudo apt install build-essential -y&#xA;sudo apt install libssl-dev -y&#xA;gcc --version&#xA;g++ --version&#xA;&#xA;&#xA;cd /usr/local&#xA;wget github.com/PCRE2Project/pcre2/releases/download/pcre2-10.40/pcre2-10.40.tar.gz&#xA;tar -zxf pcre2-10.40.tar.gz&#xA;cd pcre2-10.40&#xA;./configure&#xA;make&#xA;sudo make install&#xA;cd ..&#xA;wget http://zlib.net/zlib-1.2.13.tar.gz&#xA;tar -zxf zlib-1.2.13.tar.gz&#xA;cd zlib-1.2.13&#xA;./configure&#xA;make&#xA;sudo make install&#xA;cd ..&#xA;sudo apt install libssl-dev&#xA;&#xA;wget https://nginx.org/download/nginx-1.24.0.tar.gz&#xA;wget https://nginx.org/download/nginx-1.22.1.tar.gz&#xA;tar zxf nginx-1.22.1.tar.gz&#xA;git clone https://mirror.ghproxy.com/https://github.com/winshining/nginx-http-flv-module.git&#xA;cd nginx-1.22.1&#xA;./configure --add-module=/usr/local/nginx-http-flv-module&#xA;make&#xA;sudo make install&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&#34;获取b站推流码&#34;&gt;获取b站推流码&lt;/h2&gt;&#xA;&lt;p&gt;传送门：https://link.bilibili.com/p/center/index#/my-room/start-live&lt;/p&gt;</description>
 			</item>
 	</channel>

@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 	<channel>
 		<title>SWAP on 我的 Hugo 博客</title>
-		<link>https://sydrz.com/tags/swap/</link>
+		<link>https://blog.sydrz.com/tags/swap/</link>
 		<description>Recent content in SWAP on 我的 Hugo 博客</description>
 		<generator>Hugo</generator>
 		<language>zh-cn</language>
@@ -12,12 +12,12 @@
 		
 			<lastBuildDate>Fri, 26 Jun 2026 15:41:26 +0800</lastBuildDate>
 		
-			<atom:link href="https://sydrz.com/tags/swap/index.xml" rel="self" type="application/rss+xml" />
+			<atom:link href="https://blog.sydrz.com/tags/swap/index.xml" rel="self" type="application/rss+xml" />
 			<item>
 				<title>Linux Ubuntu 设置及删除SWAP虚拟内存详细教程</title>
-				<link>https://sydrz.com/posts/setup-swap-ubuntu/</link>
+				<link>https://blog.sydrz.com/posts/setup-swap-ubuntu/</link>
 				<pubDate>Fri, 26 Jun 2026 15:41:26 +0800</pubDate>
-				<guid>https://sydrz.com/posts/setup-swap-ubuntu/</guid>
+				<guid>https://blog.sydrz.com/posts/setup-swap-ubuntu/</guid>
 				<description>&lt;h1 id=&#34;linux-ubuntu-设置及删除swap虚拟内存详细教程&#34;&gt;Linux Ubuntu 设置及删除SWAP虚拟内存详细教程&lt;/h1&gt;&#xA;&lt;h3 id=&#34;设置swap&#34;&gt;设置SWAP&lt;/h3&gt;&#xA;&lt;p&gt;使用&lt;strong&gt;free -m&lt;/strong&gt;命令查看当前系统&lt;strong&gt;Swap&lt;/strong&gt;设置情况；&lt;/p&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt; root@SunPma ~ # free -m      // 查看当前Swap设置情况（可以看到当前系统并没有虚拟内存）&#xA;               total        used        free      shared  buff/cache   available&#xA; Mem:            981          73         807           0          99         787&#xA; Swap:             0           0           0&#xA; &#xA; root@SunPma ~ # mkdir /swap   // 创建Swap文件夹&#xA; &#xA; root@SunPma ~ # cd /swap      // 进入Swap文件夹&#xA; &#xA; root@SunPma ~/swap # dd if=/dev/zero of=swapfile bs=1M count=2048  // 创建一个2G的内存配置文件&#xA; 2048+0 records in&#xA; 2048+0 records out&#xA; 2147483648 bytes (2.1 GB, 2.0 GiB) copied, 2.13948 s, 1.0 GB/s&#xA; &#xA; root@SunPma ~/swap # chmod 0600 swapfile    // 设置为600权限&#xA; &#xA; root@SunPma ~/swap # mkswap swapfile        // 将配置文件转换成Swap文件&#xA; Setting up swapspace version 1, size = 2 GiB (2147479552 bytes)&#xA; no label, UUID=7a6f9b23-6de5-444d-bf08-0c67bc309317&#xA; &#xA; root@SunPma ~/swap # swapon swapfile       // 激活Swap文件&#xA; &#xA; root@SunPma ~/swap # free -m               // 再次查看Swap情况，确定是否设置成功&#xA;               total        used        free      shared  buff/cache   available&#xA; Mem:            981          74          67           0         839         761&#xA; Swap:          2047           0        2047&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;&lt;strong&gt;注意：设置完成后的虚拟内存会在重新启动后失效；&lt;/strong&gt; 如果需要永久生效，可以修改/etc/fstab文件，在最后添加如下代码：&lt;/p&gt;</description>
 			</item>
 	</channel>

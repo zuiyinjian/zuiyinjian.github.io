@@ -20,7 +20,7 @@
 [root@localhost ~]# df -h Filesystem Size Used Avail Use% Mounted on /dev/mapper/VolGroup-lv_root 26G 2.9G 22G 13% / tmpfs 1.9G 0 1.9G 0% /dev/shm /dev/xvda1 485M 32M 428M 7% /boot 2. 磁盘分区 2.1 显示机器当前的磁盘: 命令fdisk -l
 [root@localhost ~]# fdisk -l /dev/xvdb Disk /dev/xvdb: 53.7 GB, 53687091200 bytes 255 heads, 63 sectors/track, 6527 cylinders Units = cylinders of 16065 * 512 = 8225280 bytes Sector size (logical/physical): 512 bytes / 512 bytes I/O size (minimum/optimal): 512 bytes / 512 bytes Disk identifier: 0x00000000 注:这里知道新增磁盘为/dev/xvdb,就直接指定了,缩减显示篇幅。">
 
-    <meta property="og:url" content="https://sydrz.com/posts/linux-disk-partition-mount/">
+    <meta property="og:url" content="https://blog.sydrz.com/posts/linux-disk-partition-mount/">
 	<meta property="og:site_name" content="我的 Hugo 博客">
 	<meta property="og:title" content="Linux 磁盘分区、格式化、目录挂载">
 	<meta property="og:description" content="实验环境: Citrix虚拟化, RHEL6.4系统环境 本文目的: 熟悉Linux的基本磁盘分区、格式化、目录挂载。
