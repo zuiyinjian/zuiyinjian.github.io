@@ -2,6 +2,39 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>http://192.168.0.189:8088/categories/</loc>
+    <lastmod>2026-12-16T19:06:26+08:00</lastmod>
+  </url><url>
+    <loc>http://192.168.0.189:8088/tags/gitea/</loc>
+    <lastmod>2026-12-16T19:06:26+08:00</lastmod>
+  </url><url>
+    <loc>http://192.168.0.189:8088/tags/hugo/</loc>
+    <lastmod>2026-12-16T19:06:26+08:00</lastmod>
+  </url><url>
+    <loc>http://192.168.0.189:8088/tags/nginx/</loc>
+    <lastmod>2026-12-16T19:06:26+08:00</lastmod>
+  </url><url>
+    <loc>http://192.168.0.189:8088/posts/</loc>
+    <lastmod>2026-12-16T19:06:26+08:00</lastmod>
+  </url><url>
+    <loc>http://192.168.0.189:8088/tags/rsync/</loc>
+    <lastmod>2026-12-16T19:06:26+08:00</lastmod>
+  </url><url>
+    <loc>http://192.168.0.189:8088/tags/</loc>
+    <lastmod>2026-12-16T19:06:26+08:00</lastmod>
+  </url><url>
+    <loc>http://192.168.0.189:8088/posts/hugo-auto-publish-workflow/</loc>
+    <lastmod>2026-12-16T19:06:26+08:00</lastmod>
+  </url><url>
+    <loc>http://192.168.0.189:8088/categories/%E5%8D%9A%E5%AE%A2/</loc>
+    <lastmod>2026-12-16T19:06:26+08:00</lastmod>
+  </url><url>
+    <loc>http://192.168.0.189:8088/</loc>
+    <lastmod>2026-12-16T19:06:26+08:00</lastmod>
+  </url><url>
+    <loc>http://192.168.0.189:8088/tags/%E8%87%AA%E5%8A%A8%E5%8C%96%E9%83%A8%E7%BD%B2/</loc>
+    <lastmod>2026-12-16T19:06:26+08:00</lastmod>
+  </url><url>
     <loc>http://192.168.0.189:8088/tags/1panel/</loc>
     <lastmod>2026-06-30T19:20:14+08:00</lastmod>
   </url><url>
@@ -12,15 +45,6 @@
     <lastmod>2026-06-30T19:20:14+08:00</lastmod>
   </url><url>
     <loc>http://192.168.0.189:8088/posts/opt%E7%9B%AE%E5%BD%95%E8%BF%81%E7%A7%BB%E8%87%B3%E5%A4%96%E7%BD%AE%E7%A1%AC%E7%9B%98%E5%85%A8%E8%AE%B0%E5%BD%95/</loc>
-    <lastmod>2026-06-30T19:20:14+08:00</lastmod>
-  </url><url>
-    <loc>http://192.168.0.189:8088/posts/</loc>
-    <lastmod>2026-06-30T19:20:14+08:00</lastmod>
-  </url><url>
-    <loc>http://192.168.0.189:8088/tags/</loc>
-    <lastmod>2026-06-30T19:20:14+08:00</lastmod>
-  </url><url>
-    <loc>http://192.168.0.189:8088/</loc>
     <lastmod>2026-06-30T19:20:14+08:00</lastmod>
   </url><url>
     <loc>http://192.168.0.189:8088/tags/%E7%8E%A9%E5%AE%A2%E4%BA%91/</loc>
@@ -36,9 +60,6 @@
     <lastmod>2026-06-26T15:41:26+08:00</lastmod>
   </url><url>
     <loc>http://192.168.0.189:8088/tags/b%E7%AB%99/</loc>
-    <lastmod>2026-06-26T15:41:26+08:00</lastmod>
-  </url><url>
-    <loc>http://192.168.0.189:8088/categories/</loc>
     <lastmod>2026-06-26T15:41:26+08:00</lastmod>
   </url><url>
     <loc>http://192.168.0.189:8088/tags/cloudflared/</loc>
@@ -80,13 +101,7 @@
     <loc>http://192.168.0.189:8088/tags/ftp/</loc>
     <lastmod>2026-06-26T15:41:26+08:00</lastmod>
   </url><url>
-    <loc>http://192.168.0.189:8088/tags/gitea/</loc>
-    <lastmod>2026-06-26T15:41:26+08:00</lastmod>
-  </url><url>
     <loc>http://192.168.0.189:8088/categories/hugo/</loc>
-    <lastmod>2026-06-26T15:41:26+08:00</lastmod>
-  </url><url>
-    <loc>http://192.168.0.189:8088/tags/hugo/</loc>
     <lastmod>2026-06-26T15:41:26+08:00</lastmod>
   </url><url>
     <loc>http://192.168.0.189:8088/posts/hugo-stack-theme-mod/</loc>
@@ -105,9 +120,6 @@
     <lastmod>2026-06-26T15:41:26+08:00</lastmod>
   </url><url>
     <loc>http://192.168.0.189:8088/tags/lnmp/</loc>
-    <lastmod>2026-06-26T15:41:26+08:00</lastmod>
-  </url><url>
-    <loc>http://192.168.0.189:8088/tags/nginx/</loc>
     <lastmod>2026-06-26T15:41:26+08:00</lastmod>
   </url><url>
     <loc>http://192.168.0.189:8088/tags/onecloud/</loc>

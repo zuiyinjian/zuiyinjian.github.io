@@ -10,9 +10,44 @@
 		
 		
 		
-			<lastBuildDate>Tue, 30 Jun 2026 19:20:14 +0800</lastBuildDate>
+			<lastBuildDate>Wed, 16 Dec 2026 19:06:26 +0800</lastBuildDate>
 		
 			<atom:link href="http://192.168.0.189:8088/tags/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Gitea</title>
+				<link>http://192.168.0.189:8088/tags/gitea/</link>
+				<pubDate>Wed, 16 Dec 2026 19:06:26 +0800</pubDate>
+				<guid>http://192.168.0.189:8088/tags/gitea/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Hugo</title>
+				<link>http://192.168.0.189:8088/tags/hugo/</link>
+				<pubDate>Wed, 16 Dec 2026 19:06:26 +0800</pubDate>
+				<guid>http://192.168.0.189:8088/tags/hugo/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Nginx</title>
+				<link>http://192.168.0.189:8088/tags/nginx/</link>
+				<pubDate>Wed, 16 Dec 2026 19:06:26 +0800</pubDate>
+				<guid>http://192.168.0.189:8088/tags/nginx/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Rsync</title>
+				<link>http://192.168.0.189:8088/tags/rsync/</link>
+				<pubDate>Wed, 16 Dec 2026 19:06:26 +0800</pubDate>
+				<guid>http://192.168.0.189:8088/tags/rsync/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>自动化部署</title>
+				<link>http://192.168.0.189:8088/tags/%E8%87%AA%E5%8A%A8%E5%8C%96%E9%83%A8%E7%BD%B2/</link>
+				<pubDate>Wed, 16 Dec 2026 19:06:26 +0800</pubDate>
+				<guid>http://192.168.0.189:8088/tags/%E8%87%AA%E5%8A%A8%E5%8C%96%E9%83%A8%E7%BD%B2/</guid>
+				<description></description>
+			</item>
 			<item>
 				<title>1Panel</title>
 				<link>http://192.168.0.189:8088/tags/1panel/</link>
@@ -119,20 +154,6 @@
 				<description></description>
 			</item>
 			<item>
-				<title>Gitea</title>
-				<link>http://192.168.0.189:8088/tags/gitea/</link>
-				<pubDate>Fri, 26 Jun 2026 15:41:26 +0800</pubDate>
-				<guid>http://192.168.0.189:8088/tags/gitea/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Hugo</title>
-				<link>http://192.168.0.189:8088/tags/hugo/</link>
-				<pubDate>Fri, 26 Jun 2026 15:41:26 +0800</pubDate>
-				<guid>http://192.168.0.189:8088/tags/hugo/</guid>
-				<description></description>
-			</item>
-			<item>
 				<title>Linux</title>
 				<link>http://192.168.0.189:8088/tags/linux/</link>
 				<pubDate>Fri, 26 Jun 2026 15:41:26 +0800</pubDate>
@@ -144,13 +165,6 @@
 				<link>http://192.168.0.189:8088/tags/lnmp/</link>
 				<pubDate>Fri, 26 Jun 2026 15:41:26 +0800</pubDate>
 				<guid>http://192.168.0.189:8088/tags/lnmp/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Nginx</title>
-				<link>http://192.168.0.189:8088/tags/nginx/</link>
-				<pubDate>Fri, 26 Jun 2026 15:41:26 +0800</pubDate>
-				<guid>http://192.168.0.189:8088/tags/nginx/</guid>
 				<description></description>
 			</item>
 			<item>
