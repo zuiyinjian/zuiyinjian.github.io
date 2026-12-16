@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-cn">
+  <head>
+    <title>从写文章到上线只要点一下：我的 Hugo 博客自动化发布流程 // 我的 Hugo 博客</title>
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <meta charset="utf-8" />
+    <meta name="generator" content="Hugo 0.163.3">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="author" content="你的名字" />
+    <meta name="description" content="" />
+    <link rel="stylesheet" href="/css/main.min.569d8ddcbe7450b0f770ca9e4226a20fd9519775a3c0f99b3781d50c767af0ee.css" />
+    
+
+    
+    
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="从写文章到上线只要点一下：我的 Hugo 博客自动化发布流程">
+	<meta name="twitter:description" content="很久没用 Hugo 了，最近重新把博客捡起来，顺手把整套「写作 → 提交 → 上线」的流程重做了一遍。目标是：写完文章不用敲一串命令，点一个按钮就能发布；同时服务器不装任何构建工具，只负责托管静态文件。
+这篇文章记录整套架构和关键配置，供有类似需求的朋友参考。文中的地址、账号、路径均已用占位符替换，请按自己的环境填写。
+一、为什么这么设计 先说清楚约束和目标：
+写作在一台日常电脑（macOS）上完成； 有一台常开的家用服务器，希望它只托管静态页，不装 Hugo、不做构建； 文章要能版本管理、能回溯； 发布动作尽可能简单，最好一键完成； 即便忘记手动发布，网站也能最终同步到最新内容。 基于这些约束，最终选了这个组合：
+环节 工具 职责 写作端 Hugo（macOS 本地） 写 Markdown、生成 public/ 静态文件 版本库 自建 Gitea 存放源码 &#43; 生成的 public/，作为中转 服务器 Git &#43; rsync &#43; cron 拉取仓库、同步到站点目录 Web nginx（容器） 纯静态托管 public/ 可选前端 Electron 写作台 图形化新建/编辑/发布 核心思路一句话：构建在写作端完成，服务器只做「拉取 &#43; 同步」。这样服务器保持极简，也避免两端 Hugo 版本不一致导致渲染差异。
+[写作端 macOS] [中转] [服务器] 写 Markdown │ hugo 生成 public/ │ git commit &#43; push ──────────&gt; Gitea 仓库 │ └── git pull ──&gt; rsync ──&gt; nginx ──&gt; 网站 (cron 每 5 分钟兜底) 有个刻意的选择：把生成的 public/ 也提交进 Git。这样服务器完全不需要 Hugo，只要会 git pull 和 rsync 就行；代价是仓库里会有构建产物，但对个人博客来说完全可接受。">
+
+    <meta property="og:url" content="https://sydrz.com/posts/hugo-auto-publish-workflow/">
+	<meta property="og:site_name" content="我的 Hugo 博客">
+	<meta property="og:title" content="从写文章到上线只要点一下：我的 Hugo 博客自动化发布流程">
+	<meta property="og:description" content="很久没用 Hugo 了，最近重新把博客捡起来，顺手把整套「写作 → 提交 → 上线」的流程重做了一遍。目标是：写完文章不用敲一串命令，点一个按钮就能发布；同时服务器不装任何构建工具，只负责托管静态文件。
+这篇文章记录整套架构和关键配置，供有类似需求的朋友参考。文中的地址、账号、路径均已用占位符替换，请按自己的环境填写。
+一、为什么这么设计 先说清楚约束和目标：
+写作在一台日常电脑（macOS）上完成； 有一台常开的家用服务器，希望它只托管静态页，不装 Hugo、不做构建； 文章要能版本管理、能回溯； 发布动作尽可能简单，最好一键完成； 即便忘记手动发布，网站也能最终同步到最新内容。 基于这些约束，最终选了这个组合：
+环节 工具 职责 写作端 Hugo（macOS 本地） 写 Markdown、生成 public/ 静态文件 版本库 自建 Gitea 存放源码 &#43; 生成的 public/，作为中转 服务器 Git &#43; rsync &#43; cron 拉取仓库、同步到站点目录 Web nginx（容器） 纯静态托管 public/ 可选前端 Electron 写作台 图形化新建/编辑/发布 核心思路一句话：构建在写作端完成，服务器只做「拉取 &#43; 同步」。这样服务器保持极简，也避免两端 Hugo 版本不一致导致渲染差异。
+[写作端 macOS] [中转] [服务器] 写 Markdown │ hugo 生成 public/ │ git commit &#43; push ──────────&gt; Gitea 仓库 │ └── git pull ──&gt; rsync ──&gt; nginx ──&gt; 网站 (cron 每 5 分钟兜底) 有个刻意的选择：把生成的 public/ 也提交进 Git。这样服务器完全不需要 Hugo，只要会 git pull 和 rsync 就行；代价是仓库里会有构建产物，但对个人博客来说完全可接受。">
+	<meta property="og:locale" content="zh_cn">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2026-12-16T19:06:26+08:00">
+		<meta property="article:modified_time" content="2026-12-16T19:06:26+08:00">
+		<meta property="article:tag" content="Hugo">
+		<meta property="article:tag" content="Gitea">
+		<meta property="article:tag" content="Rsync">
+		<meta property="article:tag" content="Nginx">
+		<meta property="article:tag" content="自动化部署">
+
+
+  </head>
+  <body>
+    <header class="app-header">
+      <a href="/"><img class="app-header-avatar" src="/images/avatar.png" alt="你的名字" /></a>
+      <span class="app-header-title">我的 Hugo 博客</span>
+      <nav class="app-header-menu">
+          <a class="app-header-menu-item" href="/">主页</a>
+             - 
+          
+          <a class="app-header-menu-item" href="/tags/">标签</a>
+             - 
+          
+          <a class="app-header-menu-item" href="/about/">关于我</a>
+      </nav>
+      <p>一个热爱技术与生活的博主</p>
+      <div class="app-header-social">
+        
+          <a href="https://space.bilibili.com/337405147" target="_blank" rel="noreferrer noopener me">
+            <svg class="icon icon-brand-bilibili" viewBox="0 0 24 24" fill="currentColor"><title>Bilibili</title><path d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 0 1-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373.347 0 .653.124.92.373L9.653 4.44c.071.071.134.142.187.213h4.267a.836.836 0 0 1 .16-.213l2.853-2.747c.267-.249.573-.373.92-.373.347 0 .662.151.929.4.267.249.391.551.391.907 0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c0-.373.129-.689.386-.947.258-.257.574-.386.947-.386zm8 0c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373Z"/></svg>
+          </a>
+        
+      </div>
+    </header>
+    <main class="app-container">
+      
+  <article class="post">
+    <header class="post-header">
+      <h1 class ="post-title">从写文章到上线只要点一下：我的 Hugo 博客自动化发布流程</h1>
+      <div class="post-meta">
+        <div>
+          <svg class="icon icon-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><title>calendar</title><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          Dec 16, 2026
+        </div>
+        <div>
+          <svg class="icon icon-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><title>clock</title><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          3 min read
+        </div>
+        <div>
+          <svg class="icon icon-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><title>tag</title><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+              <a class="tag" href="/tags/hugo/">Hugo</a>
+              <a class="tag" href="/tags/gitea/">Gitea</a>
+              <a class="tag" href="/tags/rsync/">Rsync</a>
+              <a class="tag" href="/tags/nginx/">Nginx</a>
+              <a class="tag" href="/tags/%E8%87%AA%E5%8A%A8%E5%8C%96%E9%83%A8%E7%BD%B2/">自动化部署</a>
+        </div>
+      </div>
+    </header>
+    <div class="post-content">
+      <p>很久没用 Hugo 了，最近重新把博客捡起来，顺手把整套「写作 → 提交 → 上线」的流程重做了一遍。目标是：<strong>写完文章不用敲一串命令，点一个按钮就能发布</strong>；同时服务器不装任何构建工具，只负责托管静态文件。</p>
+<p>这篇文章记录整套架构和关键配置，供有类似需求的朋友参考。文中的地址、账号、路径均已用占位符替换，请按自己的环境填写。</p>
+<hr>
+<h2 id="一为什么这么设计">一、为什么这么设计</h2>
+<p>先说清楚约束和目标：</p>
+<ul>
+<li>写作在一台日常电脑（macOS）上完成；</li>
+<li>有一台常开的家用服务器，希望它<strong>只托管静态页</strong>，不装 Hugo、不做构建；</li>
+<li>文章要能版本管理、能回溯；</li>
+<li>发布动作尽可能简单，最好一键完成；</li>
+<li>即便忘记手动发布，网站也能最终同步到最新内容。</li>
+</ul>
+<p>基于这些约束，最终选了这个组合：</p>
+<table>
+	<thead>
+			<tr>
+					<th>环节</th>
+					<th>工具</th>
+					<th>职责</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>写作端</td>
+					<td>Hugo（macOS 本地）</td>
+					<td>写 Markdown、生成 <code>public/</code> 静态文件</td>
+			</tr>
+			<tr>
+					<td>版本库</td>
+					<td>自建 Gitea</td>
+					<td>存放源码 + 生成的 <code>public/</code>，作为中转</td>
+			</tr>
+			<tr>
+					<td>服务器</td>
+					<td>Git + rsync + cron</td>
+					<td>拉取仓库、同步到站点目录</td>
+			</tr>
+			<tr>
+					<td>Web</td>
+					<td>nginx（容器）</td>
+					<td>纯静态托管 <code>public/</code></td>
+			</tr>
+			<tr>
+					<td>可选前端</td>
+					<td>Electron 写作台</td>
+					<td>图形化新建/编辑/发布</td>
+			</tr>
+	</tbody>
+</table>
+<p>核心思路一句话：<strong>构建在写作端完成，服务器只做「拉取 + 同步」</strong>。这样服务器保持极简，也避免两端 Hugo 版本不一致导致渲染差异。</p>
+<pre tabindex="0"><code>[写作端 macOS]                [中转]                 [服务器]
+ 写 Markdown                                          
+     │                                                 
+  hugo 生成 public/                                    
+     │                                                 
+  git commit + push ──────────&gt; Gitea 仓库                
+                                    │                   
+                                    └── git pull ──&gt; rsync ──&gt; nginx ──&gt; 网站
+                                                       (cron 每 5 分钟兜底)
+</code></pre><p>有个刻意的选择：<strong>把生成的 <code>public/</code> 也提交进 Git</strong>。这样服务器完全不需要 Hugo，只要会 <code>git pull</code> 和 <code>rsync</code> 就行；代价是仓库里会有构建产物，但对个人博客来说完全可接受。</p>
+<hr>
+<h2 id="二写作端hugo-本地环境">二、写作端：Hugo 本地环境</h2>
+<p>安装 Hugo（macOS）：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>brew install hugo
+</span></span></code></pre></div><p>新建站点后，日常写作只关心 <code>content/posts/</code> 目录下的 Markdown 文件。每篇文章开头是 front matter（YAML 或 TOML 均可）：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-markdown" data-lang="markdown"><span style="display:flex;"><span>---
+</span></span><span style="display:flex;"><span>title: &#34;文章标题&#34;
+</span></span><span style="display:flex;"><span>date: 2026-12-16
+</span></span><span style="display:flex;"><span>categories: [&#34;随笔&#34;]
+</span></span><span style="display:flex;"><span>tags: [&#34;Hugo&#34;]
+</span></span><span style="display:flex;"><span>---
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>正文……
+</span></span></code></pre></div><p>本地实时预览：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>hugo server -D
+</span></span></code></pre></div><hr>
+<h2 id="三版本库自建-gitea">三、版本库：自建 Gitea</h2>
+<p>在服务器上用容器跑一个 Gitea，建一个私有仓库，比如 <code>my-blog</code>。写作端生成一对 SSH key 并加到 Gitea 账号里，然后把仓库 clone 到本地：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>git clone ssh://git@&lt;服务器IP&gt;:&lt;SSH端口&gt;/&lt;用户名&gt;/my-blog.git
+</span></span></code></pre></div><p>两个容易踩的坑：</p>
+<ol>
+<li>
+<p><strong>容器里 Gitea 自带 SSH 服务和宿主 sshd 抢 22 端口</strong>，会导致容器反复重启。解决办法是在 compose 环境里关掉内置 SSH：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">environment</span>:
+</span></span><span style="display:flex;"><span>  - <span style="color:#ae81ff">GITEA__server__START_SSH_SERVER=false</span>
+</span></span></code></pre></div><p>然后统一走宿主 sshd 的端口。注意这类配置如果由面板模板托管，改容器内的配置会被覆盖，<strong>要改 compose 文件本身</strong>。</p>
+</li>
+<li>
+<p>Gitea 初始化时如果 Hive/数据库参数不全会装失败，按提示把缺失字段补齐即可。</p>
+</li>
+</ol>
+<hr>
+<h2 id="四服务器端只做同步和托管">四、服务器端：只做同步和托管</h2>
+<h3 id="1-部署脚本">1. 部署脚本</h3>
+<p>服务器上放一个 <code>deploy.sh</code>，做两件事：拉取最新仓库、把 <code>public/</code> 同步到站点目录。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e">#!/bin/bash
+</span></span></span><span style="display:flex;"><span>REPO_DIR<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;&lt;你的仓库路径&gt;&#34;</span>
+</span></span><span style="display:flex;"><span>SITE_DIR<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;&lt;nginx 站点目录&gt;&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>cd <span style="color:#e6db74">&#34;</span>$REPO_DIR<span style="color:#e6db74">&#34;</span> <span style="color:#f92672">||</span> exit <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>git pull origin main
+</span></span><span style="display:flex;"><span>rsync -av --delete <span style="color:#e6db74">&#34;</span>$REPO_DIR<span style="color:#e6db74">/public/&#34;</span> <span style="color:#e6db74">&#34;</span>$SITE_DIR<span style="color:#e6db74">/&#34;</span>
+</span></span></code></pre></div><ul>
+<li><code>--delete</code> 保证站点目录和 <code>public/</code> 完全一致，删掉的文章也会从站点移除；</li>
+<li>把脚本设为可执行：<code>chmod +x deploy.sh</code>。</li>
+</ul>
+<h3 id="2-定时兜底">2. 定时兜底</h3>
+<p>加一条 crontab，即使忘记手动发布，5 分钟内也会自动同步一次：</p>
+<pre tabindex="0"><code class="language-cron" data-lang="cron">*/5 * * * * /bin/bash &lt;你的仓库路径&gt;/deploy.sh &gt;&gt; &lt;你的仓库路径&gt;/deploy.log 2&gt;&amp;1
+</code></pre><h3 id="3-nginx-静态托管">3. nginx 静态托管</h3>
+<p>用容器跑 nginx，把站点目录挂载为 <code>/usr/share/nginx/html:ro</code> 只读挂载。网站地址形如 <code>http://&lt;服务器IP&gt;:&lt;端口&gt;/</code>。</p>
+<p>服务器这一侧到此为止——没有 Hugo，没有构建，只有 Git、rsync、cron 和 nginx。</p>
+<hr>
+<h2 id="五一键发布脚本">五、一键发布脚本</h2>
+<p>写作端放一个脚本 <code>deploy-blog.sh</code>，四步串起来：生成 → 提交 → 推送 → 触发服务器同步。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e">#!/bin/bash
+</span></span></span><span style="display:flex;"><span>set -e
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>SITE_DIR<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;&lt;本地博客目录&gt;&#34;</span>
+</span></span><span style="display:flex;"><span>BASE_URL<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;http://&lt;服务器IP&gt;:&lt;端口&gt;/&#34;</span>
+</span></span><span style="display:flex;"><span>REMOTE_HOST<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;&lt;用户名&gt;@&lt;服务器IP&gt;&#34;</span>
+</span></span><span style="display:flex;"><span>DEPLOY_SCRIPT<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;&lt;服务器上的 deploy.sh 路径&gt;&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;==&gt; [1/4] 生成静态页&#34;</span>
+</span></span><span style="display:flex;"><span>cd <span style="color:#e6db74">&#34;</span>$SITE_DIR<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>hugo -b <span style="color:#e6db74">&#34;</span>$BASE_URL<span style="color:#e6db74">&#34;</span> --cleanDestinationDir 2&gt;&amp;<span style="color:#ae81ff">1</span> | tail -4
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;==&gt; [2/4] 提交改动&#34;</span>
+</span></span><span style="display:flex;"><span>git add -A
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> git diff --cached --quiet; <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex;"><span>    echo <span style="color:#e6db74">&#34;    无改动，跳过提交&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">else</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># 提交说明：优先用手动传参，否则自动取本次改动文章的 title</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> <span style="color:#f92672">[</span> -n <span style="color:#e6db74">&#34;</span>$1<span style="color:#e6db74">&#34;</span> <span style="color:#f92672">]</span>; <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex;"><span>        MSG<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;</span>$1<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">else</span>
+</span></span><span style="display:flex;"><span>        TITLES<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">while</span> IFS<span style="color:#f92672">=</span> read -r f; <span style="color:#66d9ef">do</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">[</span> -z <span style="color:#e6db74">&#34;</span>$f<span style="color:#e6db74">&#34;</span> <span style="color:#f92672">]</span> <span style="color:#f92672">&amp;&amp;</span> <span style="color:#66d9ef">continue</span>
+</span></span><span style="display:flex;"><span>            t<span style="color:#f92672">=</span><span style="color:#66d9ef">$(</span>grep -m1 -E <span style="color:#e6db74">&#39;^title[[:space:]]*[:=]&#39;</span> <span style="color:#e6db74">&#34;</span>$f<span style="color:#e6db74">&#34;</span> 2&gt;/dev/null <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>                | sed -E <span style="color:#e6db74">&#34;s/^title[[:space:]]*[:=][[:space:]]*//; s/^[&#39;\&#34;]//; s/[&#39;\&#34;]</span>$<span style="color:#e6db74">//&#34;</span> <span style="color:#f92672">||</span> true<span style="color:#66d9ef">)</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">[</span> -z <span style="color:#e6db74">&#34;</span>$t<span style="color:#e6db74">&#34;</span> <span style="color:#f92672">]</span> <span style="color:#f92672">&amp;&amp;</span> <span style="color:#66d9ef">continue</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> <span style="color:#f92672">[</span> -z <span style="color:#e6db74">&#34;</span>$TITLES<span style="color:#e6db74">&#34;</span> <span style="color:#f92672">]</span>; <span style="color:#66d9ef">then</span> TITLES<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;</span>$t<span style="color:#e6db74">&#34;</span>; <span style="color:#66d9ef">else</span> TITLES<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>TITLES<span style="color:#e6db74">}</span><span style="color:#e6db74">、</span><span style="color:#e6db74">${</span>t<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>; <span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">done</span> &lt; &lt;<span style="color:#f92672">(</span>git -c core.quotepath<span style="color:#f92672">=</span>false diff --cached --name-only <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>                    --diff-filter<span style="color:#f92672">=</span>AM -- <span style="color:#e6db74">&#39;content/&#39;</span> | grep -E <span style="color:#e6db74">&#39;\.md$&#39;</span> <span style="color:#f92672">||</span> true<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>        MSG<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>TITLES<span style="color:#66d9ef">:-</span>博客更新 <span style="color:#66d9ef">$(</span>date <span style="color:#e6db74">&#39;+%Y-%m-%d %H:%M&#39;</span><span style="color:#66d9ef">)</span><span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex;"><span>    echo <span style="color:#e6db74">&#34;    提交说明: </span>$MSG<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>    git commit -m <span style="color:#e6db74">&#34;</span>$MSG<span style="color:#e6db74">&#34;</span> 2&gt;&amp;<span style="color:#ae81ff">1</span> | tail -2
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;==&gt; [3/4] 推送到版本库&#34;</span>
+</span></span><span style="display:flex;"><span>git push origin main 2&gt;&amp;<span style="color:#ae81ff">1</span> | tail -3
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;==&gt; [4/4] 触发服务器立即同步&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> ssh -o ConnectTimeout<span style="color:#f92672">=</span><span style="color:#ae81ff">10</span> <span style="color:#e6db74">&#34;</span>$REMOTE_HOST<span style="color:#e6db74">&#34;</span> <span style="color:#e6db74">&#34;/bin/bash </span>$DEPLOY_SCRIPT<span style="color:#e6db74">&#34;</span> &gt;/dev/null 2&gt;&amp;1; <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex;"><span>    echo <span style="color:#e6db74">&#34;    已同步&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">else</span>
+</span></span><span style="display:flex;"><span>    echo <span style="color:#e6db74">&#34;    立即同步失败，cron 会在 5 分钟内自动补上&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;发布完成：</span>$BASE_URL<span style="color:#e6db74">&#34;</span>
+</span></span></code></pre></div><p>用法：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>~/deploy-blog.sh                  <span style="color:#75715e"># 自动用改动文章的标题作为提交说明</span>
+</span></span><span style="display:flex;"><span>~/deploy-blog.sh <span style="color:#e6db74">&#34;自定义说明&#34;</span>      <span style="color:#75715e"># 手动指定提交说明</span>
+</span></span></code></pre></div><p><strong>自动标题</strong>这一行是整个脚本里最实用的小技巧：它从本次暂存的文章里提取 <code>title</code> 字段，兼容 <code>title: &quot;xxx&quot;</code> 和 <code>title = &quot;xxx&quot;</code> 两种写法，还会去掉首尾引号。这样提交历史里每一条都是有意义的文章标题，而不是清一色的 <code>update</code>。</p>
+<p>第 4 步即时同步失败也不影响最终结果——服务器上的 cron 会兜底。</p>
+<hr>
+<h2 id="六可选给流程做个桌面写作台">六、可选：给流程做个桌面写作台</h2>
+<p>命令行已经够用，但为了「以后一点就操作」，又用 Electron 包了一个图形界面。功能很直接：</p>
+<ul>
+<li>左侧文章列表（可搜索），右侧 Markdown 编辑器；</li>
+<li>顶部按钮：<code>+ 新建文章</code>、<code>保存</code>、<code>一键发布</code>、<code>打开网站</code>；</li>
+<li>底部显示 git 分支、工作区状态和最近提交，发布时显示四步进度和实时日志。</li>
+</ul>
+<p>实现上两个关键点：</p>
+<ol>
+<li>渲染进程直接读写本地文件和执行脚本，所以用 <code>nodeIntegration: true</code> + <code>contextIsolation: false</code>，通过 <code>ipcRenderer</code> 和主进程通信；</li>
+<li>macOS 上双击 <code>.command</code> 启动时要注意环境变量污染——如果终端里恰好设了 <code>ELECTRON_RUN_AS_NODE=1</code>，Electron 会当成普通 Node 跑、不弹窗口，所以启动脚本里要先 <code>unset ELECTRON_RUN_AS_NODE</code>。首次运行被系统拦截时，给应用做一次 ad-hoc 签名即可。</li>
+</ol>
+<p>这个界面本质上就是把上面那个脚本的四个步骤搬到了按钮上，底层流程完全一样。</p>
+<hr>
+<h2 id="七日常使用流程">七、日常使用流程</h2>
+<p>搭好之后，写一篇新文章的实际操作就三步：</p>
+<ol>
+<li>在写作台里 <code>+ 新建文章</code>，填标题，写完正文，<code>保存</code>；</li>
+<li>点 <code>一键发布</code>（或者直接跑 <code>~/deploy-blog.sh</code>）；</li>
+<li>点 <code>打开网站</code> 看效果。</li>
+</ol>
+<p>背后发生的事情：</p>
+<pre tabindex="0"><code>hugo 生成 public/ → git commit（标题自动识别）→ push → 服务器 git pull + rsync → nginx 更新
+</code></pre><p>就算什么都不点，服务器的 cron 每 5 分钟也会拉一次，所以网站永远不会落后太久。</p>
+<hr>
+<h2 id="八小结">八、小结</h2>
+<p>这套流程的价值在于<strong>职责分离</strong>：写作端负责产出，Git 负责中转和版本管理，服务器只负责托管。服务器保持极简，发布动作压缩到一次点击，同时兼顾了「手动立即生效」和「定时自动兜底」两条路径。</p>
+<p>如果你也有一台常开的机器和一个想好好写博客的念头，这套方案值得试试。所有配置里涉及的地址、账号、路径，都按自己的环境替换即可。</p>
+<hr>
+<p><em>文中出现的 <code>&lt;服务器IP&gt;</code>、<code>&lt;用户名&gt;</code>、<code>&lt;端口&gt;</code> 及各处路径均为占位符，请根据实际环境填写。</em></p>
+
+    </div>
+    <div class="post-footer">
+      
+    </div>
+  </article>
+
+    </main>
+  </body>
+</html>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>源码编译 on 我的 Hugo 博客</title>
+		<link>https://sydrz.com/tags/%E6%BA%90%E7%A0%81%E7%BC%96%E8%AF%91/</link>
+		<description>Recent content in 源码编译 on 我的 Hugo 博客</description>
+		<generator>Hugo</generator>
+		<language>zh-cn</language>
+		
+		
+		
+		
+			<lastBuildDate>Fri, 26 Jun 2026 15:41:26 +0800</lastBuildDate>
+		
+			<atom:link href="https://sydrz.com/tags/%E6%BA%90%E7%A0%81%E7%BC%96%E8%AF%91/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Debian/Ubuntu 使用源码编译安装 Nginx</title>
+				<link>https://sydrz.com/posts/compile-install-nginx/</link>
+				<pubDate>Fri, 26 Jun 2026 15:41:26 +0800</pubDate>
+				<guid>https://sydrz.com/posts/compile-install-nginx/</guid>
+				<description>&lt;h2 id=&#34;前言&#34;&gt;前言&lt;/h2&gt;&#xA;&lt;p&gt;Nginx是一款轻量级的 HTTP 服务器，也可以用于服务端的反向代理和负载均衡。在 Debian/Ubuntu 系统可以通过 apt 进行安装，但是这里主要讲如何通过源码进行编译安装。演示的系统是 Debian，Ubuntu系统尚未测试，可参考。&lt;/p&gt;&#xA;&lt;h2 id=&#34;环境准备&#34;&gt;环境准备&lt;/h2&gt;&#xA;&lt;h3 id=&#34;1查询软件包更新&#34;&gt;1.查询软件包更新&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;apt update&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&#34;2安装gcc编译器&#34;&gt;2.安装gcc编译器&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;apt install -y build-essential&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&#34;3安装正则库&#34;&gt;3.安装正则库&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;apt install -y libpcre3 libpcre3-dev&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&#34;4安装zlib库&#34;&gt;4.安装zlib库&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;apt install -y zlib1g-dev&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&#34;5安装openssl库&#34;&gt;5.安装OpenSSL库&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;apt install -y openssl libssl-dev&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&#34;6ufw-防火墙放行服务端口&#34;&gt;6.UFW 防火墙放行服务端口&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;ufw allow http&#xA;ufw allow https&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&#34;7下载nginx源码&#34;&gt;7.下载Nginx源码&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;wget https://nginx.org/download/nginx-1.24.0.tar.gz&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;blockquote&gt;&#xA;&lt;p&gt;最新版下载地址可以在 Nginx 官网查看并复制&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;h3 id=&#34;8解压源码压缩包&#34;&gt;8.解压源码压缩包&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;tar -xf nginx-1.24.0.tar.gz&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&#34;9进入源码文件夹&#34;&gt;9.进入源码文件夹&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;cd nginx-1.24.0&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&#34;编译并安装&#34;&gt;编译并安装&lt;/h2&gt;&#xA;&lt;h3 id=&#34;1编译前的配置整块复制粘贴&#34;&gt;1.编译前的配置（整块复制粘贴）&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;./configure \&#xA;--prefix=/usr/local/nginx \&#xA;--user=www-data \&#xA;--group=www-data \&#xA;--sbin-path=/usr/local/nginx/sbin/nginx \&#xA;--conf-path=/usr/local/nginx/nginx.conf \&#xA;--error-log-path=/var/log/nginx/error.log \&#xA;--http-log-path=/var/log/nginx/access.log \&#xA;--pid-path=/var/run/nginx.pid \&#xA;--lock-path=/var/run/nginx.lock \&#xA;--http-client-body-temp-path=/var/cache/nginx/client_temp \&#xA;--http-proxy-temp-path=/var/cache/nginx/proxy_temp \&#xA;--http-fastcgi-temp-path=/var/cache/nginx/fastcgi_temp \&#xA;--http-uwsgi-temp-path=/var/cache/nginx/uwsgi_temp \&#xA;--http-scgi-temp-path=/var/cache/nginx/scgi_temp \&#xA;--with-file-aio \&#xA;--with-threads \&#xA;--with-http_addition_module \&#xA;--with-http_auth_request_module \&#xA;--with-http_dav_module \&#xA;--with-http_flv_module \&#xA;--with-http_gunzip_module \&#xA;--with-http_gzip_static_module \&#xA;--with-http_mp4_module \&#xA;--with-http_random_index_module \&#xA;--with-http_realip_module \&#xA;--with-http_secure_link_module \&#xA;--with-http_slice_module \&#xA;--with-http_ssl_module \&#xA;--with-http_stub_status_module \&#xA;--with-http_sub_module \&#xA;--with-http_v2_module \&#xA;--with-mail \&#xA;--with-mail_ssl_module \&#xA;--with-stream \&#xA;--with-stream_realip_module \&#xA;--with-stream_ssl_module \&#xA;--with-stream_ssl_preread_module&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;输出内容：&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>
