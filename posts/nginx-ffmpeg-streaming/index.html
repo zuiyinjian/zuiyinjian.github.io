@@ -18,7 +18,7 @@
 	<meta name="twitter:description" content="一直想搞个不间断直播的玩法，最后落在 B 站上——一台云服务器就能 7×24 小时推流，人是真不用守着。别的直播平台套路也差不多，把推流地址换掉基本就能照搬。
 需要啥硬件 一台云服务器就行，带宽最好 2M 以上，低了画面会卡成幻灯片。
 开搞 先把 nginx rtmp 服务器搭起来 下面这套是我自己在一台云服务器上一步步编出来的，依赖得从源码装，嫌麻烦的话也可以直接上现成的一键安装脚本。先把编译环境和依赖装齐：
-sudo apt-get update sudo apt install build-essential -y sudo apt install libssl-dev -y gcc --version g&#43;&#43; --version cd /usr/local wget github.com/PCRE2Project/pcre2/releases/download/pcre2-10.40/pcre2-10.40.tar.gz tar -zxf pcre2-10.40.tar.gz cd pcre2-10.40 ./configure make sudo make install cd .. wget http://zlib.net/zlib-1.2.13.tar.gz tar -zxf zlib-1.2.13.tar.gz cd zlib-1.2.13 ./configure make sudo make install cd .. sudo apt install libssl-dev wget https://nginx.org/download/nginx-1.24.0.tar.gz wget https://nginx.org/download/nginx-1.22.1.tar.gz tar zxf nginx-1.22.1.tar.gz git clone https://mirror.ghproxy.com/https://github.com/winshining/nginx-http-flv-module.git cd nginx-1.22.1 ./configure --add-module=/usr/local/nginx-http-flv-module make sudo make install 去 B 站把推流码捞到手 传送门：https://link.bilibili.com/p/center/index#/my-room/start-live">
+sudo apt-get update sudo apt install build-essential -y sudo apt install libssl-dev -y gcc --version g&#43;&#43; --version cd /usr/local wget github.com/PCRE2Project/pcre2/releases/download/pcre2-10.40/pcre2-10.40.tar.gz tar -zxf pcre2-10.40.tar.gz cd pcre2-10.40 ./configure make sudo make install cd .. wget http://zlib.net/zlib-1.2.13.tar.gz tar -zxf zlib-1.2.13.tar.gz cd zlib-1.2.13 ./configure make sudo make install cd .. sudo apt install libssl-dev wget https://nginx.org/download/nginx-1.24.0.tar.gz wget https://nginx.org/download/nginx-1.22.1.tar.gz tar zxf nginx-1.22.1.tar.gz git clone https://ghfast.top/https://github.com/winshining/nginx-http-flv-module.git cd nginx-1.22.1 ./configure --add-module=/usr/local/nginx-http-flv-module make sudo make install 去 B 站把推流码捞到手 传送门：https://link.bilibili.com/p/center/index#/my-room/start-live">
 
     <meta property="og:url" content="https://blog.sydrz.com/posts/nginx-ffmpeg-streaming/">
 	<meta property="og:site_name" content="我的 Hugo 博客">
@@ -26,7 +26,7 @@ sudo apt-get update sudo apt install build-essential -y sudo apt install libssl-
 	<meta property="og:description" content="一直想搞个不间断直播的玩法，最后落在 B 站上——一台云服务器就能 7×24 小时推流，人是真不用守着。别的直播平台套路也差不多，把推流地址换掉基本就能照搬。
 需要啥硬件 一台云服务器就行，带宽最好 2M 以上，低了画面会卡成幻灯片。
 开搞 先把 nginx rtmp 服务器搭起来 下面这套是我自己在一台云服务器上一步步编出来的，依赖得从源码装，嫌麻烦的话也可以直接上现成的一键安装脚本。先把编译环境和依赖装齐：
-sudo apt-get update sudo apt install build-essential -y sudo apt install libssl-dev -y gcc --version g&#43;&#43; --version cd /usr/local wget github.com/PCRE2Project/pcre2/releases/download/pcre2-10.40/pcre2-10.40.tar.gz tar -zxf pcre2-10.40.tar.gz cd pcre2-10.40 ./configure make sudo make install cd .. wget http://zlib.net/zlib-1.2.13.tar.gz tar -zxf zlib-1.2.13.tar.gz cd zlib-1.2.13 ./configure make sudo make install cd .. sudo apt install libssl-dev wget https://nginx.org/download/nginx-1.24.0.tar.gz wget https://nginx.org/download/nginx-1.22.1.tar.gz tar zxf nginx-1.22.1.tar.gz git clone https://mirror.ghproxy.com/https://github.com/winshining/nginx-http-flv-module.git cd nginx-1.22.1 ./configure --add-module=/usr/local/nginx-http-flv-module make sudo make install 去 B 站把推流码捞到手 传送门：https://link.bilibili.com/p/center/index#/my-room/start-live">
+sudo apt-get update sudo apt install build-essential -y sudo apt install libssl-dev -y gcc --version g&#43;&#43; --version cd /usr/local wget github.com/PCRE2Project/pcre2/releases/download/pcre2-10.40/pcre2-10.40.tar.gz tar -zxf pcre2-10.40.tar.gz cd pcre2-10.40 ./configure make sudo make install cd .. wget http://zlib.net/zlib-1.2.13.tar.gz tar -zxf zlib-1.2.13.tar.gz cd zlib-1.2.13 ./configure make sudo make install cd .. sudo apt install libssl-dev wget https://nginx.org/download/nginx-1.24.0.tar.gz wget https://nginx.org/download/nginx-1.22.1.tar.gz tar zxf nginx-1.22.1.tar.gz git clone https://ghfast.top/https://github.com/winshining/nginx-http-flv-module.git cd nginx-1.22.1 ./configure --add-module=/usr/local/nginx-http-flv-module make sudo make install 去 B 站把推流码捞到手 传送门：https://link.bilibili.com/p/center/index#/my-room/start-live">
 	<meta property="og:locale" content="zh_cn">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
@@ -179,7 +179,7 @@ sudo apt-get update sudo apt install build-essential -y sudo apt install libssl-
 </span></span><span style="display:flex;"><span>wget https://nginx.org/download/nginx-1.24.0.tar.gz
 </span></span><span style="display:flex;"><span>wget https://nginx.org/download/nginx-1.22.1.tar.gz
 </span></span><span style="display:flex;"><span>tar zxf nginx-1.22.1.tar.gz
-</span></span><span style="display:flex;"><span>git clone https://mirror.ghproxy.com/https://github.com/winshining/nginx-http-flv-module.git
+</span></span><span style="display:flex;"><span>git clone https://ghfast.top/https://github.com/winshining/nginx-http-flv-module.git
 </span></span><span style="display:flex;"><span>cd nginx-1.22.1
 </span></span><span style="display:flex;"><span>./configure --add-module<span style="color:#ff7b72;font-weight:bold">=</span>/usr/local/nginx-http-flv-module
 </span></span><span style="display:flex;"><span>make

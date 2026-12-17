@@ -193,7 +193,7 @@ sudo apt update sudo apt-get -y install ca-certificates curl sudo install -m 075
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><h2 id="再装个-docker-compose">再装个 Docker Compose</h2>
 <p>玩客云是 armv7 架构，Compose 得下对应版本，别顺手拿了 x86 的包——我用的是 v2.29.2 这个：</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo curl -L https://mirror.ghproxy.com/https://github.com/docker/compose/releases/download/v2.29.2/docker-compose-linux-armv7 &gt; /usr/local/bin/docker-compose
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo curl -L https://ghfast.top/https://github.com/docker/compose/releases/download/v2.29.2/docker-compose-linux-armv7 &gt; /usr/local/bin/docker-compose
 </span></span><span style="display:flex;"><span>sudo chmod +x /usr/local/bin/docker-compose
 </span></span><span style="display:flex;"><span>docker-compose --version
 </span></span></code></pre></div><h2 id="装个可道云-kodbox-玩玩">装个可道云 (Kodbox) 玩玩</h2>
