@@ -22,7 +22,7 @@
 环节 工具 职责 写作端 Hugo（macOS 本地） 写 Markdown、生成 public/ 静态文件 版本库 自建 Gitea 存放源码 &#43; 生成的 public/，作为中转 服务器 Git &#43; rsync &#43; cron 拉取仓库、同步到站点目录 Web nginx（容器） 纯静态托管 public/ 可选前端 Electron 写作台 图形化新建/编辑/发布 核心思路一句话：构建在写作端完成，服务器只做「拉取 &#43; 同步」。这样服务器保持极简，也避免两端 Hugo 版本不一致导致渲染差异。
 [写作端 macOS] [中转] [服务器] 写 Markdown │ hugo 生成 public/ │ git commit &#43; push ──────────&gt; Gitea 仓库 │ └── git pull ──&gt; rsync ──&gt; nginx ──&gt; 网站 (cron 每 5 分钟兜底) 有个刻意的选择：把生成的 public/ 也提交进 Git。这样服务器完全不需要 Hugo，只要会 git pull 和 rsync 就行；代价是仓库里会有构建产物，但对个人博客来说完全可接受。">
 
-    <meta property="og:url" content="http://192.168.0.189:8088/posts/hugo-auto-publish-workflow/">
+    <meta property="og:url" content="https://blog.sydrz.com/posts/hugo-auto-publish-workflow/">
 	<meta property="og:site_name" content="我的 Hugo 博客">
 	<meta property="og:title" content="从写文章到上线只要点一下：我的 Hugo 博客自动化发布流程">
 	<meta property="og:description" content="很久没用 Hugo 了，最近重新把博客捡起来，顺手把整套「写作 → 提交 → 上线」的流程重做了一遍。目标是：写完文章不用敲一串命令，点一个按钮就能发布；同时服务器不装任何构建工具，只负责托管静态文件。

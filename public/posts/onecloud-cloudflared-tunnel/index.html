@@ -19,7 +19,7 @@
 curl -L --output cloudflared.deb https://ghfast.top/https://github.com/cloudflare/cloudflared/releases/download/2025.5.0/cloudflared-linux-armhf.deb sudo dpkg -i cloudflared.deb 安装并运行服务 使用 Token 安装 Cloudflared 服务：
 sudo cloudflared service install &lt;YOUR_TOKEN&gt; Docker 方式运行 docker run -d jauderho/cloudflared:latest tunnel --no-autoupdate run --token &lt;YOUR_TOKEN&gt; APT 安装（官方源） # Add cloudflare gpg key sudo mkdir -p --mode=0755 /usr/share/keyrings curl -fsSL https://pkg.cloudflare.com/cloudflare-main.gpg | sudo tee /usr/share/keyrings/cloudflare-main.gpg &gt;/dev/null # Add this repo to your apt repositories echo &#39;deb [signed-by=/usr/share/keyrings/cloudflare-main.gpg] https://pkg.cloudflare.com/cloudflared any main&#39; | sudo tee /etc/apt/sources.list.d/cloudflared.list # install cloudflared sudo apt-get update &amp;&amp; sudo apt-get install cloudflared 常用 Docker 命令 docker container ls docker container logs [ID] docker stop [ID]">
 
-    <meta property="og:url" content="http://192.168.0.189:8088/posts/onecloud-cloudflared-tunnel/">
+    <meta property="og:url" content="https://blog.sydrz.com/posts/onecloud-cloudflared-tunnel/">
 	<meta property="og:site_name" content="我的 Hugo 博客">
 	<meta property="og:title" content="玩客云安装 Cloudflared 隧道（内网穿透）">
 	<meta property="og:description" content="jauderho/cloudflared:latest 下载与安装 使用国内镜像加速下载：

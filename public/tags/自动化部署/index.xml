@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 	<channel>
 		<title>自动化部署 on 我的 Hugo 博客</title>
-		<link>http://192.168.0.189:8088/tags/%E8%87%AA%E5%8A%A8%E5%8C%96%E9%83%A8%E7%BD%B2/</link>
+		<link>https://blog.sydrz.com/tags/%E8%87%AA%E5%8A%A8%E5%8C%96%E9%83%A8%E7%BD%B2/</link>
 		<description>Recent content in 自动化部署 on 我的 Hugo 博客</description>
 		<generator>Hugo</generator>
 		<language>zh-cn</language>
@@ -12,12 +12,12 @@
 		
 			<lastBuildDate>Wed, 16 Dec 2026 19:06:26 +0800</lastBuildDate>
 		
-			<atom:link href="http://192.168.0.189:8088/tags/%E8%87%AA%E5%8A%A8%E5%8C%96%E9%83%A8%E7%BD%B2/index.xml" rel="self" type="application/rss+xml" />
+			<atom:link href="https://blog.sydrz.com/tags/%E8%87%AA%E5%8A%A8%E5%8C%96%E9%83%A8%E7%BD%B2/index.xml" rel="self" type="application/rss+xml" />
 			<item>
 				<title>从写文章到上线只要点一下：我的 Hugo 博客自动化发布流程</title>
-				<link>http://192.168.0.189:8088/posts/hugo-auto-publish-workflow/</link>
+				<link>https://blog.sydrz.com/posts/hugo-auto-publish-workflow/</link>
 				<pubDate>Wed, 16 Dec 2026 19:06:26 +0800</pubDate>
-				<guid>http://192.168.0.189:8088/posts/hugo-auto-publish-workflow/</guid>
+				<guid>https://blog.sydrz.com/posts/hugo-auto-publish-workflow/</guid>
 				<description>&lt;p&gt;很久没用 Hugo 了，最近重新把博客捡起来，顺手把整套「写作 → 提交 → 上线」的流程重做了一遍。目标是：&lt;strong&gt;写完文章不用敲一串命令，点一个按钮就能发布&lt;/strong&gt;；同时服务器不装任何构建工具，只负责托管静态文件。&lt;/p&gt;&#xA;&lt;p&gt;这篇文章记录整套架构和关键配置，供有类似需求的朋友参考。文中的地址、账号、路径均已用占位符替换，请按自己的环境填写。&lt;/p&gt;&#xA;&lt;hr&gt;&#xA;&lt;h2 id=&#34;一为什么这么设计&#34;&gt;一、为什么这么设计&lt;/h2&gt;&#xA;&lt;p&gt;先说清楚约束和目标：&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;写作在一台日常电脑（macOS）上完成；&lt;/li&gt;&#xA;&lt;li&gt;有一台常开的家用服务器，希望它&lt;strong&gt;只托管静态页&lt;/strong&gt;，不装 Hugo、不做构建；&lt;/li&gt;&#xA;&lt;li&gt;文章要能版本管理、能回溯；&lt;/li&gt;&#xA;&lt;li&gt;发布动作尽可能简单，最好一键完成；&lt;/li&gt;&#xA;&lt;li&gt;即便忘记手动发布，网站也能最终同步到最新内容。&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;基于这些约束，最终选了这个组合：&lt;/p&gt;&#xA;&lt;table&gt;&#xA;&#x9;&lt;thead&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;环节&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;工具&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;职责&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/thead&gt;&#xA;&#x9;&lt;tbody&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;写作端&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Hugo（macOS 本地）&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;写 Markdown、生成 &lt;code&gt;public/&lt;/code&gt; 静态文件&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;版本库&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;自建 Gitea&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;存放源码 + 生成的 &lt;code&gt;public/&lt;/code&gt;，作为中转&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;服务器&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Git + rsync + cron&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;拉取仓库、同步到站点目录&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Web&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;nginx（容器）&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;纯静态托管 &lt;code&gt;public/&lt;/code&gt;&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;可选前端&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Electron 写作台&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;图形化新建/编辑/发布&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;p&gt;核心思路一句话：&lt;strong&gt;构建在写作端完成，服务器只做「拉取 + 同步」&lt;/strong&gt;。这样服务器保持极简，也避免两端 Hugo 版本不一致导致渲染差异。&lt;/p&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;[写作端 macOS]                [中转]                 [服务器]&#xA; 写 Markdown                                          &#xA;     │                                                 &#xA;  hugo 生成 public/                                    &#xA;     │                                                 &#xA;  git commit + push ──────────&amp;gt; Gitea 仓库                &#xA;                                    │                   &#xA;                                    └── git pull ──&amp;gt; rsync ──&amp;gt; nginx ──&amp;gt; 网站&#xA;                                                       (cron 每 5 分钟兜底)&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;有个刻意的选择：&lt;strong&gt;把生成的 &lt;code&gt;public/&lt;/code&gt; 也提交进 Git&lt;/strong&gt;。这样服务器完全不需要 Hugo，只要会 &lt;code&gt;git pull&lt;/code&gt; 和 &lt;code&gt;rsync&lt;/code&gt; 就行；代价是仓库里会有构建产物，但对个人博客来说完全可接受。&lt;/p&gt;</description>
 			</item>
 	</channel>

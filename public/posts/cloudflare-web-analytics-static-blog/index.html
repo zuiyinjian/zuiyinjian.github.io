@@ -24,7 +24,7 @@ Cloudflare 里每个域名记录有两种状态：
 灰云（DNS only）：Cloudflare 只做域名解析，把域名翻译成 IP，访客直接连你的源站。流量不过 Cloudflare。 橙云（Proxied）：访客先连 Cloudflare，再由它转发到源站。流量经过 Cloudflare，隐藏真实 IP、有 CDN 加速，还能自动修改页面内容。 关键点来了：
 Web Analytics 的&#34;自动注入&#34;只对橙云有效——因为只有流量经过 Cloudflare，它才能在返回的 HTML 里塞进统计脚本。">
 
-    <meta property="og:url" content="http://192.168.0.189:8088/posts/cloudflare-web-analytics-static-blog/">
+    <meta property="og:url" content="https://blog.sydrz.com/posts/cloudflare-web-analytics-static-blog/">
 	<meta property="og:site_name" content="我的 Hugo 博客">
 	<meta property="og:title" content="给静态博客加上访客统计：Cloudflare Web Analytics 接入记">
 	<meta property="og:description" content="静态博客没有后端，装不了统计插件。这篇记录我给博客接上访客统计的全过程——为什么选 Cloudflare Web Analytics、灰云橙云的区别、怎么拿到 token、脚本往哪放，以及中途踩的一个 git 坑。文中的 token、域名、内网地址均已用占位符替换。
