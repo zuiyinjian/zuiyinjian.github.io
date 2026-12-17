@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-cn">
+  <head>
+    <title>今天给我的博客折腾了下换肤，顺手踩了几个坑 // 我的 Hugo 博客</title>
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <meta charset="utf-8" />
+    <meta name="generator" content="Hugo 0.163.3">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="author" content="你的名字" />
+    <meta name="description" content="" />
+    <link rel="stylesheet" href="/css/main.min.bf046f8745c6ab32b4d0fdf6fde110a5586710e428b9900adef5fb186be8dbaf.css" />
+    
+
+    
+    
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="今天给我的博客折腾了下换肤，顺手踩了几个坑">
+	<meta name="twitter:description" content="今天给我的博客折腾了下换肤，顺手踩了几个坑 本来就是想改点小地方，结果一上午就这么过去了😂
+说来就三件事：表格没线、颜色太暗、头像糊得没法看。听着都是小事对吧，但真上手了才发现，每件背后都藏着点&#34;哦原来是这么回事&#34;的东西，不记一下回头肯定忘。
+表格：一根线都没有，我还以为我 markdown 写废了 先说表格。我在文章里丢了个对比表格，打开一看——就一堆字挤一块儿，连根线都没有。
+我当时还挺懵，心想我 markdown 写错了？翻来覆去瞅了半天，语法没毛病啊，生成的 HTML 里 &lt;table&gt; 也明明在。
+后来一查，嗨，主题的锅。
+我用的是 hugo-theme-m10c。把它的 CSS 翻了个底朝天，发现这主题压根就没管过 table / th / td——一行样式都没写。浏览器默认那点边框在深色底上基本隐形，再被主题样式这么一掺和，就成了我看到的那一坨。
+那就自己加呗，但主题别乱动 主题是 submodule，直接改源码？想都别想，哪天主题一更新我改的全没了。
+好在仓库里本来就有个 baseof.html 的覆盖文件，Hugo 优先用这个。我就往它的 &lt;head&gt; 里塞了段这个：
+.app-container table { border-collapse: collapse; width: 100%; margin: 1.2em 0; font-size: .95em; } .app-container th, .app-container td { border: 1px solid rgba(74, 67, 54, .28); padding: 8px 12px; text-align: left; vertical-align: top; } .app-container th { background: rgba(74, 67, 54, .09); color: #2f2a22; font-weight: 600; white-space: nowrap; } .app-container tr:nth-child(even) td { background: rgba(74, 67, 54, .035); } 几个小心思顺带说下：
+边框我用的是半透明 rgba，没写死颜色。深底浅底都能看——先记着这点，等会儿换配色的时候它直接救了我。 表头给点浅底，隔行整个斑马纹，看着不那么闷。 选择器前面挂 .app-container，只管正文，别把侧栏也带跑了。 配色：太暗了，实在受不了 原来那套是深绿黑底 #253031 &#43; 黄绿字 #96a879 &#43; 绿主色。我盯了一阵，真的有点压抑。">
+
+    <meta property="og:url" content="https://blog.sydrz.com/posts/blog-restyle-notes/">
+	<meta property="og:site_name" content="我的 Hugo 博客">
+	<meta property="og:title" content="今天给我的博客折腾了下换肤，顺手踩了几个坑">
+	<meta property="og:description" content="今天给我的博客折腾了下换肤，顺手踩了几个坑 本来就是想改点小地方，结果一上午就这么过去了😂
+说来就三件事：表格没线、颜色太暗、头像糊得没法看。听着都是小事对吧，但真上手了才发现，每件背后都藏着点&#34;哦原来是这么回事&#34;的东西，不记一下回头肯定忘。
+表格：一根线都没有，我还以为我 markdown 写废了 先说表格。我在文章里丢了个对比表格，打开一看——就一堆字挤一块儿，连根线都没有。
+我当时还挺懵，心想我 markdown 写错了？翻来覆去瞅了半天，语法没毛病啊，生成的 HTML 里 &lt;table&gt; 也明明在。
+后来一查，嗨，主题的锅。
+我用的是 hugo-theme-m10c。把它的 CSS 翻了个底朝天，发现这主题压根就没管过 table / th / td——一行样式都没写。浏览器默认那点边框在深色底上基本隐形，再被主题样式这么一掺和，就成了我看到的那一坨。
+那就自己加呗，但主题别乱动 主题是 submodule，直接改源码？想都别想，哪天主题一更新我改的全没了。
+好在仓库里本来就有个 baseof.html 的覆盖文件，Hugo 优先用这个。我就往它的 &lt;head&gt; 里塞了段这个：
+.app-container table { border-collapse: collapse; width: 100%; margin: 1.2em 0; font-size: .95em; } .app-container th, .app-container td { border: 1px solid rgba(74, 67, 54, .28); padding: 8px 12px; text-align: left; vertical-align: top; } .app-container th { background: rgba(74, 67, 54, .09); color: #2f2a22; font-weight: 600; white-space: nowrap; } .app-container tr:nth-child(even) td { background: rgba(74, 67, 54, .035); } 几个小心思顺带说下：
+边框我用的是半透明 rgba，没写死颜色。深底浅底都能看——先记着这点，等会儿换配色的时候它直接救了我。 表头给点浅底，隔行整个斑马纹，看着不那么闷。 选择器前面挂 .app-container，只管正文，别把侧栏也带跑了。 配色：太暗了，实在受不了 原来那套是深绿黑底 #253031 &#43; 黄绿字 #96a879 &#43; 绿主色。我盯了一阵，真的有点压抑。">
+	<meta property="og:locale" content="zh_cn">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2026-12-17T00:00:00+00:00">
+		<meta property="article:modified_time" content="2026-12-17T00:00:00+00:00">
+		<meta property="article:tag" content="Hugo">
+		<meta property="article:tag" content="M10c">
+		<meta property="article:tag" content="前端样式">
+		<meta property="article:tag" content="踩坑记录">
+
+
+    
+    
+    <style>
+      .app-container table {
+        border-collapse: collapse;
+        width: 100%;
+        margin: 1.2em 0;
+        font-size: .95em;
+      }
+      .app-container th,
+      .app-container td {
+        border: 1px solid rgba(74, 67, 54, .28);
+        padding: 8px 12px;
+        text-align: left;
+        vertical-align: top;
+      }
+      .app-container th {
+        background: rgba(74, 67, 54, .09);
+        color: #2f2a22;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .app-container tr:nth-child(even) td {
+        background: rgba(74, 67, 54, .035);
+      }
+    </style>
+
+  </head>
+  <body>
+    <header class="app-header">
+      <a href="/"><img class="app-header-avatar" src="/images/avatar.png" alt="你的名字" /></a>
+      <span class="app-header-title">我的 Hugo 博客</span>
+      <nav class="app-header-menu">
+          <a class="app-header-menu-item" href="/">主页</a>
+             - 
+          
+          <a class="app-header-menu-item" href="/tags/">标签</a>
+             - 
+          
+          <a class="app-header-menu-item" href="/about/">关于我</a>
+      </nav>
+      <p>一个热爱技术与生活的博主</p>
+      <div class="app-header-social">
+        
+          <a href="https://space.bilibili.com/337405147" target="_blank" rel="noreferrer noopener me">
+            <svg class="icon icon-brand-bilibili" viewBox="0 0 24 24" fill="currentColor"><title>Bilibili</title><path d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 0 1-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373.347 0 .653.124.92.373L9.653 4.44c.071.071.134.142.187.213h4.267a.836.836 0 0 1 .16-.213l2.853-2.747c.267-.249.573-.373.92-.373.347 0 .662.151.929.4.267.249.391.551.391.907 0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c0-.373.129-.689.386-.947.258-.257.574-.386.947-.386zm8 0c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373Z"/></svg>
+          </a>
+        
+      </div>
+    </header>
+    <main class="app-container">
+      
+  <article class="post">
+    <header class="post-header">
+      <h1 class ="post-title">今天给我的博客折腾了下换肤，顺手踩了几个坑</h1>
+      <div class="post-meta">
+        <div>
+          <svg class="icon icon-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><title>calendar</title><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          Dec 17, 2026
+        </div>
+        <div>
+          <svg class="icon icon-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><title>clock</title><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          2 min read
+        </div>
+        <div>
+          <svg class="icon icon-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><title>tag</title><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+              <a class="tag" href="/tags/hugo/">Hugo</a>
+              <a class="tag" href="/tags/m10c/">M10c</a>
+              <a class="tag" href="/tags/%E5%89%8D%E7%AB%AF%E6%A0%B7%E5%BC%8F/">前端样式</a>
+              <a class="tag" href="/tags/%E8%B8%A9%E5%9D%91%E8%AE%B0%E5%BD%95/">踩坑记录</a>
+        </div>
+      </div>
+    </header>
+    <div class="post-content">
+      <h1 id="今天给我的博客折腾了下换肤顺手踩了几个坑">今天给我的博客折腾了下换肤，顺手踩了几个坑</h1>
+<p>本来就是想改点小地方，结果一上午就这么过去了😂</p>
+<p>说来就三件事：表格没线、颜色太暗、头像糊得没法看。听着都是小事对吧，但真上手了才发现，每件背后都藏着点&quot;哦原来是这么回事&quot;的东西，不记一下回头肯定忘。</p>
+<h2 id="表格一根线都没有我还以为我-markdown-写废了">表格：一根线都没有，我还以为我 markdown 写废了</h2>
+<p>先说表格。我在文章里丢了个对比表格，打开一看——就一堆字挤一块儿，连根线都没有。</p>
+<p>我当时还挺懵，心想我 markdown 写错了？翻来覆去瞅了半天，语法没毛病啊，生成的 HTML 里 <code>&lt;table&gt;</code> 也明明在。</p>
+<p>后来一查，嗨，主题的锅。</p>
+<p>我用的是 <code>hugo-theme-m10c</code>。把它的 CSS 翻了个底朝天，发现这主题压根就没管过 <code>table / th / td</code>——一行样式都没写。浏览器默认那点边框在深色底上基本隐形，再被主题样式这么一掺和，就成了我看到的那一坨。</p>
+<h3 id="那就自己加呗但主题别乱动">那就自己加呗，但主题别乱动</h3>
+<p>主题是 submodule，直接改源码？想都别想，哪天主题一更新我改的全没了。</p>
+<p>好在仓库里本来就有个 <code>baseof.html</code> 的覆盖文件，Hugo 优先用这个。我就往它的 <code>&lt;head&gt;</code> 里塞了段这个：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-css" data-lang="css"><span style="display:flex;"><span>.<span style="color:#a6e22e">app-container</span> <span style="color:#f92672">table</span> {
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">border-collapse</span>: <span style="color:#66d9ef">collapse</span>;
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">width</span>: <span style="color:#ae81ff">100</span><span style="color:#66d9ef">%</span>;
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">margin</span>: <span style="color:#ae81ff">1.2</span><span style="color:#66d9ef">em</span> <span style="color:#ae81ff">0</span>;
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">font-size</span>: <span style="color:#ae81ff">.95</span><span style="color:#66d9ef">em</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>.<span style="color:#a6e22e">app-container</span> <span style="color:#f92672">th</span><span style="color:#f92672">,</span>
+</span></span><span style="display:flex;"><span>.<span style="color:#a6e22e">app-container</span> <span style="color:#f92672">td</span> {
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">border</span>: <span style="color:#ae81ff">1</span><span style="color:#66d9ef">px</span> <span style="color:#66d9ef">solid</span> rgba(<span style="color:#ae81ff">74</span>, <span style="color:#ae81ff">67</span>, <span style="color:#ae81ff">54</span>, <span style="color:#ae81ff">.28</span>);
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">padding</span>: <span style="color:#ae81ff">8</span><span style="color:#66d9ef">px</span> <span style="color:#ae81ff">12</span><span style="color:#66d9ef">px</span>;
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">text-align</span>: <span style="color:#66d9ef">left</span>;
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">vertical-align</span>: <span style="color:#66d9ef">top</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>.<span style="color:#a6e22e">app-container</span> <span style="color:#f92672">th</span> {
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">background</span>: rgba(<span style="color:#ae81ff">74</span>, <span style="color:#ae81ff">67</span>, <span style="color:#ae81ff">54</span>, <span style="color:#ae81ff">.09</span>);
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">color</span>: <span style="color:#ae81ff">#2f2a22</span>;
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">font-weight</span>: <span style="color:#ae81ff">600</span>;
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">white-space</span>: <span style="color:#66d9ef">nowrap</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>.<span style="color:#a6e22e">app-container</span> <span style="color:#f92672">tr</span>:<span style="color:#a6e22e">nth-child</span><span style="color:#f92672">(</span><span style="color:#f92672">even</span><span style="color:#f92672">)</span> <span style="color:#f92672">td</span> {
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">background</span>: rgba(<span style="color:#ae81ff">74</span>, <span style="color:#ae81ff">67</span>, <span style="color:#ae81ff">54</span>, <span style="color:#ae81ff">.035</span>);
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>几个小心思顺带说下：</p>
+<ul>
+<li>边框我用的是半透明 <code>rgba</code>，没写死颜色。深底浅底都能看——先记着这点，等会儿换配色的时候它直接救了我。</li>
+<li>表头给点浅底，隔行整个斑马纹，看着不那么闷。</li>
+<li>选择器前面挂 <code>.app-container</code>，只管正文，别把侧栏也带跑了。</li>
+</ul>
+<h2 id="配色太暗了实在受不了">配色：太暗了，实在受不了</h2>
+<p>原来那套是深绿黑底 <code>#253031</code> + 黄绿字 <code>#96a879</code> + 绿主色。我盯了一阵，真的有点压抑。</p>
+<p>换的时候我差点翻车——以为改个背景色就完事了。后来才发现 m10c 是按&quot;深色主题&quot;设计的：背景读 <code>darkColor</code>、正文读 <code>lightColor</code>，这几个变量是一串联动的。想换浅色，不能动一个，得整个一起换。</p>
+<p>最后挑了套「奶油纸」，暖米底配琥珀棕，写进 <code>hugo.toml</code>：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-toml" data-lang="toml"><span style="display:flex;"><span>[<span style="color:#a6e22e">params</span>.<span style="color:#a6e22e">style</span>]
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">darkestColor</span>  = <span style="color:#e6db74">&#34;#f3ede1&#34;</span>   <span style="color:#75715e"># 侧栏 / 引用块：暖米色</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">darkColor</span>     = <span style="color:#e6db74">&#34;#fffdf7&#34;</span>   <span style="color:#75715e"># 正文背景：奶油白</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">lightColor</span>    = <span style="color:#e6db74">&#34;#4a4336&#34;</span>   <span style="color:#75715e"># 正文字色：深棕灰</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">lightestColor</span> = <span style="color:#e6db74">&#34;#2f2a22&#34;</span>   <span style="color:#75715e"># 标题色：深棕</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">primaryColor</span>  = <span style="color:#e6db74">&#34;#b45309&#34;</span>   <span style="color:#75715e"># 主色：琥珀棕</span>
+</span></span></code></pre></div><p>这时候前面那个随手写的半透明边框就派上用场了：换成浅底以后它照样清清楚楚，一行都不用动。有时候偷懒也是有回报的哈😂</p>
+<h2 id="头像醉字又糊又扎眼两个毛病一起治">头像：「醉」字又糊又扎眼，两个毛病一起治</h2>
+<p>头像是白字红底的宋体「醉」字。凑近看糊成一团，而且那正红 <code>#e74c3c</code> 搁在奶油纸的暖色调里，真的像走错片场，怎么看怎么别扭。</p>
+<p>行，一起收拾：</p>
+<ol>
+<li><strong>糊</strong>：原图才 <strong>60×60</strong>，可主题 CSS 画的是 <code>width: 15rem</code>（240px），硬放大 4 倍，Retina 上更是 8 倍——不糊才见鬼了。我用系统自带的宋体重新画了张 <strong>480×480</strong> 的，正好显示尺寸的两倍，这下字就利索了。</li>
+<li><strong>扎眼</strong>：底色从正红换成琥珀棕 <code>#b45309</code>，跟主题主色、头像边框一个色系，一下就顺眼多了。</li>
+</ol>
+<p>用 Pillow 重画，其实没几行：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">from</span> PIL <span style="color:#f92672">import</span> Image, ImageDraw, ImageFont
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>f <span style="color:#f92672">=</span> ImageFont<span style="color:#f92672">.</span>truetype(<span style="color:#e6db74">&#39;Songti.ttc&#39;</span>, <span style="color:#ae81ff">240</span>, index<span style="color:#f92672">=</span><span style="color:#ae81ff">0</span>)   <span style="color:#75715e"># 系统自带宋体</span>
+</span></span><span style="display:flex;"><span>im <span style="color:#f92672">=</span> Image<span style="color:#f92672">.</span>new(<span style="color:#e6db74">&#39;RGBA&#39;</span>, (<span style="color:#ae81ff">480</span>, <span style="color:#ae81ff">480</span>), (<span style="color:#ae81ff">180</span>, <span style="color:#ae81ff">83</span>, <span style="color:#ae81ff">9</span>, <span style="color:#ae81ff">255</span>))   <span style="color:#75715e"># #b45309</span>
+</span></span><span style="display:flex;"><span>d <span style="color:#f92672">=</span> ImageDraw<span style="color:#f92672">.</span>Draw(im)
+</span></span><span style="display:flex;"><span>bb <span style="color:#f92672">=</span> d<span style="color:#f92672">.</span>textbbox((<span style="color:#ae81ff">0</span>, <span style="color:#ae81ff">0</span>), <span style="color:#e6db74">&#39;醉&#39;</span>, font<span style="color:#f92672">=</span>f)
+</span></span><span style="display:flex;"><span>d<span style="color:#f92672">.</span>text(((<span style="color:#ae81ff">480</span> <span style="color:#f92672">-</span> (bb[<span style="color:#ae81ff">2</span>]<span style="color:#f92672">-</span>bb[<span style="color:#ae81ff">0</span>]))<span style="color:#f92672">//</span><span style="color:#ae81ff">2</span> <span style="color:#f92672">-</span> bb[<span style="color:#ae81ff">0</span>],
+</span></span><span style="display:flex;"><span>        (<span style="color:#ae81ff">480</span> <span style="color:#f92672">-</span> (bb[<span style="color:#ae81ff">3</span>]<span style="color:#f92672">-</span>bb[<span style="color:#ae81ff">1</span>]))<span style="color:#f92672">//</span><span style="color:#ae81ff">2</span> <span style="color:#f92672">-</span> bb[<span style="color:#ae81ff">1</span>]), <span style="color:#e6db74">&#39;醉&#39;</span>, font<span style="color:#f92672">=</span>f, fill<span style="color:#f92672">=</span>(<span style="color:#ae81ff">255</span>,<span style="color:#ae81ff">255</span>,<span style="color:#ae81ff">255</span>,<span style="color:#ae81ff">255</span>))
+</span></span><span style="display:flex;"><span>im<span style="color:#f92672">.</span>save(<span style="color:#e6db74">&#39;avatar.png&#39;</span>, <span style="color:#e6db74">&#39;PNG&#39;</span>, optimize<span style="color:#f92672">=</span><span style="color:#66d9ef">True</span>)
+</span></span></code></pre></div><h2 id="中间有个坑差点把我带沟里">中间有个坑，差点把我带沟里</h2>
+<p>改完配色想本地先看一眼。直接双击 <code>index.html</code>——好家伙，页面一点样式没有：链接是浏览器默认那种蓝，头像 logo 撑满整个屏幕。</p>
+<p>我当时还怀疑人生，难道白改了？</p>
+<p>后来才反应过来：<strong>Hugo 生成的 CSS 是绝对路径</strong>（<code>/css/main.min.xxx.css</code> 这种）。用 <code>file://</code> 打开的时候，这路径指向系统根目录，CSS 当然加载不到。</p>
+<p>在那个目录起个本地服务器走 HTTP 就好了：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>python3 -m http.server <span style="color:#ae81ff">8899</span> --bind 127.0.0.1
+</span></span></code></pre></div><p>然后打开 <code>http://127.0.0.1:8899/</code>，才是真的样子。记住了哈：以后本地看静态站，别再傻乎乎双击 HTML。</p>
+<h2 id="收尾发上去">收尾，发上去</h2>
+<p>这博客的发布路子是把生成目录提交进 git，GitHub Actions 直接发 Pages。所以每次改完都得重新生成，再把产物一起提上去：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>hugo -b <span style="color:#e6db74">&#34;https://blog.sydrz.com/&#34;</span> --cleanDestinationDir
+</span></span><span style="display:flex;"><span>git add -A
+</span></span><span style="display:flex;"><span>git commit -m <span style="color:#e6db74">&#34;...&#34;</span>
+</span></span><span style="display:flex;"><span>git push origin main
+</span></span></code></pre></div><p>今天两次提交：</p>
+<ul>
+<li><code>b2e45ea</code>：修表格边框 + 台账塞进 gitignore</li>
+<li><code>00fabe5</code>：奶油纸配色 + 表格边框调深棕 + 高清头像</li>
+</ul>
+<p>推上去大概 1 分钟生效。浏览器记得 Cmd+Shift+R 强刷——响应头带 <code>cache-control: max-age=600</code>，普通刷新很可能还是缓存里的旧版。</p>
+<h2 id="随便唠两句">随便唠两句</h2>
+<p>折腾完就这点体会：</p>
+<ul>
+<li>主题没样式，先找布局覆盖自己补，<strong>别碰 submodule</strong>，不然白干。</li>
+<li>换配色先看清楚主题是深色还是浅色的，变量经常一串联动，别改一个就以为完事。</li>
+<li>图片按显示尺寸乘 2 准备（Retina 嘛），60px 的图别硬撑到 240px。</li>
+<li>本地看静态站用 HTTP 服务器，别双击 HTML。</li>
+</ul>
+<p>（今天的实操记录，留个档，下回再折腾少走点弯路。）</p>
+
+    </div>
+    <div class="post-footer">
+      
+    </div>
+  </article>
+
+    </main>
+
+    
+    <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b0698d688efd4c4c8cc7591ad9c9d0e2"}'></script>
+    
+  </body>
+</html>
