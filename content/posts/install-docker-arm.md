@@ -88,7 +88,7 @@ systemctl restart docker
 玩客云是 armv7 架构，Compose 得下对应版本，别顺手拿了 x86 的包——我用的是 v2.29.2 这个：
 
 ```bash
-sudo curl -L https://mirror.ghproxy.com/https://github.com/docker/compose/releases/download/v2.29.2/docker-compose-linux-armv7 > /usr/local/bin/docker-compose
+sudo curl -L https://ghfast.top/https://github.com/docker/compose/releases/download/v2.29.2/docker-compose-linux-armv7 > /usr/local/bin/docker-compose
 sudo chmod +x /usr/local/bin/docker-compose
 docker-compose --version
 ```

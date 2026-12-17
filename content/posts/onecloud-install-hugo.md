@@ -99,8 +99,8 @@ hugo -h
 最后把主题拉下来。paper 用 submodule 方式加，m10c 直接 clone：
 
 ```bash
-git submodule add https://kkgithub.com/hugo-paper themes/paper
-git clone https://kkgithub.com/vaga/hugo-theme-m10c.git themes/m10c
+git submodule add https://ghfast.top/https://github.com/nanxiaobei/hugo-paper.git themes/paper
+git clone https://ghfast.top/https://github.com/vaga/hugo-theme-m10c.git themes/m10c
 ```
 
 踩坑心得：玩客云是 arm 架构，Hugo 包一定得选 `linux-arm` 的，下成 amd64 根本跑不起来。另外主题一个走 submodule、一个走 clone，别混着来，不然以后更新容易乱套😂

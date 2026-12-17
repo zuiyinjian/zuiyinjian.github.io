@@ -18,23 +18,23 @@ apt update
 
 apt install qbittorrent-nox
     
-wget https://mirror.ghproxy.com/https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh
+wget https://ghfast.top/https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh
 bash install.sh -u <用户名> -p <密码> -w 8080 -v 4.3.0.lt.1.2.10
 
-bash <(curl -Ls https://mirror.ghproxy.com/https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh) -u <用户名> -p <密码> \
+bash <(curl -Ls https://ghfast.top/https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh) -u <用户名> -p <密码> \
 -w 8080 -v 4.3.0.lt.1.2.10
 
 bash <(curl -Ls https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh) -u aaa -p 123456 \
 -w 8080 -v 4.2.5.lt.1.2.10
 
-bash <(curl -Ls https://mirror.ghproxy.com/https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh) -u <用户名> -p <密码> \
+bash <(curl -Ls https://ghfast.top/https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh) -u <用户名> -p <密码> \
 -w 8080 -v 4.2.3.lt.1.1.14
 
 mkdir -p ~/bin && source ~/.zshrc
-wget -qO ~/bin/qbittorrent-nox https://mirror.ghproxy.com/https://github.com/userdocs/qbittorrent-nox-static/releases/latest/download/armv7-qbittorrent-nox
+wget -qO ~/bin/qbittorrent-nox https://ghfast.top/https://github.com/userdocs/qbittorrent-nox-static/releases/latest/download/armv7-qbittorrent-nox
 chmod 700 ~/bin/qbittorrent-nox
 
-wget -qO ~/bin/qbittorrent-nox https://mirror.ghproxy.com/https://github.com/userdocs/qbittorrent-nox-static/releases/latest/download/armv7-icu-qbittorrent-nox
+wget -qO ~/bin/qbittorrent-nox https://ghfast.top/https://github.com/userdocs/qbittorrent-nox-static/releases/latest/download/armv7-icu-qbittorrent-nox
 ```
 
 几种装法我都列着了：有走一键脚本的，有直接 `curl` 管道拉下来跑的，还有手动下 armv7 静态包丢进 `~/bin` 的。版本覆盖 `4.3.0.lt.1.2.10`、`4.2.5.lt.1.2.10`、`4.2.3.lt.1.1.14` 这几个，按自己机器的架构和需求挑，别一股脑全跑。

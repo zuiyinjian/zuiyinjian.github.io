@@ -47,7 +47,7 @@ sudo apt install libssl-dev
 wget https://nginx.org/download/nginx-1.24.0.tar.gz
 wget https://nginx.org/download/nginx-1.22.1.tar.gz
 tar zxf nginx-1.22.1.tar.gz
-git clone https://mirror.ghproxy.com/https://github.com/winshining/nginx-http-flv-module.git
+git clone https://ghfast.top/https://github.com/winshining/nginx-http-flv-module.git
 cd nginx-1.22.1
 ./configure --add-module=/usr/local/nginx-http-flv-module
 make
