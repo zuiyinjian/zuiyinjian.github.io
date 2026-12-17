@@ -19,6 +19,7 @@
     {{ template "_internal/opengraph.html" . }}
 
     {{/* 表格样式：m10c 主题默认未给 table 画线，这里在布局覆盖里补上（不动 submodule） */}}
+    {{/* 配色跟随「奶油纸」主题：深棕半透明边框，浅色背景上清晰可见 */}}
     <style>
       .app-container table {
         border-collapse: collapse;
@@ -28,19 +29,19 @@
       }
       .app-container th,
       .app-container td {
-        border: 1px solid rgba(255, 255, 255, .22);
+        border: 1px solid rgba(74, 67, 54, .28);
         padding: 8px 12px;
         text-align: left;
         vertical-align: top;
       }
       .app-container th {
-        background: rgba(255, 255, 255, .07);
-        color: #fff;
+        background: rgba(74, 67, 54, .09);
+        color: #2f2a22;
         font-weight: 600;
         white-space: nowrap;
       }
       .app-container tr:nth-child(even) td {
-        background: rgba(255, 255, 255, .03);
+        background: rgba(74, 67, 54, .035);
       }
     </style>
 

@@ -19,12 +19,12 @@ theme = "hugo-theme-m10c"                       # 使用的主题名称
 # ============================================
 # 主题颜色自定义 (可选)
 # ============================================
-  [params.style]                               # 自定义主题颜色[reference:9][reference:10]
-    darkestColor = "#315659"                   # 最深色
-    darkColor = "#253031"                      # 深色
-    lightColor = "#96a879"                     # 浅色
-    lightestColor = "#ffffff"                  # 最浅色
-    primaryColor = "#57cc8a"                   # 主色调
+  [params.style]                               # 自定义主题颜色（奶油纸配色）
+    darkestColor = "#f3ede1"                   # 侧栏 / 引用块背景：暖米色
+    darkColor = "#fffdf7"                      # 正文背景：奶油白
+    lightColor = "#4a4336"                     # 正文字色：深棕灰
+    lightestColor = "#2f2a22"                  # 标题色：深棕
+    primaryColor = "#b45309"                   # 主色调：琥珀棕
 
 # ============================================
 # 社交链接配置
