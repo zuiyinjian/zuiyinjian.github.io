@@ -19,7 +19,7 @@
 其他：一个不需要太聪明的大脑以及一点点时间和一点点耐心
 安装软件 登录玩客云 更新 更新软件信息和更新软件
 apt update apt upgrade -y 安装nginx apt-get -y install nginx 然后就安装成功了
-输入玩客云ip地址我这里是：10.0.0.109
+输入玩客云ip地址我这里是：&lt;内网IP&gt;
 安装php7.4 复制回车运行，然后等
 apt install -y php7.4 php7.4-fpm php7.4-mysql php7.4-gd php7.4-curl php7.4-mbstring php7.4-xml php7.4-xmlrpc php7.4-json php7.4-zip php7.4-intl php7.4-xsl php -v 查询版本号
 安装MariaDB apt install -y mariadb-server mysql -v 查询版本号
@@ -33,7 +33,7 @@ vim /etc/nginx/sites-enabled/default 在44行前面添加index.php，56行和60�
 其他：一个不需要太聪明的大脑以及一点点时间和一点点耐心
 安装软件 登录玩客云 更新 更新软件信息和更新软件
 apt update apt upgrade -y 安装nginx apt-get -y install nginx 然后就安装成功了
-输入玩客云ip地址我这里是：10.0.0.109
+输入玩客云ip地址我这里是：&lt;内网IP&gt;
 安装php7.4 复制回车运行，然后等
 apt install -y php7.4 php7.4-fpm php7.4-mysql php7.4-gd php7.4-curl php7.4-mbstring php7.4-xml php7.4-xmlrpc php7.4-json php7.4-zip php7.4-intl php7.4-xsl php -v 查询版本号
 安装MariaDB apt install -y mariadb-server mysql -v 查询版本号
@@ -109,7 +109,7 @@ vim /etc/nginx/sites-enabled/default 在44行前面添加index.php，56行和60�
 </span></span></code></pre></div><h3 id="安装nginx">安装nginx</h3>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>apt-get -y install nginx
 </span></span></code></pre></div><p>然后就安装成功了</p>
-<p>输入玩客云ip地址我这里是：10.0.0.109</p>
+<p>输入玩客云ip地址我这里是：&lt;内网IP&gt;</p>
 <h3 id="安装php74">安装php7.4</h3>
 <p>复制回车运行，然后等</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>apt install -y php7.4 php7.4-fpm php7.4-mysql php7.4-gd php7.4-curl php7.4-mbstring php7.4-xml php7.4-xmlrpc php7.4-json php7.4-zip php7.4-intl php7.4-xsl
@@ -158,7 +158,7 @@ You already have a root password set, so you can safely answer &#39;n&#39;.
 Change the root password? [Y/n]
 </code></pre><p>设置root密码可以确保任何人都无法登录MariaDB未经适当授权的root用户。您已经设置了根密码，因此可以安全地回答&quot;n&quot;。</p>
 <p>更改根密码？[是/否]</p>
-<p>输入y设置一个简单而且你记得住的密码，我这里是P@ssW0</p>
+<p>输入y设置一个简单而且你记得住的密码，我这里是&lt;密码&gt;</p>
 <pre tabindex="0"><code>By default, a MariaDB installation has an anonymous user, allowing anyone
 to log into MariaDB without having to have a user account created for
 them.  This is intended only for testing, and to make the installation
@@ -194,9 +194,9 @@ Reload privilege tables now? [Y/n]
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">select</span> <span style="color:#66d9ef">User</span>,<span style="color:#66d9ef">host</span> <span style="color:#66d9ef">from</span> mysql.<span style="color:#66d9ef">user</span>;
 </span></span></code></pre></div><p>使用mysql数据库</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span>use mysql;
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">GRANT</span> <span style="color:#66d9ef">ALL</span> <span style="color:#66d9ef">PRIVILEGES</span> <span style="color:#66d9ef">ON</span> <span style="color:#f92672">*</span>.<span style="color:#f92672">*</span> <span style="color:#66d9ef">TO</span> <span style="color:#e6db74">&#39;root&#39;</span><span style="color:#f92672">@</span><span style="color:#e6db74">&#39;%&#39;</span> IDENTIFIED <span style="color:#66d9ef">BY</span> <span style="color:#e6db74">&#39;6166b2002fdcb5df&#39;</span> <span style="color:#66d9ef">WITH</span> <span style="color:#66d9ef">GRANT</span> <span style="color:#66d9ef">OPTION</span>;
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">ALTER</span> <span style="color:#66d9ef">USER</span> <span style="color:#e6db74">&#39;root&#39;</span><span style="color:#f92672">@</span><span style="color:#e6db74">&#39;%&#39;</span> IDENTIFIED <span style="color:#66d9ef">BY</span> <span style="color:#e6db74">&#39;6166b2002fdcb5df&#39;</span>;
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">ALTER</span> <span style="color:#66d9ef">USER</span> <span style="color:#e6db74">&#39;root&#39;</span><span style="color:#f92672">@</span><span style="color:#e6db74">&#39;localhost&#39;</span> IDENTIFIED <span style="color:#66d9ef">BY</span> <span style="color:#e6db74">&#39;P@ssW0rd&#39;</span>;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">GRANT</span> <span style="color:#66d9ef">ALL</span> <span style="color:#66d9ef">PRIVILEGES</span> <span style="color:#66d9ef">ON</span> <span style="color:#f92672">*</span>.<span style="color:#f92672">*</span> <span style="color:#66d9ef">TO</span> <span style="color:#e6db74">&#39;root&#39;</span><span style="color:#f92672">@</span><span style="color:#e6db74">&#39;%&#39;</span> IDENTIFIED <span style="color:#66d9ef">BY</span> <span style="color:#e6db74">&#39;&lt;密码&gt;&#39;</span> <span style="color:#66d9ef">WITH</span> <span style="color:#66d9ef">GRANT</span> <span style="color:#66d9ef">OPTION</span>;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">ALTER</span> <span style="color:#66d9ef">USER</span> <span style="color:#e6db74">&#39;root&#39;</span><span style="color:#f92672">@</span><span style="color:#e6db74">&#39;%&#39;</span> IDENTIFIED <span style="color:#66d9ef">BY</span> <span style="color:#e6db74">&#39;&lt;密码&gt;&#39;</span>;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">ALTER</span> <span style="color:#66d9ef">USER</span> <span style="color:#e6db74">&#39;root&#39;</span><span style="color:#f92672">@</span><span style="color:#e6db74">&#39;localhost&#39;</span> IDENTIFIED <span style="color:#66d9ef">BY</span> <span style="color:#e6db74">&#39;&lt;密码&gt;&#39;</span>;
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">update</span> <span style="color:#66d9ef">user</span> <span style="color:#66d9ef">set</span> plugin <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;mysql_native_password&#39;</span> <span style="color:#66d9ef">where</span> <span style="color:#66d9ef">user</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;root&#39;</span>;
 </span></span></code></pre></div><p>添加一个可以从任何地址登录的root账户，密码建议复杂一点</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span>flush <span style="color:#66d9ef">privileges</span>;
@@ -207,7 +207,7 @@ Reload privilege tables now? [Y/n]
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>systemctl restart mysql
 </span></span></code></pre></div><p>重启MariaDB</p>
 <h4 id="远程连接mysql">远程连接MySQL</h4>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>mysql -u root -p -h 10.0.0.109
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>mysql -u root -p -h &lt;内网IP&gt;
 </span></span></code></pre></div><p>拿cmd连接看看</p>
 <h3 id="新增wordpress账户">新增wordpress账户</h3>
 

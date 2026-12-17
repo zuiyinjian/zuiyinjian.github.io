@@ -122,7 +122,7 @@ sudo apt update sudo apt-get -y install ca-certificates curl sudo install -m 075
 </span></span><span style="display:flex;"><span>systemctl restart docker
 </span></span></code></pre></div><h2 id="修改-docker-数据目录">修改 Docker 数据目录</h2>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
-</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;data-root&#34;</span>: <span style="color:#e6db74">&#34;/media/laosong/dockerbak&#34;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;data-root&#34;</span>: <span style="color:#e6db74">&#34;/media/&lt;用户名&gt;/dockerbak&#34;</span>
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><h2 id="安装-docker-compose">安装 Docker Compose</h2>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo curl -L https://mirror.ghproxy.com/https://github.com/docker/compose/releases/download/v2.29.2/docker-compose-linux-armv7 &gt; /usr/local/bin/docker-compose
@@ -189,7 +189,7 @@ sudo apt update sudo apt-get -y install ca-certificates curl sudo install -m 075
 </span></span><span style="display:flex;"><span>    <span style="color:#f92672">ports</span>:
 </span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">8888</span>:<span style="color:#ae81ff">80</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#f92672">environment</span>:
-</span></span><span style="display:flex;"><span>      <span style="color:#f92672">WORDPRESS_DB_HOST</span>: <span style="color:#ae81ff">laosong-mysql</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">WORDPRESS_DB_HOST</span>: <span style="color:#ae81ff">&lt;用户名&gt;-mysql</span>
 </span></span><span style="display:flex;"><span>      <span style="color:#f92672">WORDPRESS_DB_USER</span>: <span style="color:#ae81ff">wordpress</span>
 </span></span><span style="display:flex;"><span>      <span style="color:#f92672">WORDPRESS_DB_PASSWORD</span>: <span style="color:#ae81ff">&lt;YOUR_PASSWORD&gt;</span>
 </span></span><span style="display:flex;"><span>      <span style="color:#f92672">WORDPRESS_DB_NAME</span>: <span style="color:#ae81ff">wordpress</span>

@@ -15,12 +15,12 @@
     
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="玩客云 Docker 及 Gitea 数据迁移到外置硬盘完整记录">
-	<meta name="twitter:description" content="一、环境信息 项目 详情 设备 玩客云 (OneCloud) 操作系统 Armbian / Debian 外置硬盘挂载点 /media/laosong 硬盘格式 ext4 面板工具 1Panel 迁移日期 2026-06-23 二、迁移前磁盘状态 root@onecloud:~# lsblk NAME MAJ:MIN RM SIZE RO TYPE MOUNTPOINTS sda 8:0 0 465.8G 0 disk ├─sda1 8:1 0 200M 0 part └─sda2 8:2 0 465.6G 0 part mmcblk1 179:0 0 7.3G 0 disk ├─mmcblk1p1 179:1 0 256M 0 part /boot └─mmcblk1p2 179:2 0 7G 0 part /var/log.hdd / root@onecloud:~# blkid /dev/sda1 /dev/sda1: UUID=&#34;43823741-6590-4f7d-b1e4-527a3c7019e2&#34; BLOCK_SIZE=&#34;4096&#34; TYPE=&#34;ext4&#34; PARTUUID=&#34;43955ec2-925c-8344-8fd3-255c24e86c15&#34; 三、硬盘格式化与开机自动挂载 3.1 重新分区（清除旧分区表） sudo fdisk /dev/sda 交互操作步骤：">
+	<meta name="twitter:description" content="一、环境信息 项目 详情 设备 玩客云 (OneCloud) 操作系统 Armbian / Debian 外置硬盘挂载点 /media/&lt;用户名&gt; 硬盘格式 ext4 面板工具 1Panel 迁移日期 2026-06-23 二、迁移前磁盘状态 root@onecloud:~# lsblk NAME MAJ:MIN RM SIZE RO TYPE MOUNTPOINTS sda 8:0 0 465.8G 0 disk ├─sda1 8:1 0 200M 0 part └─sda2 8:2 0 465.6G 0 part mmcblk1 179:0 0 7.3G 0 disk ├─mmcblk1p1 179:1 0 256M 0 part /boot └─mmcblk1p2 179:2 0 7G 0 part /var/log.hdd / root@onecloud:~# blkid /dev/sda1 /dev/sda1: UUID=&#34;&lt;UUID&gt;&#34; BLOCK_SIZE=&#34;4096&#34; TYPE=&#34;ext4&#34; PARTUUID=&#34;&lt;UUID&gt;&#34; 三、硬盘格式化与开机自动挂载 3.1 重新分区（清除旧分区表） sudo fdisk /dev/sda 交互操作步骤：">
 
     <meta property="og:url" content="https://blog.sydrz.com/posts/onecloud-docker-gitea-migration/">
 	<meta property="og:site_name" content="我的 Hugo 博客">
 	<meta property="og:title" content="玩客云 Docker 及 Gitea 数据迁移到外置硬盘完整记录">
-	<meta property="og:description" content="一、环境信息 项目 详情 设备 玩客云 (OneCloud) 操作系统 Armbian / Debian 外置硬盘挂载点 /media/laosong 硬盘格式 ext4 面板工具 1Panel 迁移日期 2026-06-23 二、迁移前磁盘状态 root@onecloud:~# lsblk NAME MAJ:MIN RM SIZE RO TYPE MOUNTPOINTS sda 8:0 0 465.8G 0 disk ├─sda1 8:1 0 200M 0 part └─sda2 8:2 0 465.6G 0 part mmcblk1 179:0 0 7.3G 0 disk ├─mmcblk1p1 179:1 0 256M 0 part /boot └─mmcblk1p2 179:2 0 7G 0 part /var/log.hdd / root@onecloud:~# blkid /dev/sda1 /dev/sda1: UUID=&#34;43823741-6590-4f7d-b1e4-527a3c7019e2&#34; BLOCK_SIZE=&#34;4096&#34; TYPE=&#34;ext4&#34; PARTUUID=&#34;43955ec2-925c-8344-8fd3-255c24e86c15&#34; 三、硬盘格式化与开机自动挂载 3.1 重新分区（清除旧分区表） sudo fdisk /dev/sda 交互操作步骤：">
+	<meta property="og:description" content="一、环境信息 项目 详情 设备 玩客云 (OneCloud) 操作系统 Armbian / Debian 外置硬盘挂载点 /media/&lt;用户名&gt; 硬盘格式 ext4 面板工具 1Panel 迁移日期 2026-06-23 二、迁移前磁盘状态 root@onecloud:~# lsblk NAME MAJ:MIN RM SIZE RO TYPE MOUNTPOINTS sda 8:0 0 465.8G 0 disk ├─sda1 8:1 0 200M 0 part └─sda2 8:2 0 465.6G 0 part mmcblk1 179:0 0 7.3G 0 disk ├─mmcblk1p1 179:1 0 256M 0 part /boot └─mmcblk1p2 179:2 0 7G 0 part /var/log.hdd / root@onecloud:~# blkid /dev/sda1 /dev/sda1: UUID=&#34;&lt;UUID&gt;&#34; BLOCK_SIZE=&#34;4096&#34; TYPE=&#34;ext4&#34; PARTUUID=&#34;&lt;UUID&gt;&#34; 三、硬盘格式化与开机自动挂载 3.1 重新分区（清除旧分区表） sudo fdisk /dev/sda 交互操作步骤：">
 	<meta property="og:locale" content="zh_cn">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
@@ -100,7 +100,7 @@
 			</tr>
 			<tr>
 					<td style="text-align: left">外置硬盘挂载点</td>
-					<td style="text-align: left"><code>/media/laosong</code></td>
+					<td style="text-align: left"><code>/media/&lt;用户名&gt;</code></td>
 			</tr>
 			<tr>
 					<td style="text-align: left">硬盘格式</td>
@@ -128,7 +128,7 @@
 </span></span><span style="display:flex;"><span>└─mmcblk1p2  179:2    <span style="color:#ae81ff">0</span>     7G  <span style="color:#ae81ff">0</span> part /var/log.hdd
 </span></span><span style="display:flex;"><span>                                       /
 </span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>root@onecloud:~# blkid /dev/sda1
-</span></span><span style="display:flex;"><span>/dev/sda1: UUID<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;43823741-6590-4f7d-b1e4-527a3c7019e2&#34;</span> BLOCK_SIZE<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;4096&#34;</span> TYPE<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;ext4&#34;</span> PARTUUID<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;43955ec2-925c-8344-8fd3-255c24e86c15&#34;</span>
+</span></span><span style="display:flex;"><span>/dev/sda1: UUID<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;&lt;UUID&gt;&#34;</span> BLOCK_SIZE<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;4096&#34;</span> TYPE<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;ext4&#34;</span> PARTUUID<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;&lt;UUID&gt;&#34;</span>
 </span></span></code></pre></div><hr>
 <h2 id="三硬盘格式化与开机自动挂载">三、硬盘格式化与开机自动挂载</h2>
 <h3 id="31-重新分区清除旧分区表">3.1 重新分区（清除旧分区表）</h3>
@@ -172,43 +172,43 @@
 </span></span></code></pre></div><h3 id="32-格式化为-ext4">3.2 格式化为 ext4</h3>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo mkfs.ext4 /dev/sda1
 </span></span></code></pre></div><h3 id="33-创建挂载目录并手动挂载">3.3 创建挂载目录并手动挂载</h3>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo mkdir -p /media/laosong
-</span></span><span style="display:flex;"><span>sudo mount /dev/sda1 /media/laosong
-</span></span><span style="display:flex;"><span>df -h /media/laosong   <span style="color:#75715e"># 验证挂载</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo mkdir -p /media/&lt;用户名&gt;
+</span></span><span style="display:flex;"><span>sudo mount /dev/sda1 /media/&lt;用户名&gt;
+</span></span><span style="display:flex;"><span>df -h /media/&lt;用户名&gt;   <span style="color:#75715e"># 验证挂载</span>
 </span></span></code></pre></div><h3 id="34-获取-uuid-并设置开机自动挂载">3.4 获取 UUID 并设置开机自动挂载</h3>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo blkid /dev/sda1
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># 输出: UUID=&#34;43823741-6590-4f7d-b1e4-527a3c7019e2&#34; ...</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 输出: UUID=&#34;&lt;UUID&gt;&#34; ...</span>
 </span></span></code></pre></div><p>编辑 <code>/etc/fstab</code>：</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo nano /etc/fstab
 </span></span></code></pre></div><p>添加以下内容到文件末尾：</p>
-<pre tabindex="0"><code>UUID=43823741-6590-4f7d-b1e4-527a3c7019e2  /media/laosong  ext4  defaults,noatime  0  2
+<pre tabindex="0"><code>UUID=&lt;UUID&gt;  /media/&lt;用户名&gt;  ext4  defaults,noatime  0  2
 </code></pre><p>验证配置：</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo mount -a   <span style="color:#75715e"># 无报错则配置正确</span>
 </span></span></code></pre></div><h3 id="35-设置目录权限">3.5 设置目录权限</h3>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo chmod <span style="color:#ae81ff">777</span> /media/laosong
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo chmod <span style="color:#ae81ff">777</span> /media/&lt;用户名&gt;
 </span></span></code></pre></div><hr>
 <h2 id="四docker-数据迁移到外置硬盘">四、Docker 数据迁移到外置硬盘</h2>
 <h3 id="41-创建新的-docker-数据目录">4.1 创建新的 Docker 数据目录</h3>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo mkdir -p /media/laosong/docker_data
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo mkdir -p /media/&lt;用户名&gt;/docker_data
 </span></span></code></pre></div><h3 id="42-停止-docker-服务">4.2 停止 Docker 服务</h3>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo systemctl stop docker.socket
 </span></span><span style="display:flex;"><span>sudo systemctl stop docker
 </span></span><span style="display:flex;"><span>sudo systemctl stop containerd
 </span></span></code></pre></div><h3 id="43-迁移-docker-数据">4.3 迁移 Docker 数据</h3>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo rsync -avP /var/lib/docker/ /media/laosong/docker_data/
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo rsync -avP /var/lib/docker/ /media/&lt;用户名&gt;/docker_data/
 </span></span></code></pre></div><h3 id="44-修改-docker-配置">4.4 修改 Docker 配置</h3>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo nano /etc/docker/daemon.json
 </span></span></code></pre></div><p>写入以下内容：</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
-</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;data-root&#34;</span>: <span style="color:#e6db74">&#34;/media/laosong/docker_data&#34;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;data-root&#34;</span>: <span style="color:#e6db74">&#34;/media/&lt;用户名&gt;/docker_data&#34;</span>
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><blockquote>
-<p>如果已有其他配置（如镜像加速器），在 <code>{}</code> 内追加 <code>&quot;data-root&quot;: &quot;/media/laosong/docker_data&quot;</code>，注意用逗号分隔。</p>
+<p>如果已有其他配置（如镜像加速器），在 <code>{}</code> 内追加 <code>&quot;data-root&quot;: &quot;/media/&lt;用户名&gt;/docker_data&quot;</code>，注意用逗号分隔。</p>
 </blockquote>
 <h3 id="45-启动-docker-并验证">4.5 启动 Docker 并验证</h3>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo systemctl start docker
 </span></span><span style="display:flex;"><span>docker info | grep <span style="color:#e6db74">&#34;Docker Root Dir&#34;</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># 预期输出: Docker Root Dir: /media/laosong/docker_data</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 预期输出: Docker Root Dir: /media/&lt;用户名&gt;/docker_data</span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>docker ps -a   <span style="color:#75715e"># 检查所有容器状态</span>
 </span></span></code></pre></div><h3 id="46-清理旧数据确认无误后执行">4.6 清理旧数据（确认无误后执行）</h3>
@@ -234,27 +234,27 @@
 			</tr>
 			<tr>
 					<td style="text-align: left">新数据目录</td>
-					<td style="text-align: left"><code>/media/laosong/gitea_data</code></td>
+					<td style="text-align: left"><code>/media/&lt;用户名&gt;/gitea_data</code></td>
 			</tr>
 	</tbody>
 </table>
 <h3 id="52-创建新目录">5.2 创建新目录</h3>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo mkdir -p /media/laosong/gitea_data
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo mkdir -p /media/&lt;用户名&gt;/gitea_data
 </span></span></code></pre></div><h3 id="53-停止-gitea-容器">5.3 停止 Gitea 容器</h3>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker stop 1Panel-gitea-7cy3
 </span></span></code></pre></div><h3 id="54-迁移数据">5.4 迁移数据</h3>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo rsync -avP /opt/1panel/apps/gitea/gitea/data/ /media/laosong/gitea_data/
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo rsync -avP /opt/1panel/apps/gitea/gitea/data/ /media/&lt;用户名&gt;/gitea_data/
 </span></span></code></pre></div><h3 id="55-备份旧目录并创建软链接">5.5 备份旧目录并创建软链接</h3>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo mv /opt/1panel/apps/gitea/gitea/data /opt/1panel/apps/gitea/gitea/data.bak
-</span></span><span style="display:flex;"><span>sudo ln -s /media/laosong/gitea_data /opt/1panel/apps/gitea/gitea/data
+</span></span><span style="display:flex;"><span>sudo ln -s /media/&lt;用户名&gt;/gitea_data /opt/1panel/apps/gitea/gitea/data
 </span></span></code></pre></div><h3 id="56-启动容器并验证">5.6 启动容器并验证</h3>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker start 1Panel-gitea-7cy3
 </span></span><span style="display:flex;"><span>docker logs 1Panel-gitea-7cy3 --tail <span style="color:#ae81ff">30</span>
 </span></span></code></pre></div><p>验证软链接：</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ls -l /opt/1panel/apps/gitea/gitea/data
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># 应显示: lrwxrwxrwx ... /media/laosong/gitea_data</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 应显示: lrwxrwxrwx ... /media/&lt;用户名&gt;/gitea_data</span>
 </span></span></code></pre></div><p>验证网页访问：</p>
-<pre tabindex="0"><code>http://192.168.0.151:3000
+<pre tabindex="0"><code>http://&lt;内网IP&gt;:3000
 </code></pre><h3 id="57-清理旧数据确认无误后执行">5.7 清理旧数据（确认无误后执行）</h3>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo rm -rf /opt/1panel/apps/gitea/gitea/data.bak
 </span></span></code></pre></div><hr>
@@ -270,13 +270,13 @@
 	<tbody>
 			<tr>
 					<td style="text-align: left">硬盘挂载</td>
-					<td style="text-align: left"><code>df -h /media/laosong</code></td>
+					<td style="text-align: left"><code>df -h /media/&lt;用户名&gt;</code></td>
 					<td style="text-align: left">显示磁盘容量</td>
 			</tr>
 			<tr>
 					<td style="text-align: left">开机自动挂载</td>
 					<td style="text-align: left">`cat /etc/fstab</td>
-					<td style="text-align: left">grep laosong`</td>
+					<td style="text-align: left">grep &lt;用户名&gt;`</td>
 			</tr>
 			<tr>
 					<td style="text-align: left">Docker 根目录</td>
@@ -291,7 +291,7 @@
 			<tr>
 					<td style="text-align: left">Gitea 数据软链接</td>
 					<td style="text-align: left"><code>ls -l /opt/1panel/apps/gitea/gitea/data</code></td>
-					<td style="text-align: left">指向 <code>/media/laosong/gitea_data</code></td>
+					<td style="text-align: left">指向 <code>/media/&lt;用户名&gt;/gitea_data</code></td>
 			</tr>
 			<tr>
 					<td style="text-align: left">Gitea 网页访问</td>
@@ -350,12 +350,12 @@
 			</tr>
 			<tr>
 					<td style="text-align: left">2026-06-23</td>
-					<td style="text-align: left">Docker 数据迁移到 <code>/media/laosong/docker_data</code></td>
+					<td style="text-align: left">Docker 数据迁移到 <code>/media/&lt;用户名&gt;/docker_data</code></td>
 					<td style="text-align: left">✅</td>
 			</tr>
 			<tr>
 					<td style="text-align: left">2026-06-23</td>
-					<td style="text-align: left">Gitea 数据迁移到 <code>/media/laosong/gitea_data</code></td>
+					<td style="text-align: left">Gitea 数据迁移到 <code>/media/&lt;用户名&gt;/gitea_data</code></td>
 					<td style="text-align: left">✅</td>
 			</tr>
 			<tr>

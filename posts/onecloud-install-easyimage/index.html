@@ -22,7 +22,7 @@
 可惜我对docker不是太懂
 只有从php方向下手了，一阵 var_dump();die();
 找到是 glob() 这个函数的问题，那么问题又来了，我还是不懂，就下面的主要看懂了，于是乎就随便给了别的flags，结束完工！！！
-[video] # 共享文件夹备注 comment = blog file folder # 文件夹的真实路径 path = /laosong/video # 新建文件的权限 create mask = 0744 # 文件夹的权限 directory mask = 0744 # 有效的访问用户 valid users = livemvp # 局域网内是否可见 browseable = yes # 是否可写 writable = yes # 是否只读 read only = no # 是否公开（指是否可以无账号访问） public = no # 是否访客开放（指是否可以无账号访问） guest ok = no">
+[video] # 共享文件夹备注 comment = blog file folder # 文件夹的真实路径 path = /&lt;挂载点&gt;/video # 新建文件的权限 create mask = 0744 # 文件夹的权限 directory mask = 0744 # 有效的访问用户 valid users = &lt;用户名&gt; # 局域网内是否可见 browseable = yes # 是否可写 writable = yes # 是否只读 read only = no # 是否公开（指是否可以无账号访问） public = no # 是否访客开放（指是否可以无账号访问） guest ok = no">
 
     <meta property="og:url" content="https://blog.sydrz.com/posts/onecloud-install-easyimage/">
 	<meta property="og:site_name" content="我的 Hugo 博客">
@@ -34,7 +34,7 @@
 可惜我对docker不是太懂
 只有从php方向下手了，一阵 var_dump();die();
 找到是 glob() 这个函数的问题，那么问题又来了，我还是不懂，就下面的主要看懂了，于是乎就随便给了别的flags，结束完工！！！
-[video] # 共享文件夹备注 comment = blog file folder # 文件夹的真实路径 path = /laosong/video # 新建文件的权限 create mask = 0744 # 文件夹的权限 directory mask = 0744 # 有效的访问用户 valid users = livemvp # 局域网内是否可见 browseable = yes # 是否可写 writable = yes # 是否只读 read only = no # 是否公开（指是否可以无账号访问） public = no # 是否访客开放（指是否可以无账号访问） guest ok = no">
+[video] # 共享文件夹备注 comment = blog file folder # 文件夹的真实路径 path = /&lt;挂载点&gt;/video # 新建文件的权限 create mask = 0744 # 文件夹的权限 directory mask = 0744 # 有效的访问用户 valid users = &lt;用户名&gt; # 局域网内是否可见 browseable = yes # 是否可写 writable = yes # 是否只读 read only = no # 是否公开（指是否可以无账号访问） public = no # 是否访客开放（指是否可以无账号访问） guest ok = no">
 	<meta property="og:locale" content="zh_cn">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
@@ -128,13 +128,13 @@
 </span></span><span style="display:flex;"><span>   <span style="color:#75715e"># 共享文件夹备注</span>
 </span></span><span style="display:flex;"><span>   <span style="color:#a6e22e">comment</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">blog file folder
 </span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   # 文件夹的真实路径
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   path = /laosong/video
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   path = /&lt;挂载点&gt;/video
 </span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   # 新建文件的权限
 </span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   create mask = 0744
 </span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   # 文件夹的权限
 </span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   directory mask = 0744
 </span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   # 有效的访问用户
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   valid users = livemvp
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   valid users = &lt;用户名&gt;
 </span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   # 局域网内是否可见
 </span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   browseable = yes
 </span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   # 是否可写
