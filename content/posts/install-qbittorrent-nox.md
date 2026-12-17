@@ -17,16 +17,16 @@ apt update
 apt install qbittorrent-nox
     
 wget https://mirror.ghproxy.com/https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh
-bash install.sh -u livemvp -p 225013sy.A -w 8080 -v 4.3.0.lt.1.2.10
+bash install.sh -u <用户名> -p <密码> -w 8080 -v 4.3.0.lt.1.2.10
 
-bash <(curl -Ls https://mirror.ghproxy.com/https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh) -u livemvp -p 225013sy.A \
+bash <(curl -Ls https://mirror.ghproxy.com/https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh) -u <用户名> -p <密码> \
 -w 8080 -v 4.3.0.lt.1.2.10
 
 
 bash <(curl -Ls https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh) -u aaa -p 123456 \
 -w 8080 -v 4.2.5.lt.1.2.10
 
-bash <(curl -Ls https://mirror.ghproxy.com/https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh) -u livemvp -p 225013sy.A \
+bash <(curl -Ls https://mirror.ghproxy.com/https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh) -u <用户名> -p <密码> \
 -w 8080 -v 4.2.3.lt.1.1.14
 
 

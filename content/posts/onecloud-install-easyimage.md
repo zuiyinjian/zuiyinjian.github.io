@@ -56,13 +56,13 @@ curl -sSL https://resource.fit2cloud.com/1panel/package/quick_start.sh -o quick_
    # 共享文件夹备注
    comment = blog file folder
    # 文件夹的真实路径
-   path = /laosong/video
+   path = /<挂载点>/video
    # 新建文件的权限
    create mask = 0744
    # 文件夹的权限
    directory mask = 0744
    # 有效的访问用户
-   valid users = livemvp
+   valid users = <用户名>
    # 局域网内是否可见
    browseable = yes
    # 是否可写

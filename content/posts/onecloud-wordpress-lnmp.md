@@ -34,7 +34,7 @@ apt-get -y install nginx
 
 然后就安装成功了
 
-输入玩客云ip地址我这里是：10.0.0.109
+输入玩客云ip地址我这里是：<内网IP>
 
 ### 安装php7.4
 
@@ -137,7 +137,7 @@ Change the root password? [Y/n]
 
 更改根密码？[是/否]
 
-输入y设置一个简单而且你记得住的密码，我这里是P@ssW0
+输入y设置一个简单而且你记得住的密码，我这里是<密码>
 
 ```
 By default, a MariaDB installation has an anonymous user, allowing anyone
@@ -205,9 +205,9 @@ select User,host from mysql.user;
 
 ```sql
 use mysql;
-GRANT ALL PRIVILEGES ON *.* TO 'root'@'%' IDENTIFIED BY '6166b2002fdcb5df' WITH GRANT OPTION;
-ALTER USER 'root'@'%' IDENTIFIED BY '6166b2002fdcb5df';
-ALTER USER 'root'@'localhost' IDENTIFIED BY 'P@ssW0rd';
+GRANT ALL PRIVILEGES ON *.* TO 'root'@'%' IDENTIFIED BY '<密码>' WITH GRANT OPTION;
+ALTER USER 'root'@'%' IDENTIFIED BY '<密码>';
+ALTER USER 'root'@'localhost' IDENTIFIED BY '<密码>';
 update user set plugin = 'mysql_native_password' where user = 'root';
 ```
 
@@ -238,7 +238,7 @@ systemctl restart mysql
 #### 远程连接MySQL
 
 ```bash
-mysql -u root -p -h 10.0.0.109
+mysql -u root -p -h <内网IP>
 ```
 
 拿cmd连接看看

@@ -15,7 +15,7 @@ tags = ["玩客云","Armbian","1Panel","Docker"]
 
 - **设备**：玩客云（Arm 架构）
 - **系统盘**：`/dev/mmcblk1p2`，容量 **6.9GB**，使用率高达 **72%**，剩余不足 2GB。
-- **外置硬盘**：`/dev/sda1`，容量 **458GB**，挂载于 `/media/laosong`，剩余 440GB+。
+- **外置硬盘**：`/dev/sda1`，容量 **458GB**，挂载于 `/media/<用户名>`，剩余 440GB+。
 - **目标**：将 `/opt` 目录完整迁移到外置硬盘，释放系统盘空间，保证 1Panel 及所有容器（如 Komga）正常运行。
 
 ------
@@ -47,10 +47,10 @@ docker stop $(docker ps -q)
 
 ```bash
 # 使用 cp -a 保留权限与属性
-sudo cp -a /opt /media/laosong/opt
+sudo cp -a /opt /media/<用户名>/opt
 
 # 或使用 rsync（支持断点续传，推荐）
-sudo rsync -av /opt/ /media/laosong/opt/
+sudo rsync -av /opt/ /media/<用户名>/opt/
 ```
 
 
@@ -58,7 +58,7 @@ sudo rsync -av /opt/ /media/laosong/opt/
 ### 3.3 验证复制完整性
 
 ```bash
-sudo du -sh /opt /media/laosong/opt
+sudo du -sh /opt /media/<用户名>/opt
 ```
 
 
@@ -69,7 +69,7 @@ text
 
 ```
 530M    /opt
-542M    /media/laosong/opt
+542M    /media/<用户名>/opt
 ```
 
 
@@ -85,7 +85,7 @@ sudo mv /opt /opt.bak
 ### 3.5 创建软链接
 
 ```bash
-sudo ln -s /media/laosong/opt /opt
+sudo ln -s /media/<用户名>/opt /opt
 ```
 
 
@@ -103,7 +103,7 @@ ls -ld /opt
 text
 
 ```
-lrwxrwxrwx 1 root root 18 Jun 30 03:05 /opt -> /media/laosong/opt
+lrwxrwxrwx 1 root root 18 Jun 30 03:05 /opt -> /media/<用户名>/opt
 ```
 
 
@@ -155,14 +155,14 @@ sudo rm -rf /opt.bak
 
 ### 5.1 开机自动挂载外置硬盘
 
-**必须配置**，否则系统重启后 `/media/laosong` 丢失，软链接失效。
+**必须配置**，否则系统重启后 `/media/<用户名>` 丢失，软链接失效。
 
 ```bash
 # 查看文件系统类型
 blkid /dev/sda1   # 记录 TYPE 字段，如 ext4
 
 # 添加到 /etc/fstab（假设为 ext4）
-echo '/dev/sda1 /media/laosong ext4 defaults 0 0' | sudo tee -a /etc/fstab
+echo '/dev/sda1 /media/<用户名> ext4 defaults 0 0' | sudo tee -a /etc/fstab
 
 # 测试挂载
 sudo mount -a

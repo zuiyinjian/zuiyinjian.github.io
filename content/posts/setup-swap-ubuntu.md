@@ -32,7 +32,7 @@ slug: setup-swap-ubuntu
  
  root@SunPma ~/swap # mkswap swapfile        // 将配置文件转换成Swap文件
  Setting up swapspace version 1, size = 2 GiB (2147479552 bytes)
- no label, UUID=7a6f9b23-6de5-444d-bf08-0c67bc309317
+ no label, UUID=<UUID>
  
  root@SunPma ~/swap # swapon swapfile       // 激活Swap文件
  

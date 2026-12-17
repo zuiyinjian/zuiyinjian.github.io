@@ -16,16 +16,16 @@ lsblk
 mkfs.ext4 /dev/sda1
 blkid /dev/sda1
 
-dev/sda2: UUID="1f42faf6-7c3e-4e67-906d-e2933fc09a47" BLOCK_SIZE="4096" TYPE="apfs" PARTUUID="33192000-f546-488a-8a4b-754a044ef739"
+dev/sda2: UUID="<UUID>" BLOCK_SIZE="4096" TYPE="apfs" PARTUUID="<UUID>"
 
-/dev/sda1: UUID="64f2822e-44c1-498d-b769-9c979388af60" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="7856336e-01"
+/dev/sda1: UUID="<UUID>" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="<PARTUUID>"
 
 vim /etc/fstab
 
-UUID=64f2822e-44c1-498d-b769-9c979388af60 /laosong ext4 defaults 0 0
-UUID=28058c5e-c121-4147-8c2d-201c29c5b468 /laosongaaa ext4 defaults 0 0
-UUID=ba5f749c-cbee-4baf-addc-4b45ddb1653b /media/laosong ext4 defaults 0 0
-UUID=1612f340-31e0-44ac-9c19-007abab828b1 /media/song ext4 defaults 0 0
+UUID=<UUID> /<挂载点> ext4 defaults 0 0
+UUID=<UUID> /<挂载点> ext4 defaults 0 0
+UUID=<UUID> /media/<用户名> ext4 defaults 0 0
+UUID=<UUID> /media/<用户名> ext4 defaults 0 0
 
 
 reboot
@@ -46,7 +46,7 @@ https://gnu-linux.readthedocs.io/zh/latest/Chapter02/00_fstab.html
 ## 第二种 这个是我常用的
 
 ```bash
-mkdir /media/laosong
+mkdir /media/<用户名>
 vim /etc/rc.local
-mount /dev/sda1 /media/laosong
+mount /dev/sda1 /media/<用户名>
 ```

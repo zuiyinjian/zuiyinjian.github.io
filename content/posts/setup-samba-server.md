@@ -26,13 +26,13 @@ mkdir -p /share/files
 1. 创建samba用户
 
 ```none
-useradd laosong
-smbpasswd -a laosong
+useradd <用户名>
+smbpasswd -a <用户名>
 ```
 
 1. 编译smb.conf文件
 
-​	/media/laosong
+​	/media/<用户名>
 
 ```none
 $ vim /etc/samba/smb.conf 
@@ -64,13 +64,13 @@ root@Server02:/etc/samba# vim smb.conf
    # 共享文件夹备注
    comment = video
    # 文件夹的真实路径
-   path = /media/laosong/video
+   path = /media/<用户名>/video
    # 新建文件的权限
    create mask = 0744
    # 文件夹的权限
    directory mask = 0744
    # 有效的访问用户
-   valid users = laosong
+   valid users = <用户名>
    # 局域网内是否可见
    browseable = yes
    # 是否可写
@@ -82,17 +82,17 @@ root@Server02:/etc/samba# vim smb.conf
    # 是否访客开放（指是否可以无账号访问）
    guest ok = no
    
-   [laosongdownloads]
+   [<用户名>downloads]
    # 共享文件夹备注
    comment = downloads
    # 文件夹的真实路径
-   path = /media/laosong/downloads
+   path = /media/<用户名>/downloads
    # 新建文件的权限
    create mask = 0744
    # 文件夹的权限
    directory mask = 0744
    # 有效的访问用户
-   valid users = laosong
+   valid users = <用户名>
    # 局域网内是否可见
    browseable = yes
    # 是否可写
@@ -105,9 +105,9 @@ root@Server02:/etc/samba# vim smb.conf
    guest ok = no
    
    //最终 方便的 可用的
-   [laosong]
-   comment = laosong # 共享文件夹备注
-   path = /media/laosong # 文件夹的真实路径
+   [<用户名>]
+   comment = <用户名> # 共享文件夹备注
+   path = /media/<用户名> # 文件夹的真实路径
    browseable = yes # 局域网内是否可见
    read only = no # 是否只读
    create mask = 0755 # 新建文件的权限
@@ -142,7 +142,7 @@ root@Server02:/share/files# systemctl restart smbd.service
 测试
 
 ```none
-root@Client:~# smbclient //172.16.100.202/files -U zhangsan
+root@Client:~# smbclient //<内网IP>/files -U zhangsan
 
 大家也可以用Windows测试更直观
 ```

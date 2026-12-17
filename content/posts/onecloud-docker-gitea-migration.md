@@ -13,7 +13,7 @@ categories: ['玩客云']
 | :------------- | :---------------- |
 | 设备           | 玩客云 (OneCloud) |
 | 操作系统       | Armbian / Debian  |
-| 外置硬盘挂载点 | `/media/laosong`  |
+| 外置硬盘挂载点 | `/media/<用户名>`  |
 | 硬盘格式       | ext4              |
 | 面板工具       | 1Panel            |
 | 迁移日期       | 2026-06-23        |
@@ -36,7 +36,7 @@ mmcblk1      179:0    0   7.3G  0 disk
 
 ```bash
 root@onecloud:~# blkid /dev/sda1
-/dev/sda1: UUID="43823741-6590-4f7d-b1e4-527a3c7019e2" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="43955ec2-925c-8344-8fd3-255c24e86c15"
+/dev/sda1: UUID="<UUID>" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="<UUID>"
 ```
 
 ------
@@ -73,16 +73,16 @@ sudo mkfs.ext4 /dev/sda1
 ### 3.3 创建挂载目录并手动挂载
 
 ```bash
-sudo mkdir -p /media/laosong
-sudo mount /dev/sda1 /media/laosong
-df -h /media/laosong   # 验证挂载
+sudo mkdir -p /media/<用户名>
+sudo mount /dev/sda1 /media/<用户名>
+df -h /media/<用户名>   # 验证挂载
 ```
 
 ### 3.4 获取 UUID 并设置开机自动挂载
 
 ```bash
 sudo blkid /dev/sda1
-# 输出: UUID="43823741-6590-4f7d-b1e4-527a3c7019e2" ...
+# 输出: UUID="<UUID>" ...
 ```
 
 编辑 `/etc/fstab`：
@@ -94,7 +94,7 @@ sudo nano /etc/fstab
 添加以下内容到文件末尾：
 
 ```
-UUID=43823741-6590-4f7d-b1e4-527a3c7019e2  /media/laosong  ext4  defaults,noatime  0  2
+UUID=<UUID>  /media/<用户名>  ext4  defaults,noatime  0  2
 ```
 
 验证配置：
@@ -106,7 +106,7 @@ sudo mount -a   # 无报错则配置正确
 ### 3.5 设置目录权限
 
 ```bash
-sudo chmod 777 /media/laosong
+sudo chmod 777 /media/<用户名>
 ```
 
 ------
@@ -116,7 +116,7 @@ sudo chmod 777 /media/laosong
 ### 4.1 创建新的 Docker 数据目录
 
 ```bash
-sudo mkdir -p /media/laosong/docker_data
+sudo mkdir -p /media/<用户名>/docker_data
 ```
 
 ### 4.2 停止 Docker 服务
@@ -130,7 +130,7 @@ sudo systemctl stop containerd
 ### 4.3 迁移 Docker 数据
 
 ```bash
-sudo rsync -avP /var/lib/docker/ /media/laosong/docker_data/
+sudo rsync -avP /var/lib/docker/ /media/<用户名>/docker_data/
 ```
 
 ### 4.4 修改 Docker 配置
@@ -143,18 +143,18 @@ sudo nano /etc/docker/daemon.json
 
 ```json
 {
-  "data-root": "/media/laosong/docker_data"
+  "data-root": "/media/<用户名>/docker_data"
 }
 ```
 
-> 如果已有其他配置（如镜像加速器），在 `{}` 内追加 `"data-root": "/media/laosong/docker_data"`，注意用逗号分隔。
+> 如果已有其他配置（如镜像加速器），在 `{}` 内追加 `"data-root": "/media/<用户名>/docker_data"`，注意用逗号分隔。
 
 ### 4.5 启动 Docker 并验证
 
 ```bash
 sudo systemctl start docker
 docker info | grep "Docker Root Dir"
-# 预期输出: Docker Root Dir: /media/laosong/docker_data
+# 预期输出: Docker Root Dir: /media/<用户名>/docker_data
 
 docker ps -a   # 检查所有容器状态
 ```
@@ -175,12 +175,12 @@ sudo rm -rf /var/lib/docker
 | :--------- | :---------------------------------- |
 | 容器名     | `1Panel-gitea-7cy3`                 |
 | 原数据目录 | `/opt/1panel/apps/gitea/gitea/data` |
-| 新数据目录 | `/media/laosong/gitea_data`         |
+| 新数据目录 | `/media/<用户名>/gitea_data`         |
 
 ### 5.2 创建新目录
 
 ```bash
-sudo mkdir -p /media/laosong/gitea_data
+sudo mkdir -p /media/<用户名>/gitea_data
 ```
 
 ### 5.3 停止 Gitea 容器
@@ -192,14 +192,14 @@ docker stop 1Panel-gitea-7cy3
 ### 5.4 迁移数据
 
 ```bash
-sudo rsync -avP /opt/1panel/apps/gitea/gitea/data/ /media/laosong/gitea_data/
+sudo rsync -avP /opt/1panel/apps/gitea/gitea/data/ /media/<用户名>/gitea_data/
 ```
 
 ### 5.5 备份旧目录并创建软链接
 
 ```bash
 sudo mv /opt/1panel/apps/gitea/gitea/data /opt/1panel/apps/gitea/gitea/data.bak
-sudo ln -s /media/laosong/gitea_data /opt/1panel/apps/gitea/gitea/data
+sudo ln -s /media/<用户名>/gitea_data /opt/1panel/apps/gitea/gitea/data
 ```
 
 ### 5.6 启动容器并验证
@@ -213,13 +213,13 @@ docker logs 1Panel-gitea-7cy3 --tail 30
 
 ```bash
 ls -l /opt/1panel/apps/gitea/gitea/data
-# 应显示: lrwxrwxrwx ... /media/laosong/gitea_data
+# 应显示: lrwxrwxrwx ... /media/<用户名>/gitea_data
 ```
 
 验证网页访问：
 
 ```
-http://192.168.0.151:3000
+http://<内网IP>:3000
 ```
 
 ### 5.7 清理旧数据（确认无误后执行）
@@ -234,11 +234,11 @@ sudo rm -rf /opt/1panel/apps/gitea/gitea/data.bak
 
 | 检查项           | 验证命令                                  | 预期结果                         |
 | :--------------- | :---------------------------------------- | :------------------------------- |
-| 硬盘挂载         | `df -h /media/laosong`                    | 显示磁盘容量                     |
-| 开机自动挂载     | `cat /etc/fstab | grep laosong`           | 显示 UUID 配置                   |
-| Docker 根目录    | `docker info | grep "Docker Root Dir"`    | `/media/laosong/docker_data`     |
+| 硬盘挂载         | `df -h /media/<用户名>`                    | 显示磁盘容量                     |
+| 开机自动挂载     | `cat /etc/fstab | grep <用户名>`           | 显示 UUID 配置                   |
+| Docker 根目录    | `docker info | grep "Docker Root Dir"`    | `/media/<用户名>/docker_data`     |
 | Docker 容器状态  | `docker ps -a`                            | 容器正常运行                     |
-| Gitea 数据软链接 | `ls -l /opt/1panel/apps/gitea/gitea/data` | 指向 `/media/laosong/gitea_data` |
+| Gitea 数据软链接 | `ls -l /opt/1panel/apps/gitea/gitea/data` | 指向 `/media/<用户名>/gitea_data` |
 | Gitea 网页访问   | 浏览器访问 `http://IP:3000`               | 页面正常加载                     |
 
 ------
@@ -286,8 +286,8 @@ docker start 1Panel-gitea-7cy3
 | :--------- | :--------------------------------------------- | :--- |
 | 2026-06-23 | 硬盘分区 & 格式化 ext4                         | ✅    |
 | 2026-06-23 | 设置开机自动挂载                               | ✅    |
-| 2026-06-23 | Docker 数据迁移到 `/media/laosong/docker_data` | ✅    |
-| 2026-06-23 | Gitea 数据迁移到 `/media/laosong/gitea_data`   | ✅    |
+| 2026-06-23 | Docker 数据迁移到 `/media/<用户名>/docker_data` | ✅    |
+| 2026-06-23 | Gitea 数据迁移到 `/media/<用户名>/gitea_data`   | ✅    |
 | 2026-06-23 | Gitea 启动验证：`Listen: http://0.0.0.0:3000`  | ✅    |
 
 ------

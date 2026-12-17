@@ -71,7 +71,7 @@ systemctl restart docker
 
 ```json
 {
-  "data-root": "/media/laosong/dockerbak"
+  "data-root": "/media/<用户名>/dockerbak"
 }
 ```
 
@@ -166,7 +166,7 @@ services:
     ports:
       - 8888:80
     environment:
-      WORDPRESS_DB_HOST: laosong-mysql
+      WORDPRESS_DB_HOST: <用户名>-mysql
       WORDPRESS_DB_USER: wordpress
       WORDPRESS_DB_PASSWORD: <YOUR_PASSWORD>
       WORDPRESS_DB_NAME: wordpress
