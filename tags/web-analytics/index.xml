@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Web Analytics on 我的 Hugo 博客</title>
+		<link>https://blog.sydrz.com/tags/web-analytics/</link>
+		<description>Recent content in Web Analytics on 我的 Hugo 博客</description>
+		<generator>Hugo</generator>
+		<language>zh-cn</language>
+		
+		
+		
+		
+			<lastBuildDate>Thu, 17 Dec 2026 09:08:06 +0800</lastBuildDate>
+		
+			<atom:link href="https://blog.sydrz.com/tags/web-analytics/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>给静态博客加上访客统计：Cloudflare Web Analytics 接入记</title>
+				<link>https://blog.sydrz.com/posts/cloudflare-web-analytics-static-blog/</link>
+				<pubDate>Thu, 17 Dec 2026 09:08:06 +0800</pubDate>
+				<guid>https://blog.sydrz.com/posts/cloudflare-web-analytics-static-blog/</guid>
+				<description>&lt;p&gt;静态博客没有后端，装不了统计插件。这篇记录我给博客接上访客统计的全过程——为什么选 Cloudflare Web Analytics、灰云橙云的区别、怎么拿到 token、脚本往哪放，以及中途踩的一个 git 坑。文中的 token、域名、内网地址均已用占位符替换。&lt;/p&gt;&#xA;&lt;h2 id=&#34;为什么选-cloudflare-web-analytics&#34;&gt;为什么选 Cloudflare Web Analytics&lt;/h2&gt;&#xA;&lt;p&gt;博客是纯静态的（Hugo 生成，GitHub Pages 托管），可选的方案大概三类：&lt;/p&gt;&#xA;&lt;table&gt;&#xA;&#x9;&lt;thead&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;方案&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;费用&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;隐私&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;国内加载&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;结论&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/thead&gt;&#xA;&#x9;&lt;tbody&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Cloudflare Web Analytics&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;免费、无浏览量上限&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;无 Cookie、无指纹&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;脚本很轻&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;✅ 最合适&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Google Analytics&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;免费&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;有 Cookie、需隐私弹窗&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;经常加载失败&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;放弃&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Umami 自托管&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;免费&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;数据自主&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;取决于服务器&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;要额外维护&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;p&gt;我域名本来就在 Cloudflare，Web Analytics 又是免费的、不采集 Cookie，还能看到热门页面、来源、地域分布——没有理由不选它。&lt;/p&gt;&#xA;&lt;p&gt;一个前提要先讲清楚：&lt;strong&gt;它的统计靠页面里一段 JS 信标（beacon）&lt;/strong&gt;，不是服务器日志分析。所以装了广告拦截器的访客会漏统计，这是所有 JS 统计的通病。&lt;/p&gt;&#xA;&lt;h2 id=&#34;绕不开的一课灰云和橙云&#34;&gt;绕不开的一课：灰云和橙云&lt;/h2&gt;&#xA;&lt;p&gt;接入时卡了半天，根源就是没搞清楚这两个概念。&lt;/p&gt;&#xA;&lt;p&gt;Cloudflare 里每个域名记录有两种状态：&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;灰云（DNS only）&lt;/strong&gt;：Cloudflare 只做域名解析，把域名翻译成 IP，访客直接连你的源站。流量不过 Cloudflare。&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;橙云（Proxied）&lt;/strong&gt;：访客先连 Cloudflare，再由它转发到源站。流量经过 Cloudflare，隐藏真实 IP、有 CDN 加速，还能自动修改页面内容。&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;关键点来了：&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;Web Analytics 的&amp;quot;自动注入&amp;quot;只对橙云有效&lt;/strong&gt;——因为只有流量经过 Cloudflare，它才能在返回的 HTML 里塞进统计脚本。&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

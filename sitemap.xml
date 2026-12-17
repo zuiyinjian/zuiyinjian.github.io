@@ -3,33 +3,48 @@
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://blog.sydrz.com/categories/</loc>
-    <lastmod>2026-12-16T19:06:26+08:00</lastmod>
+    <lastmod>2026-12-17T09:08:06+08:00</lastmod>
   </url><url>
-    <loc>https://blog.sydrz.com/tags/gitea/</loc>
-    <lastmod>2026-12-16T19:06:26+08:00</lastmod>
+    <loc>https://blog.sydrz.com/tags/cloudflare/</loc>
+    <lastmod>2026-12-17T09:08:06+08:00</lastmod>
+  </url><url>
+    <loc>https://blog.sydrz.com/tags/github-pages/</loc>
+    <lastmod>2026-12-17T09:08:06+08:00</lastmod>
   </url><url>
     <loc>https://blog.sydrz.com/tags/hugo/</loc>
+    <lastmod>2026-12-17T09:08:06+08:00</lastmod>
+  </url><url>
+    <loc>https://blog.sydrz.com/posts/</loc>
+    <lastmod>2026-12-17T09:08:06+08:00</lastmod>
+  </url><url>
+    <loc>https://blog.sydrz.com/tags/</loc>
+    <lastmod>2026-12-17T09:08:06+08:00</lastmod>
+  </url><url>
+    <loc>https://blog.sydrz.com/tags/web-analytics/</loc>
+    <lastmod>2026-12-17T09:08:06+08:00</lastmod>
+  </url><url>
+    <loc>https://blog.sydrz.com/categories/%E5%8D%9A%E5%AE%A2/</loc>
+    <lastmod>2026-12-17T09:08:06+08:00</lastmod>
+  </url><url>
+    <loc>https://blog.sydrz.com/</loc>
+    <lastmod>2026-12-17T09:08:06+08:00</lastmod>
+  </url><url>
+    <loc>https://blog.sydrz.com/posts/cloudflare-web-analytics-static-blog/</loc>
+    <lastmod>2026-12-17T09:08:06+08:00</lastmod>
+  </url><url>
+    <loc>https://blog.sydrz.com/tags/%E8%AE%BF%E5%AE%A2%E7%BB%9F%E8%AE%A1/</loc>
+    <lastmod>2026-12-17T09:08:06+08:00</lastmod>
+  </url><url>
+    <loc>https://blog.sydrz.com/tags/gitea/</loc>
     <lastmod>2026-12-16T19:06:26+08:00</lastmod>
   </url><url>
     <loc>https://blog.sydrz.com/tags/nginx/</loc>
     <lastmod>2026-12-16T19:06:26+08:00</lastmod>
   </url><url>
-    <loc>https://blog.sydrz.com/posts/</loc>
-    <lastmod>2026-12-16T19:06:26+08:00</lastmod>
-  </url><url>
     <loc>https://blog.sydrz.com/tags/rsync/</loc>
     <lastmod>2026-12-16T19:06:26+08:00</lastmod>
   </url><url>
-    <loc>https://blog.sydrz.com/tags/</loc>
-    <lastmod>2026-12-16T19:06:26+08:00</lastmod>
-  </url><url>
     <loc>https://blog.sydrz.com/posts/hugo-auto-publish-workflow/</loc>
-    <lastmod>2026-12-16T19:06:26+08:00</lastmod>
-  </url><url>
-    <loc>https://blog.sydrz.com/categories/%E5%8D%9A%E5%AE%A2/</loc>
-    <lastmod>2026-12-16T19:06:26+08:00</lastmod>
-  </url><url>
-    <loc>https://blog.sydrz.com/</loc>
     <lastmod>2026-12-16T19:06:26+08:00</lastmod>
   </url><url>
     <loc>https://blog.sydrz.com/tags/%E8%87%AA%E5%8A%A8%E5%8C%96%E9%83%A8%E7%BD%B2/</loc>
