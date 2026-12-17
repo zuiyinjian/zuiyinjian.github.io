@@ -7,31 +7,31 @@ tags: ["FFmpeg", "直播", "推流", "Linux"]
 categories: ["工具软件"]
 ---
 
-# FFmpeg循环推流脚本
+# FFmpeg 循环推流脚本
 
-撸了个FFmpeg的循环推流脚本，你的VPS除了吃灰以外还能24小时不间断直播视频。自己用的脚本，单纯分享一下，如有问题自行解决。
+撸了个 FFmpeg 的循环推流脚本，你的 VPS 除了吃灰以外还能 24 小时不间断直播视频。自己用的脚本，单纯分享一下，如有问题自行解决。
 
-需要配合screen运行：
+需要配合 screen 运行：
 
-```
+```bash
 yum -y install screen
 ```
 
 开个新窗口：
 
-```
+```bash
 screen -S stream
 ```
 
 功能：
 
-1. 目前支持循环推流mp4格式的视频，注意视频文件的名字不能含有空格或其他特殊符号。
+1. 目前支持循环推流 mp4 格式的视频，注意视频文件的名字不能含有空格或其他特殊符号。
 
 2. 视频加水印，水印位置默认在右上角。
 
 完整代码如下：
 
-```
+```bash
 #!/bin/bash
 PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 export PATH

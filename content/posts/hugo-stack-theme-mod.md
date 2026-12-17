@@ -19,7 +19,7 @@ Github 仓库地址：[Mantyke/stack-theme-mod](https://github.com/Mantyke/Hugo-
 
 ## 使用方式
 
-**从零建立博客**：Fork 仓库到自己账号下，用 Github 注册 Vercel，依次点击 Overview → New Project → import 刚刚 Fork 的仓库，设置`FRAMEWORK PRESET`为 Hugo → 点击`Environment Variables`，设置`NAME`为`HUGO_VERSION`，`Value`为`Hugo版本号（如0.89.0）` → 点击 Add → 点击 Deploy，稍等十来秒即可部署完成。下载仓库到本地后使用 Github Desktop 更新文章。（注，本地预览需安装 Hugo，具体请参照 Hugo 搭建个人博客相关内容）
+**从零建立博客**：Fork 仓库到自己账号下，用 Github 注册 Vercel，依次点击 Overview → New Project → import 刚刚 Fork 的仓库，设置 `FRAMEWORK PRESET` 为 Hugo → 点击 `Environment Variables`，设置 `NAME` 为 `HUGO_VERSION`，`Value` 为 `Hugo版本号（如0.89.0）` → 点击 Add → 点击 Deploy，稍等十来秒即可部署完成。下载仓库到本地后使用 Github Desktop 更新文章。（注：本地预览需安装 Hugo，具体请参照 Hugo 搭建个人博客相关内容）
 
 **旧博客更换主题**：不同主题方式不同，推荐只保留原博客的 content 文件夹，迁移到本仓库 content 文件夹后再按情况调整。
 
@@ -29,7 +29,7 @@ Github 仓库地址：[Mantyke/stack-theme-mod](https://github.com/Mantyke/Hugo-
 - 文章按年份分类
 - 增加文章字数统计与站点总字数、总篇数显示
 - 修改全站字体为思源宋体
-- 增加一个引用短代码（短代码来自[荷戟独彷徨](https://guanqr.com/)）
+- 增加一个引用短代码（短代码来自 [荷戟独彷徨](https://guanqr.com/)）
 - 添加一个友情链接页面并设置为双栏（友情链接代码来自 [Bore](https://bore.vip/archives/3bf3725e/#添加友情链接-shortcodes)，双栏代码来自 [BB_Roin](https://tech.randomwaves.space/posts/21-12-08-make-hugo-stack-theme-links-display-in-two-columns/)）
 - 一系列基于个人美观喜好的 CSS 修改
 - 右侧栏增加 Categories 小部件
@@ -38,25 +38,21 @@ Github 仓库地址：[Mantyke/stack-theme-mod](https://github.com/Mantyke/Hugo-
 
 ### 引用样式短代码
 
-（注：实际使用请补全花括号
+（注：实际使用请补全花括号）
 
-```fallback
+```text
 copy{< quote >}
 三月，因久旱不雨，苏轼赴郿，祈雨于太白山之上清宫。数日后，虽有微雨，父老以为不足，于是，再陪宋太守亲往祭祷，回程路上，便见道中有云气自山中来，如群马奔突而至车座左右，苏轼一时好奇心起，开笼收云归家，作《攓云篇》。
 {< /quote >}
 ```
 
-
-
 > 三月，因久旱不雨，苏轼赴郿，祈雨于太白山之上清宫。数日后，虽有微雨，父老以为不足，于是，再陪宋太守亲往祭祷，回程路上，便见道中有云气自山中来，如群马奔突而至车座左右，苏轼一时好奇心起，开笼收云归家，作《攓云篇》。
-
-
 
 ### 友情链接使用方式
 
-友链头像放在`/assets/link-img`，友链数据放在`/data/links.json`
+友链头像放在 `/assets/link-img`，友链数据放在 `/data/links.json`
 
-```
+```json
 [
     {
         "title": "小球飞鱼",
@@ -79,7 +75,7 @@ copy{< quote >}
 
 站点名称及链接：
 
-```
+```html
 copy#位置：layout/partials/footer/footer.html
 
     <section class="copyright">
@@ -104,13 +100,13 @@ document.getElementById('days').innerHTML = number_of_days;
 
 ### 设置博客头像
 
-位置：`/assets/img`，请将头像命名为`avatar.png`，替换原头像文件
+位置：`/assets/img`，请将头像命名为 `avatar.png`，替换原头像文件
 
 ### 删除博客头像
 
 位置：`/layouts/partials/sidebar/left.html`，注释或删去以下部分：
 
-```
+```html
 copy        {{ with .Site.Params.sidebar.avatar }}
             {{ if (default true .enabled) }}
             <figure class="site-avatar">
@@ -141,15 +137,15 @@ copy        {{ with .Site.Params.sidebar.avatar }}
 
 位置：`assets\scss\variables.scss`
 
-```
+```css
 copy--body-background: #f6f6f6;
 ```
 
 ### 指定首页分类标签颜色
 
-位置：`content\categories`，创建分类同名文件夹后，在文件夹内创建`_index.md`文件，写入 frontmatter
+位置：`content\categories`，创建分类同名文件夹后，在文件夹内创建 `_index.md` 文件，写入 frontmatter
 
-```
+```yaml
 copytitle: "做猫贵在折腾" //分类名称
 description: "简介 Blablabla" //不需要可以删了
 image: "ffxiv_20210830_230509_817.png" //分类题图，不需要也可以删了

@@ -7,38 +7,38 @@ categories: ['Linux']
 slug: setup-samba-server
 ---
 
-# 搭建Samba文件共享服务器
+## 搭建Samba文件共享服务器
 
-1. 安装samba
+1. 安装 samba
 
-```none
+```bash
 sudo apt-get -y install samba
 ```
 
 1. 创建共享目录
 
-```none
+```bash
 mkdir -p /share/public
 vim file.txt
 mkdir -p /share/files
 ```
 
-1. 创建samba用户
+1. 创建 samba 用户
 
-```none
+```bash
 useradd <用户名>
 smbpasswd -a <用户名>
 ```
 
-1. 编译smb.conf文件
+1. 编辑 smb.conf 文件
 
-​	/media/<用户名>
+/media/<用户名>
 
-```none
+```text
 $ vim /etc/samba/smb.conf 
 
 root@Server02:/etc/samba# vim smb.conf
-自定义共享模块可以复制配置文件现成的，节约时间
+自定义共享模块可以复制配置文件里现成的，节约时间
 [public] #共享名称
    comment = public #共享描述
    path = /share/public #共享路径
@@ -116,14 +116,14 @@ root@Server02:/etc/samba# vim smb.conf
 
 1. 
 
-```none
+```bash
 root@Server02:~# chmod 777 /share/files/ #设置777权限，使用户能够进入，并且可以创建文件
 root@Server02:~# chown zhangsan /share/files/ #设置共享目录的所有者为zhangsan
 root@Server02:~# chmod o+t /share/files #设置t权限，与配置文件选项create mask配合使用，使wangwu不能查看和删除别人的文件，但是此番修改导致zhangsan不能查看别人的文件了，可以删除别人的文件。针对此问题有两种解决方法
-第一种:
+第一种：
 可以在smb.conf配置文件中添加admin users = zhangsan 这个选项，使zhangsan成为共享目录的管理员
 
-第二种:
+第二种：
 groupadd admin
 chown :admin /share/files/
 chmod g+s /share/files/
@@ -135,14 +135,14 @@ gpasswd -a zhangsan admin
 
 重启
 
-```none
+```bash
 root@Server02:/share/files# systemctl restart smbd.service
 ```
 
 测试
 
-```none
+```bash
 root@Client:~# smbclient //<内网IP>/files -U zhangsan
 
-大家也可以用Windows测试更直观
+大家也可以用 Windows 测试，更直观
 ```

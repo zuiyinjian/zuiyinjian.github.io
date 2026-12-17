@@ -7,15 +7,15 @@ tags: ['玩客云', 'SSH', 'Debian', '远程登录']
 categories: ['玩客云']
 ---
 
-## 安装vim
+## 安装 Vim
 
 ```bash
 apt-get install vim
 ```
 
-## 利用vim打开并修改 /etc/ssh/sshd_config 文件
+## 用 Vim 打开并修改 /etc/ssh/sshd_config 文件
 
-将PermitRootLogin设置为yes，PasswordAuthentication设置为yes即可，:wq保存退出。
+将 `PermitRootLogin` 设置为 `yes`，`PasswordAuthentication` 设置为 `yes` 即可，然后用 `:wq` 保存退出。
 
 ```bash
 vim /etc/ssh/sshd_config
@@ -24,7 +24,7 @@ PermitRootLogin yes
 PasswordAuthentication yes
 ```
 
-## 重启ssh服务
+## 重启 SSH 服务
 
 ```bash
 /etc/init.d/ssh restart

@@ -15,18 +15,18 @@
     
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Ubuntu 安装 DaVinci Resolve（达芬奇）">
-	<meta name="twitter:description" content="安装显卡驱动 Ubuntu24.04对 NVIDIA 有相关支持，可以从 软件和更新 - 附加驱动 中安装
-显卡是4060
-ubuntu-drivers devices nvidia-smi 安装 cuda
-sudo apt-get install nvidia-cuda-toolkit #检查是否安装成功 nvcc -V 正式安装达芬奇 #解压 unzip DaVinci_Resolve_Studio_18.6.6_Linux.zip #安装依赖项 sudo apt update sudo apt install -y libfuse2 ./DaVinci_Resolve_18.6.6_Linux.run --appimage-extract cd squashfs-root #排除掉这几个依赖 sed -i &#39;/libapr1/d; /libaprutil1/d; /libasound2/d; /libglib2.0-0/d&#39; ./AppRun #安装这几个依赖 sudo apt update sudo apt install -y libapr1 libaprutil1 libasound2t64 libglib2.0-0 libxcb-cursor0 #安装达芬奇 sudo ./AppRun -i # 两个确认 y y 新建一个文件 #随便起个名字 vim dafenq.sh #!/bin/bash # Array con los nombres de las bibliotecas libraries=( &#34;libglib-2.0.so.0&#34; &#34;libgobject-2.0.so.0&#34; &#34;libgstreamer-1.0.so.0&#34; &#34;libgstsdp-1.0.so.0&#34; &#34;libgstwebrtc-1.0.so.0&#34; &#34;libgio-2.0.so.0&#34; &#34;libgmodule-2.0.so.0&#34; &#34;libgstrtp-1.0.so.0&#34; &#34;libgstpbutils-1.0.so.0&#34; &#34;libgstbase-1.0.so.0&#34; &#34;libgstvideo-1.0.so.0&#34; &#34;libgstaudio-1.0.so.0&#34; &#34;libgsttag-1.0.so.0&#34; &#34;liborc-0.4.so.0&#34; ) # Loop para crear los enlaces simbólicos for lib in &#34;${libraries[@]}&#34;; do ln -sf &#34;/usr/lib/x86_64-linux-gnu/$lib&#34; /opt/resolve/libs/ done 保存 运行一下">
+	<meta name="twitter:description" content="安装显卡驱动 Ubuntu 24.04 对 NVIDIA 有相关支持，可以从 软件和更新 - 附加驱动 中安装
+显卡是 4060
+ubuntu-drivers devices nvidia-smi 安装 CUDA
+sudo apt-get install nvidia-cuda-toolkit # 检查是否安装成功 nvcc -V 正式安装达芬奇 # 解压 unzip DaVinci_Resolve_Studio_18.6.6_Linux.zip # 安装依赖项 sudo apt update sudo apt install -y libfuse2 ./DaVinci_Resolve_18.6.6_Linux.run --appimage-extract cd squashfs-root # 排除掉这几个依赖 sed -i &#39;/libapr1/d; /libaprutil1/d; /libasound2/d; /libglib2.0-0/d&#39; ./AppRun # 安装这几个依赖 sudo apt update sudo apt install -y libapr1 libaprutil1 libasound2t64 libglib2.0-0 libxcb-cursor0 # 安装达芬奇 sudo ./AppRun -i # 两个确认 y y 新建一个文件 # 随便起个名字 vim dafenq.sh #!/bin/bash # Array con los nombres de las bibliotecas libraries=( &#34;libglib-2.0.so.0&#34; &#34;libgobject-2.0.so.0&#34; &#34;libgstreamer-1.0.so.0&#34; &#34;libgstsdp-1.0.so.0&#34; &#34;libgstwebrtc-1.0.so.0&#34; &#34;libgio-2.0.so.0&#34; &#34;libgmodule-2.0.so.0&#34; &#34;libgstrtp-1.0.so.0&#34; &#34;libgstpbutils-1.0.so.0&#34; &#34;libgstbase-1.0.so.0&#34; &#34;libgstvideo-1.0.so.0&#34; &#34;libgstaudio-1.0.so.0&#34; &#34;libgsttag-1.0.so.0&#34; &#34;liborc-0.4.so.0&#34; ) # Loop para crear los enlaces simbólicos for lib in &#34;${libraries[@]}&#34;; do ln -sf &#34;/usr/lib/x86_64-linux-gnu/$lib&#34; /opt/resolve/libs/ done 保存 运行一下">
 
     <meta property="og:url" content="http://192.168.0.189:8088/posts/install-davinci-resolve-ubuntu/">
 	<meta property="og:site_name" content="我的 Hugo 博客">
 	<meta property="og:title" content="Ubuntu 安装 DaVinci Resolve（达芬奇）">
-	<meta property="og:description" content="安装显卡驱动 Ubuntu24.04对 NVIDIA 有相关支持，可以从 软件和更新 - 附加驱动 中安装
-显卡是4060
-ubuntu-drivers devices nvidia-smi 安装 cuda
-sudo apt-get install nvidia-cuda-toolkit #检查是否安装成功 nvcc -V 正式安装达芬奇 #解压 unzip DaVinci_Resolve_Studio_18.6.6_Linux.zip #安装依赖项 sudo apt update sudo apt install -y libfuse2 ./DaVinci_Resolve_18.6.6_Linux.run --appimage-extract cd squashfs-root #排除掉这几个依赖 sed -i &#39;/libapr1/d; /libaprutil1/d; /libasound2/d; /libglib2.0-0/d&#39; ./AppRun #安装这几个依赖 sudo apt update sudo apt install -y libapr1 libaprutil1 libasound2t64 libglib2.0-0 libxcb-cursor0 #安装达芬奇 sudo ./AppRun -i # 两个确认 y y 新建一个文件 #随便起个名字 vim dafenq.sh #!/bin/bash # Array con los nombres de las bibliotecas libraries=( &#34;libglib-2.0.so.0&#34; &#34;libgobject-2.0.so.0&#34; &#34;libgstreamer-1.0.so.0&#34; &#34;libgstsdp-1.0.so.0&#34; &#34;libgstwebrtc-1.0.so.0&#34; &#34;libgio-2.0.so.0&#34; &#34;libgmodule-2.0.so.0&#34; &#34;libgstrtp-1.0.so.0&#34; &#34;libgstpbutils-1.0.so.0&#34; &#34;libgstbase-1.0.so.0&#34; &#34;libgstvideo-1.0.so.0&#34; &#34;libgstaudio-1.0.so.0&#34; &#34;libgsttag-1.0.so.0&#34; &#34;liborc-0.4.so.0&#34; ) # Loop para crear los enlaces simbólicos for lib in &#34;${libraries[@]}&#34;; do ln -sf &#34;/usr/lib/x86_64-linux-gnu/$lib&#34; /opt/resolve/libs/ done 保存 运行一下">
+	<meta property="og:description" content="安装显卡驱动 Ubuntu 24.04 对 NVIDIA 有相关支持，可以从 软件和更新 - 附加驱动 中安装
+显卡是 4060
+ubuntu-drivers devices nvidia-smi 安装 CUDA
+sudo apt-get install nvidia-cuda-toolkit # 检查是否安装成功 nvcc -V 正式安装达芬奇 # 解压 unzip DaVinci_Resolve_Studio_18.6.6_Linux.zip # 安装依赖项 sudo apt update sudo apt install -y libfuse2 ./DaVinci_Resolve_18.6.6_Linux.run --appimage-extract cd squashfs-root # 排除掉这几个依赖 sed -i &#39;/libapr1/d; /libaprutil1/d; /libasound2/d; /libglib2.0-0/d&#39; ./AppRun # 安装这几个依赖 sudo apt update sudo apt install -y libapr1 libaprutil1 libasound2t64 libglib2.0-0 libxcb-cursor0 # 安装达芬奇 sudo ./AppRun -i # 两个确认 y y 新建一个文件 # 随便起个名字 vim dafenq.sh #!/bin/bash # Array con los nombres de las bibliotecas libraries=( &#34;libglib-2.0.so.0&#34; &#34;libgobject-2.0.so.0&#34; &#34;libgstreamer-1.0.so.0&#34; &#34;libgstsdp-1.0.so.0&#34; &#34;libgstwebrtc-1.0.so.0&#34; &#34;libgio-2.0.so.0&#34; &#34;libgmodule-2.0.so.0&#34; &#34;libgstrtp-1.0.so.0&#34; &#34;libgstpbutils-1.0.so.0&#34; &#34;libgstbase-1.0.so.0&#34; &#34;libgstvideo-1.0.so.0&#34; &#34;libgstaudio-1.0.so.0&#34; &#34;libgsttag-1.0.so.0&#34; &#34;liborc-0.4.so.0&#34; ) # Loop para crear los enlaces simbólicos for lib in &#34;${libraries[@]}&#34;; do ln -sf &#34;/usr/lib/x86_64-linux-gnu/$lib&#34; /opt/resolve/libs/ done 保存 运行一下">
 	<meta property="og:locale" content="zh_cn">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
@@ -87,38 +87,37 @@ sudo apt-get install nvidia-cuda-toolkit #检查是否安装成功 nvcc -V 正�
       </div>
     </header>
     <div class="post-content">
-      <h3 id="安装显卡驱动">安装显卡驱动</h3>
-<p>Ubuntu24.04对 <code>NVIDIA</code> 有相关支持，可以从 <code>软件和更新</code> - <code>附加驱动</code> 中安装</p>
-<p>显卡是4060</p>
+      <h2 id="安装显卡驱动">安装显卡驱动</h2>
+<p>Ubuntu 24.04 对 <code>NVIDIA</code> 有相关支持，可以从 <code>软件和更新</code> - <code>附加驱动</code> 中安装</p>
+<p>显卡是 4060</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ubuntu-drivers devices
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>nvidia-smi
-</span></span></code></pre></div><p>安装 cuda</p>
+</span></span></code></pre></div><p>安装 CUDA</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo apt-get install nvidia-cuda-toolkit
-</span></span><span style="display:flex;"><span><span style="color:#75715e">#检查是否安装成功</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 检查是否安装成功</span>
 </span></span><span style="display:flex;"><span>nvcc -V
-</span></span></code></pre></div><h3 id="正式安装达芬奇">正式安装达芬奇</h3>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e">#解压</span>
+</span></span></code></pre></div><h2 id="正式安装达芬奇">正式安装达芬奇</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 解压</span>
 </span></span><span style="display:flex;"><span>unzip DaVinci_Resolve_Studio_18.6.6_Linux.zip
-</span></span><span style="display:flex;"><span><span style="color:#75715e">#安装依赖项</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 安装依赖项</span>
 </span></span><span style="display:flex;"><span>sudo apt update
 </span></span><span style="display:flex;"><span>sudo apt install -y libfuse2
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>./DaVinci_Resolve_18.6.6_Linux.run --appimage-extract
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>cd squashfs-root
-</span></span><span style="display:flex;"><span><span style="color:#75715e">#排除掉这几个依赖</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 排除掉这几个依赖</span>
 </span></span><span style="display:flex;"><span>sed -i <span style="color:#e6db74">&#39;/libapr1/d; /libaprutil1/d; /libasound2/d; /libglib2.0-0/d&#39;</span> ./AppRun
-</span></span><span style="display:flex;"><span><span style="color:#75715e">#安装这几个依赖</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 安装这几个依赖</span>
 </span></span><span style="display:flex;"><span>sudo apt update
 </span></span><span style="display:flex;"><span>sudo apt install -y libapr1 libaprutil1 libasound2t64  libglib2.0-0 libxcb-cursor0
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e">#安装达芬奇</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 安装达芬奇</span>
 </span></span><span style="display:flex;"><span>sudo ./AppRun -i 
 </span></span><span style="display:flex;"><span><span style="color:#75715e"># 两个确认 y y</span>
-</span></span></code></pre></div><h4 id="新建一个文件">新建一个文件</h4>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e">#随便起个名字</span>
+</span></span></code></pre></div><h3 id="新建一个文件">新建一个文件</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 随便起个名字</span>
 </span></span><span style="display:flex;"><span>vim  dafenq.sh
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#75715e">#!/bin/bash</span>
@@ -151,16 +150,16 @@ sudo apt-get install nvidia-cuda-toolkit #检查是否安装成功 nvcc -V 正�
 <p>######################################################################################</p>
 <p>以下不是必须的</p>
 <h2 id="nvidia-的设置">Nvidia 的设置</h2>
-<p>在我们的例子中，我们有一张 Nvidia 卡来加速版本，因为我们有支持 GPU 加速的 Studio 版本，这是相当引人注目的，所以我们必须安装专有的 Nvidia 驱动程序和 Cuda 库。</p>
-<p>我们将从安装 Nvidia 驱动程序开始</p>
+<p>在我们的例子中，我们用一张 Nvidia 显卡来加速，因为所用的是支持 GPU 加速的 Studio 版本，相当引人注目，因此需要安装专有的 Nvidia 驱动程序和 CUDA 库。</p>
+<p>首先安装 Nvidia 驱动程序</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span>sudo apt update
 </span></span><span style="display:flex;"><span>sudo apt instal nvidia-driver-550
-</span></span></code></pre></div><p>最好在此之后重新启动并通过执行命令检查一切是否正确</p>
+</span></span></code></pre></div><p>最好在这之后重启，并通过执行命令检查一切是否正常</p>
 <p>英伟达-SMI</p>
-<p>接下来是使用以下命令在您的发行版上安装 Nvidia Cuda Toolkit 依赖项</p>
+<p>接下来使用以下命令在您的发行版上安装 Nvidia CUDA Toolkit 依赖项</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span>sudo apt install nvidia-cuda-toolkit
-</span></span></code></pre></div><p>如果您有 AMD 或 Intel 显卡，您应该查找有关如何在 Intel 中管理 mRoc 加速或类似信息的信息。</p>
-<p>有了这个，我们应该已经拥有了能够拥有环境所必需的东西</p>
+</span></span></code></pre></div><p>如果您使用 AMD 或 Intel 显卡，请查找有关如何在 Intel 中管理 mRoc 加速或类似的信息。</p>
+<p>有了这些，我们应该已经具备所需的环境了。</p>
 
     </div>
     <div class="post-footer">

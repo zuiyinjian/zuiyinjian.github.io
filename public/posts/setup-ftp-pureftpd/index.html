@@ -21,8 +21,7 @@ Ubuntu / Debian
 sudo apt-get install pure-ftpd 2、修改默认配置
 # 与 centos 不同，这里需要在 /etc/pure-ftpd/conf 文件夹下执行下列命令，增加对应配置文件： # 创建 /etc/pure-ftpd/conf/PureDB 文件，内容指定路径 /etc/pure-ftpd/pureftpd.pdb echo &#39;/etc/pure-ftpd/pureftpd.pdb&#39; &gt; /etc/pure-ftpd/conf/PureDB # 创建 /etc/pure-ftpd/conf/VerboseLog 文件，开启日志 echo yes &gt; /etc/pure-ftpd/conf/VerboseLog # 创建 /etc/pure-ftpd/conf/NoAnonymous 文件，拒绝匿名登录 echo yes &gt; /etc/pure-ftpd/conf/NoAnonymous # 创建 /etc/pure-ftpd/conf/PassivePortRange 文件，开启被动端口范围 (这里需要根据实际需求调整端口范围) echo &#39;39000 40000&#39; &gt; /etc/pure-ftpd/conf/PassivePortRange 3、建立数据库软链
 ln -s /etc/pure-ftpd/conf/PureDB /etc/pure-ftpd/auth/50puredb 4、启动 Pure-FTPd 服务
-sudo systemctl start pure-ftpd.service 5、查看 Pure-FTPd 服务状态。
-sudo systemctl status pure-ftpd.service 2 故障排除 如果之前已经安装过 Pure-FTPd，可以直接通过界面同步按钮同步到 1panel 上，但是同步过程中无法同步密码，需要在界面上手动编辑； 如果无法正常连接，可以从以下方向检查： 防火墙是否开启，是否放行 Pure-FTPd 端口 ( 默认 21，可以通过 netstat -tunlp |grep pure-ftpd 或者 cat /etc/pure-ftpd/pure-ftpd.conf | grep Bind 查询) 是否放行 Pure-FTPd 被动端口 ( 可以通过 cat /etc/pure-ftpd/pure-ftpd.conf | grep PassivePortRange 或者 cat /etc/pure-ftpd/conf/PassivePortRange 文件查询 ) 是否开启 selinux sudo mv /etc/pure-ftpd/conf/PureDB /etc/pure-ftpd/conf/PureDB.bak # 2 创建一个新的配置文件 sudo touch /etc/pure-ftpd/conf/PureDB # 3 重新启动pure-ftpd服务 sudo systemctl restart pure-ftpd.service # 4 查看服务状态 sudo systemctl status pure-ftpd.service">
+sudo systemctl start pure-ftpd.service 5、查看 Pure-FTPd 服务状态">
 
     <meta property="og:url" content="http://192.168.0.189:8088/posts/setup-ftp-pureftpd/">
 	<meta property="og:site_name" content="我的 Hugo 博客">
@@ -33,8 +32,7 @@ Ubuntu / Debian
 sudo apt-get install pure-ftpd 2、修改默认配置
 # 与 centos 不同，这里需要在 /etc/pure-ftpd/conf 文件夹下执行下列命令，增加对应配置文件： # 创建 /etc/pure-ftpd/conf/PureDB 文件，内容指定路径 /etc/pure-ftpd/pureftpd.pdb echo &#39;/etc/pure-ftpd/pureftpd.pdb&#39; &gt; /etc/pure-ftpd/conf/PureDB # 创建 /etc/pure-ftpd/conf/VerboseLog 文件，开启日志 echo yes &gt; /etc/pure-ftpd/conf/VerboseLog # 创建 /etc/pure-ftpd/conf/NoAnonymous 文件，拒绝匿名登录 echo yes &gt; /etc/pure-ftpd/conf/NoAnonymous # 创建 /etc/pure-ftpd/conf/PassivePortRange 文件，开启被动端口范围 (这里需要根据实际需求调整端口范围) echo &#39;39000 40000&#39; &gt; /etc/pure-ftpd/conf/PassivePortRange 3、建立数据库软链
 ln -s /etc/pure-ftpd/conf/PureDB /etc/pure-ftpd/auth/50puredb 4、启动 Pure-FTPd 服务
-sudo systemctl start pure-ftpd.service 5、查看 Pure-FTPd 服务状态。
-sudo systemctl status pure-ftpd.service 2 故障排除 如果之前已经安装过 Pure-FTPd，可以直接通过界面同步按钮同步到 1panel 上，但是同步过程中无法同步密码，需要在界面上手动编辑； 如果无法正常连接，可以从以下方向检查： 防火墙是否开启，是否放行 Pure-FTPd 端口 ( 默认 21，可以通过 netstat -tunlp |grep pure-ftpd 或者 cat /etc/pure-ftpd/pure-ftpd.conf | grep Bind 查询) 是否放行 Pure-FTPd 被动端口 ( 可以通过 cat /etc/pure-ftpd/pure-ftpd.conf | grep PassivePortRange 或者 cat /etc/pure-ftpd/conf/PassivePortRange 文件查询 ) 是否开启 selinux sudo mv /etc/pure-ftpd/conf/PureDB /etc/pure-ftpd/conf/PureDB.bak # 2 创建一个新的配置文件 sudo touch /etc/pure-ftpd/conf/PureDB # 3 重新启动pure-ftpd服务 sudo systemctl restart pure-ftpd.service # 4 查看服务状态 sudo systemctl status pure-ftpd.service">
+sudo systemctl start pure-ftpd.service 5、查看 Pure-FTPd 服务状态">
 	<meta property="og:locale" content="zh_cn">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
@@ -91,49 +89,49 @@ sudo systemctl status pure-ftpd.service 2 故障排除 如果之前已经安装�
       </div>
     </header>
     <div class="post-content">
-      <h1 id="ftp">FTP</h1>
-<h2 id="1-安装">1 安装</h2>
+      <h2 id="ftp">FTP</h2>
+<h3 id="1-安装">1 安装</h3>
 <p>RedHat / CentOS</p>
 <p>Ubuntu / Debian</p>
 <p><strong>1、安装 Pure-FTPd</strong></p>
-<pre tabindex="0"><code>sudo apt-get install pure-ftpd
-</code></pre><p><strong>2、修改默认配置</strong></p>
-<pre tabindex="0"><code># 与 centos 不同，这里需要在 /etc/pure-ftpd/conf 文件夹下执行下列命令，增加对应配置文件：
-
-# 创建 /etc/pure-ftpd/conf/PureDB 文件，内容指定路径 /etc/pure-ftpd/pureftpd.pdb
-echo &#39;/etc/pure-ftpd/pureftpd.pdb&#39; &gt; /etc/pure-ftpd/conf/PureDB
-# 创建 /etc/pure-ftpd/conf/VerboseLog 文件，开启日志
-echo yes &gt; /etc/pure-ftpd/conf/VerboseLog 
-# 创建 /etc/pure-ftpd/conf/NoAnonymous 文件，拒绝匿名登录
-echo yes &gt; /etc/pure-ftpd/conf/NoAnonymous
-# 创建 /etc/pure-ftpd/conf/PassivePortRange 文件，开启被动端口范围 (这里需要根据实际需求调整端口范围)
-echo &#39;39000 40000&#39; &gt; /etc/pure-ftpd/conf/PassivePortRange
-</code></pre><p><strong>3、建立数据库软链</strong></p>
-<pre tabindex="0"><code>ln -s /etc/pure-ftpd/conf/PureDB /etc/pure-ftpd/auth/50puredb
-</code></pre><p><strong>4、启动 Pure-FTPd 服务</strong></p>
-<pre tabindex="0"><code>sudo systemctl start pure-ftpd.service
-</code></pre><p><strong>5、查看 Pure-FTPd 服务状态。</strong></p>
-<pre tabindex="0"><code>sudo systemctl status pure-ftpd.service
-</code></pre><h2 id="2-故障排除">2 故障排除</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo apt-get install pure-ftpd
+</span></span></code></pre></div><p><strong>2、修改默认配置</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 与 centos 不同，这里需要在 /etc/pure-ftpd/conf 文件夹下执行下列命令，增加对应配置文件：</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 创建 /etc/pure-ftpd/conf/PureDB 文件，内容指定路径 /etc/pure-ftpd/pureftpd.pdb</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#39;/etc/pure-ftpd/pureftpd.pdb&#39;</span> &gt; /etc/pure-ftpd/conf/PureDB
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 创建 /etc/pure-ftpd/conf/VerboseLog 文件，开启日志</span>
+</span></span><span style="display:flex;"><span>echo yes &gt; /etc/pure-ftpd/conf/VerboseLog 
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 创建 /etc/pure-ftpd/conf/NoAnonymous 文件，拒绝匿名登录</span>
+</span></span><span style="display:flex;"><span>echo yes &gt; /etc/pure-ftpd/conf/NoAnonymous
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 创建 /etc/pure-ftpd/conf/PassivePortRange 文件，开启被动端口范围 (这里需要根据实际需求调整端口范围)</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#39;39000 40000&#39;</span> &gt; /etc/pure-ftpd/conf/PassivePortRange
+</span></span></code></pre></div><p><strong>3、建立数据库软链</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ln -s /etc/pure-ftpd/conf/PureDB /etc/pure-ftpd/auth/50puredb
+</span></span></code></pre></div><p><strong>4、启动 Pure-FTPd 服务</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo systemctl start pure-ftpd.service
+</span></span></code></pre></div><p><strong>5、查看 Pure-FTPd 服务状态</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo systemctl status pure-ftpd.service
+</span></span></code></pre></div><h3 id="2-故障排除">2 故障排除</h3>
 <ul>
 <li>如果之前已经安装过 Pure-FTPd，可以直接通过界面同步按钮同步到 1panel 上，但是同步过程中无法同步密码，需要在界面上手动编辑；</li>
 <li>如果无法正常连接，可以从以下方向检查：
 <ul>
-<li>防火墙是否开启，是否放行 Pure-FTPd 端口 ( 默认 21，可以通过 netstat -tunlp |grep pure-ftpd 或者 cat /etc/pure-ftpd/pure-ftpd.conf | grep Bind 查询)</li>
-<li>是否放行 Pure-FTPd 被动端口 ( 可以通过 cat /etc/pure-ftpd/pure-ftpd.conf | grep PassivePortRange 或者 cat /etc/pure-ftpd/conf/PassivePortRange 文件查询 )</li>
+<li>防火墙是否开启，是否放行 Pure-FTPd 端口（默认 21，可以通过 netstat -tunlp |grep pure-ftpd 或者 cat /etc/pure-ftpd/pure-ftpd.conf | grep Bind 查询）</li>
+<li>是否放行 Pure-FTPd 被动端口（可以通过 cat /etc/pure-ftpd/pure-ftpd.conf | grep PassivePortRange 或者 cat /etc/pure-ftpd/conf/PassivePortRange 文件查询）</li>
 <li>是否开启 selinux</li>
 </ul>
 </li>
 </ul>
-<pre tabindex="0"><code>sudo mv /etc/pure-ftpd/conf/PureDB /etc/pure-ftpd/conf/PureDB.bak
-
-# 2 创建一个新的配置文件
-sudo touch /etc/pure-ftpd/conf/PureDB
-# 3 重新启动pure-ftpd服务
-sudo systemctl restart pure-ftpd.service
-# 4 查看服务状态
-sudo systemctl status pure-ftpd.service
-</code></pre>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo mv /etc/pure-ftpd/conf/PureDB /etc/pure-ftpd/conf/PureDB.bak
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 2 创建一个新的配置文件</span>
+</span></span><span style="display:flex;"><span>sudo touch /etc/pure-ftpd/conf/PureDB
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 3 重新启动 pure-ftpd 服务</span>
+</span></span><span style="display:flex;"><span>sudo systemctl restart pure-ftpd.service
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 4 查看服务状态</span>
+</span></span><span style="display:flex;"><span>sudo systemctl status pure-ftpd.service
+</span></span></code></pre></div>
     </div>
     <div class="post-footer">
       

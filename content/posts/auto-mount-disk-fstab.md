@@ -11,7 +11,7 @@ categories: ['Linux']
 ```bash
 cat /etc/fstab
 
-查看 要挂在硬盘的uuid
+查看要挂载硬盘的 UUID
 lsblk
 mkfs.ext4 /dev/sda1
 blkid /dev/sda1
@@ -26,7 +26,6 @@ UUID=<UUID> /<挂载点> ext4 defaults 0 0
 UUID=<UUID> /<挂载点> ext4 defaults 0 0
 UUID=<UUID> /media/<用户名> ext4 defaults 0 0
 UUID=<UUID> /media/<用户名> ext4 defaults 0 0
-
 
 reboot
 df -h
@@ -43,7 +42,7 @@ https://gnu-linux.readthedocs.io/zh/latest/Chapter02/00_fstab.html
 | ⑤        | <dump>        | dump工具是否对这个文件系统进行备份。0：表示忽略。1：表示进行备份。一般情况下不使用dump工具，可以设置为0。 |
 | ⑥        | <pass>        | fsck检查文件系统的优先级。0：表示不检查文件系统。1：如果需要检查，根目录（/）对应的文件系统设置为1。2：如果需要检查，非根目录对应的其他文件系统设置为2。一般情况下，可以设置为0。 |
 
-## 第二种 这个是我常用的
+## 第二种方式（我常用的）
 
 ```bash
 mkdir /media/<用户名>

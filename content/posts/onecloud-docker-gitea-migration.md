@@ -1,6 +1,6 @@
 ---
 date: '2026-06-26T15:41:26+08:00'
-draft: false
+draft: true
 title: '玩客云 Docker 及 Gitea 数据迁移到外置硬盘完整记录'
 slug: onecloud-docker-gitea-migration
 tags: ['玩客云', 'Docker', 'Gitea', '数据迁移', 'OneCloud']

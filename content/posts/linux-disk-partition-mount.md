@@ -7,17 +7,17 @@ categories: ['Linux']
 slug: linux-disk-partition-mount
 ---
 
-实验环境: Citrix虚拟化, RHEL6.4系统环境
-本文目的: 熟悉Linux的基本磁盘分区、格式化、目录挂载。
+实验环境：Citrix 虚拟化，RHEL6.4 系统环境。
+本文目的：熟悉 Linux 的基本磁盘分区、格式化、目录挂载。
 
 1. [显示当前主机目录](https://www.cnblogs.com/jyzhao/p/4778657.html#1)
 2. [磁盘分区](https://www.cnblogs.com/jyzhao/p/4778657.html#2)
 3. [磁盘格式化](https://www.cnblogs.com/jyzhao/p/4778657.html#3)
 4. [挂载目录](https://www.cnblogs.com/jyzhao/p/4778657.html#4)
 
-# 1. 显示当前主机目录
+## 1. 显示当前主机目录
 
-命令`df -h`
+命令 `df -h`：
 
 ```bash
 [root@localhost ~]# df -h
@@ -28,13 +28,13 @@ tmpfs                 1.9G     0  1.9G   0% /dev/shm
 /dev/xvda1            485M   32M  428M   7% /boot
 ```
 
-# 2. 磁盘分区
+## 2. 磁盘分区
 
-## 2.1 显示机器当前的磁盘:
+### 2.1 显示机器当前的磁盘
 
-命令`fdisk -l`
+命令 `fdisk -l`：
 
-```python
+```text
 [root@localhost ~]# fdisk -l /dev/xvdb 
 
 Disk /dev/xvdb: 53.7 GB, 53687091200 bytes
@@ -45,13 +45,13 @@ I/O size (minimum/optimal): 512 bytes / 512 bytes
 Disk identifier: 0x00000000
 ```
 
-注:这里知道新增磁盘为/dev/xvdb,就直接指定了,缩减显示篇幅。
+注：这里已经知道新增磁盘为 /dev/xvdb，就直接指定了，以缩减显示篇幅。
 
-## 2.2 fdisk 分区 /dev/xvdb:
+### 2.2 fdisk 分区 /dev/xvdb
 
-`fdisk /dev/xvdb` 根据帮助提示分区,这里是把/dev/xvdb分成一个区.
+`fdisk /dev/xvdb` 根据帮助提示分区，这里是把 /dev/xvdb 分成一个区。
 
-```sql
+```text
 [root@localhost ~]# fdisk /dev/xvdb
 Device contains neither a valid DOS partition table, nor Sun, SGI or OSF disklabel
 Building a new DOS disklabel with disk identifier 0x0adfd119.
@@ -113,11 +113,11 @@ Calling ioctl() to re-read partition table.
 Syncing disks.
 ```
 
-# 3. 磁盘格式化
+## 3. 磁盘格式化
 
-命令`mkfs.ext4 /dev/xvdb1`分区为ext4的文件系统格式。
+命令 `mkfs.ext4 /dev/xvdb1` 把分区格式化为 ext4 文件系统。
 
-```mipsasm
+```text
 [root@localhost ~]# mkfs.ext4 /dev/xvdb1 
 mke2fs 1.41.12 (17-May-2010)
 Filesystem label=
@@ -144,27 +144,27 @@ This filesystem will be automatically checked every 28 mounts or
 180 days, whichever comes first.  Use tune2fs -c or -i to override.
 ```
 
-# 4.挂载目录
+## 4. 挂载目录
 
-## 4.1 手工挂载
+### 4.1 手工挂载
 
-新建目录/u01`mkdir -p /u01`
-挂载设备到目录/u01`mount /dev/xvdb1 /u01`
+新建目录 /u01：`mkdir -p /u01`
+挂载设备到目录 /u01：`mount /dev/xvdb1 /u01`
 
-```csharp
+```bash
 [root@localhost ~]# mkdir -p /u01
 [root@localhost ~]# mount /dev/xvdb1 /u01
 ```
 
-## 4.2 开机自动挂载
+### 4.2 开机自动挂载
 
-修改`/etc/fstab`配置文件,末尾添加一行:
+修改 `/etc/fstab` 配置文件，在末尾添加一行：
 
 ```bash
 /dev/xvdb1              /u01                    ext4    defaults        0 0
 ```
 
-显示当前目录,已成功挂载/u01目录:
+显示当前目录，/u01 目录已成功挂载：
 
 ```bash
 [root@localhost ~]# df -h

@@ -7,7 +7,7 @@ tags: ['玩客云', 'Cloudflared', '隧道', '内网穿透']
 categories: ['玩客云']
 ---
 
-```
+```text
 jauderho/cloudflared:latest
 ```
 

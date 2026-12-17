@@ -53,9 +53,9 @@ vim /etc/cups/cupsd.conf
 
 首先将 `Listen localhost:631` 改成 `Listen 0.0.0.0:631`。
 
-然后，将以下 4 段加入 Allow all：
+然后，在以下 4 个配置段中加入 `Allow all`：
 
-```
+```text
 # Restrict access to the server...
 <Location />
   Order allow,deny

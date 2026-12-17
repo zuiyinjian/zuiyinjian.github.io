@@ -15,25 +15,25 @@
     
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="玩客云使用1panel安装easyimage">
-	<meta name="twitter:description" content="开头说两句 生命在于折腾，作为一个会修电脑的程序员，前段时间在PDD收了两个玩客云，一个在连着打印机，另一个也不能让它闲着，于是就有了这个实验笔记，留作以后查找使用
-为什么要装1panel？
-因为我不会装宝塔… 看到1panel还有专门为armv7做的文档 不想一个一个编译PHP环境 我是个懒人，所以不折腾，直接上 为什么要装easyimage？
+	<meta name="twitter:description" content="开头说两句 生命在于折腾，作为一个会修电脑的程序员，前段时间在 PDD 收了两个玩客云，一个连着打印机，另一个也不能让它闲着，于是就有了这个实验笔记，留作以后查找使用。
+为什么要装 1panel？
+因为我不会装宝塔… 看到 1panel 还有专门为 armv7 做的文档 不想一个一个编译 PHP 环境 我是个懒人，所以索性不折腾，直接上 为什么要装 easyimage？
 想用图库 不想花钱 瞎折腾 安装 安装1panel # 这个是debian的 直接认到armv7 真好 curl -sSL https://resource.fit2cloud.com/1panel/package/quick_start.sh -o quick_start.sh &amp;&amp; bash quick_start.sh 安装easyimage 直接去easyimage官方下载安装包 上传到网站根目录，解压 结束 遇到的问题 easyimage 没有什么大问题，就是广场缩略图不显示，一番百度&#43;Google
-可惜我对docker不是太懂
-只有从php方向下手了，一阵 var_dump();die();
-找到是 glob() 这个函数的问题，那么问题又来了，我还是不懂，就下面的主要看懂了，于是乎就随便给了别的flags，结束完工！！！
+可惜我对 docker 不是太懂
+只好从 php 方向下手了，一阵 var_dump();die();
+找到是 glob() 这个函数的问题，那么问题又来了，我还是不懂，就下面的主要部分看懂了，于是乎就随便给了别的 flags，结束完工！！！
 [video] # 共享文件夹备注 comment = blog file folder # 文件夹的真实路径 path = /&lt;挂载点&gt;/video # 新建文件的权限 create mask = 0744 # 文件夹的权限 directory mask = 0744 # 有效的访问用户 valid users = &lt;用户名&gt; # 局域网内是否可见 browseable = yes # 是否可写 writable = yes # 是否只读 read only = no # 是否公开（指是否可以无账号访问） public = no # 是否访客开放（指是否可以无账号访问） guest ok = no">
 
     <meta property="og:url" content="http://192.168.0.189:8088/posts/onecloud-install-easyimage/">
 	<meta property="og:site_name" content="我的 Hugo 博客">
 	<meta property="og:title" content="玩客云使用1panel安装easyimage">
-	<meta property="og:description" content="开头说两句 生命在于折腾，作为一个会修电脑的程序员，前段时间在PDD收了两个玩客云，一个在连着打印机，另一个也不能让它闲着，于是就有了这个实验笔记，留作以后查找使用
-为什么要装1panel？
-因为我不会装宝塔… 看到1panel还有专门为armv7做的文档 不想一个一个编译PHP环境 我是个懒人，所以不折腾，直接上 为什么要装easyimage？
+	<meta property="og:description" content="开头说两句 生命在于折腾，作为一个会修电脑的程序员，前段时间在 PDD 收了两个玩客云，一个连着打印机，另一个也不能让它闲着，于是就有了这个实验笔记，留作以后查找使用。
+为什么要装 1panel？
+因为我不会装宝塔… 看到 1panel 还有专门为 armv7 做的文档 不想一个一个编译 PHP 环境 我是个懒人，所以索性不折腾，直接上 为什么要装 easyimage？
 想用图库 不想花钱 瞎折腾 安装 安装1panel # 这个是debian的 直接认到armv7 真好 curl -sSL https://resource.fit2cloud.com/1panel/package/quick_start.sh -o quick_start.sh &amp;&amp; bash quick_start.sh 安装easyimage 直接去easyimage官方下载安装包 上传到网站根目录，解压 结束 遇到的问题 easyimage 没有什么大问题，就是广场缩略图不显示，一番百度&#43;Google
-可惜我对docker不是太懂
-只有从php方向下手了，一阵 var_dump();die();
-找到是 glob() 这个函数的问题，那么问题又来了，我还是不懂，就下面的主要看懂了，于是乎就随便给了别的flags，结束完工！！！
+可惜我对 docker 不是太懂
+只好从 php 方向下手了，一阵 var_dump();die();
+找到是 glob() 这个函数的问题，那么问题又来了，我还是不懂，就下面的主要部分看懂了，于是乎就随便给了别的 flags，结束完工！！！
 [video] # 共享文件夹备注 comment = blog file folder # 文件夹的真实路径 path = /&lt;挂载点&gt;/video # 新建文件的权限 create mask = 0744 # 文件夹的权限 directory mask = 0744 # 有效的访问用户 valid users = &lt;用户名&gt; # 局域网内是否可见 browseable = yes # 是否可写 writable = yes # 是否只读 read only = no # 是否公开（指是否可以无账号访问） public = no # 是否访客开放（指是否可以无账号访问） guest ok = no">
 	<meta property="og:locale" content="zh_cn">
 	<meta property="og:type" content="article">
@@ -94,15 +94,15 @@
     </header>
     <div class="post-content">
       <h2 id="开头说两句">开头说两句</h2>
-<p>生命在于折腾，作为一个会修电脑的程序员，前段时间在PDD收了两个玩客云，一个在连着打印机，另一个也不能让它闲着，于是就有了这个实验笔记，留作以后查找使用</p>
-<p>为什么要装1panel？</p>
+<p>生命在于折腾，作为一个会修电脑的程序员，前段时间在 PDD 收了两个玩客云，一个连着打印机，另一个也不能让它闲着，于是就有了这个实验笔记，留作以后查找使用。</p>
+<p>为什么要装 1panel？</p>
 <ol>
 <li>因为我不会装宝塔&hellip;</li>
-<li>看到1panel还有专门为armv7做的文档</li>
-<li>不想一个一个编译PHP环境</li>
-<li>我是个懒人，所以不折腾，直接上</li>
+<li>看到 1panel 还有专门为 armv7 做的文档</li>
+<li>不想一个一个编译 PHP 环境</li>
+<li>我是个懒人，所以索性不折腾，直接上</li>
 </ol>
-<p>为什么要装easyimage？</p>
+<p>为什么要装 easyimage？</p>
 <ol>
 <li>想用图库</li>
 <li>不想花钱</li>
@@ -121,9 +121,9 @@
 <h2 id="遇到的问题">遇到的问题</h2>
 <h3 id="easyimage">easyimage</h3>
 <p>没有什么大问题，就是广场缩略图不显示，一番百度+Google</p>
-<p>可惜我对docker不是太懂</p>
-<p>只有从php方向下手了，一阵 <code>var_dump();die();</code></p>
-<p>找到是 glob() 这个函数的问题，那么问题又来了，我还是不懂，就下面的主要看懂了，于是乎就随便给了别的flags，结束完工！！！</p>
+<p>可惜我对 docker 不是太懂</p>
+<p>只好从 php 方向下手了，一阵 <code>var_dump();die();</code></p>
+<p>找到是 glob() 这个函数的问题，那么问题又来了，我还是不懂，就下面的主要部分看懂了，于是乎就随便给了别的 flags，结束完工！！！</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ini" data-lang="ini"><span style="display:flex;"><span><span style="color:#66d9ef">[video]</span>
 </span></span><span style="display:flex;"><span>   <span style="color:#75715e"># 共享文件夹备注</span>
 </span></span><span style="display:flex;"><span>   <span style="color:#a6e22e">comment</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">blog file folder

@@ -7,13 +7,13 @@ categories: ['Linux']
 slug: setup-swap-ubuntu
 ---
 
-# Linux Ubuntu 设置及删除SWAP虚拟内存详细教程
+## Linux Ubuntu 设置及删除SWAP虚拟内存详细教程
 
 ### 设置SWAP
 
-使用**free -m**命令查看当前系统**Swap**设置情况；
+使用 **free -m** 命令查看当前系统 **Swap** 设置情况；
 
-```
+```bash
  root@SunPma ~ # free -m      // 查看当前Swap设置情况（可以看到当前系统并没有虚拟内存）
                total        used        free      shared  buff/cache   available
  Mem:            981          73         807           0          99         787
@@ -42,9 +42,9 @@ slug: setup-swap-ubuntu
  Swap:          2047           0        2047
 ```
 
-**注意：设置完成后的虚拟内存会在重新启动后失效；** 如果需要永久生效，可以修改/etc/fstab文件，在最后添加如下代码：
+**注意：设置完成后的虚拟内存会在重新启动后失效；** 如果需要永久生效，可以修改 /etc/fstab 文件，在最后添加如下代码：
 
-```
+```bash
  // 编辑`/etc/fstab`文件
  vi /etc/fstab
  
@@ -54,9 +54,9 @@ slug: setup-swap-ubuntu
 
 ### 删除SWAP
 
-使用**free -m**命令查看系统**Swap**设置情况；
+使用 **free -m** 命令查看系统 **Swap** 设置情况；
 
-```
+```bash
  root@SunPma ~ # free -m             // 查看当前Swap设置情况（当前系统设置有1162MB的虚拟内存）
                total        used        free      shared  buff/cache   available
  Mem:            981         270         240           6         470         564
@@ -70,5 +70,5 @@ slug: setup-swap-ubuntu
  
  root@SunPma ~ # rm /swapfile        // 删除Swap分区文件
  
- root@SunPma ~ # vi /etc/fstab       // 删除开启启动项目
+ root@SunPma ~ # vi /etc/fstab       // 删除开机启动项目
 ```

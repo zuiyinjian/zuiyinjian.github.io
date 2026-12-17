@@ -50,23 +50,11 @@
     <loc>http://192.168.0.189:8088/tags/%E8%87%AA%E5%8A%A8%E5%8C%96%E9%83%A8%E7%BD%B2/</loc>
     <lastmod>2026-12-16T19:06:26+08:00</lastmod>
   </url><url>
-    <loc>http://192.168.0.189:8088/tags/1panel/</loc>
-    <lastmod>2026-06-30T19:20:14+08:00</lastmod>
-  </url><url>
-    <loc>http://192.168.0.189:8088/tags/armbian/</loc>
-    <lastmod>2026-06-30T19:20:14+08:00</lastmod>
-  </url><url>
-    <loc>http://192.168.0.189:8088/tags/docker/</loc>
-    <lastmod>2026-06-30T19:20:14+08:00</lastmod>
-  </url><url>
-    <loc>http://192.168.0.189:8088/posts/opt%E7%9B%AE%E5%BD%95%E8%BF%81%E7%A7%BB%E8%87%B3%E5%A4%96%E7%BD%AE%E7%A1%AC%E7%9B%98%E5%85%A8%E8%AE%B0%E5%BD%95/</loc>
-    <lastmod>2026-06-30T19:20:14+08:00</lastmod>
-  </url><url>
-    <loc>http://192.168.0.189:8088/tags/%E7%8E%A9%E5%AE%A2%E4%BA%91/</loc>
-    <lastmod>2026-06-30T19:20:14+08:00</lastmod>
-  </url><url>
     <loc>http://192.168.0.189:8088/about/</loc>
     <lastmod>2026-06-30T10:00:00+08:00</lastmod>
+  </url><url>
+    <loc>http://192.168.0.189:8088/tags/1panel/</loc>
+    <lastmod>2026-06-26T15:41:26+08:00</lastmod>
   </url><url>
     <loc>http://192.168.0.189:8088/tags/arm/</loc>
     <lastmod>2026-06-26T15:41:26+08:00</lastmod>
@@ -89,10 +77,10 @@
     <loc>http://192.168.0.189:8088/tags/debian/</loc>
     <lastmod>2026-06-26T15:41:26+08:00</lastmod>
   </url><url>
-    <loc>http://192.168.0.189:8088/posts/compile-install-nginx/</loc>
+    <loc>http://192.168.0.189:8088/posts/uninstall-docker-complete/</loc>
     <lastmod>2026-06-26T15:41:26+08:00</lastmod>
   </url><url>
-    <loc>http://192.168.0.189:8088/posts/uninstall-docker-complete/</loc>
+    <loc>http://192.168.0.189:8088/tags/docker/</loc>
     <lastmod>2026-06-26T15:41:26+08:00</lastmod>
   </url><url>
     <loc>http://192.168.0.189:8088/tags/easyimage/</loc>
@@ -134,12 +122,6 @@
     <loc>http://192.168.0.189:8088/posts/linux-disk-partition-mount/</loc>
     <lastmod>2026-06-26T15:41:26+08:00</lastmod>
   </url><url>
-    <loc>http://192.168.0.189:8088/tags/lnmp/</loc>
-    <lastmod>2026-06-26T15:41:26+08:00</lastmod>
-  </url><url>
-    <loc>http://192.168.0.189:8088/tags/onecloud/</loc>
-    <lastmod>2026-06-26T15:41:26+08:00</lastmod>
-  </url><url>
     <loc>http://192.168.0.189:8088/tags/pure-ftpd/</loc>
     <lastmod>2026-06-26T15:41:26+08:00</lastmod>
   </url><url>
@@ -159,9 +141,6 @@
     <lastmod>2026-06-26T15:41:26+08:00</lastmod>
   </url><url>
     <loc>http://192.168.0.189:8088/posts/install-davinci-resolve-ubuntu/</loc>
-    <lastmod>2026-06-26T15:41:26+08:00</lastmod>
-  </url><url>
-    <loc>http://192.168.0.189:8088/tags/wordpress/</loc>
     <lastmod>2026-06-26T15:41:26+08:00</lastmod>
   </url><url>
     <loc>http://192.168.0.189:8088/tags/%E4%B8%BB%E9%A2%98/</loc>
@@ -203,25 +182,16 @@
     <loc>http://192.168.0.189:8088/posts/setup-samba-server/</loc>
     <lastmod>2026-06-26T15:41:26+08:00</lastmod>
   </url><url>
-    <loc>http://192.168.0.189:8088/tags/%E6%95%B0%E6%8D%AE%E8%BF%81%E7%A7%BB/</loc>
-    <lastmod>2026-06-26T15:41:26+08:00</lastmod>
-  </url><url>
     <loc>http://192.168.0.189:8088/tags/%E6%96%87%E4%BB%B6%E5%85%B1%E4%BA%AB/</loc>
-    <lastmod>2026-06-26T15:41:26+08:00</lastmod>
-  </url><url>
-    <loc>http://192.168.0.189:8088/tags/%E6%BA%90%E7%A0%81%E7%BC%96%E8%AF%91/</loc>
     <lastmod>2026-06-26T15:41:26+08:00</lastmod>
   </url><url>
     <loc>http://192.168.0.189:8088/categories/%E7%8E%A9%E5%AE%A2%E4%BA%91/</loc>
     <lastmod>2026-06-26T15:41:26+08:00</lastmod>
   </url><url>
-    <loc>http://192.168.0.189:8088/posts/onecloud-docker-gitea-migration/</loc>
+    <loc>http://192.168.0.189:8088/tags/%E7%8E%A9%E5%AE%A2%E4%BA%91/</loc>
     <lastmod>2026-06-26T15:41:26+08:00</lastmod>
   </url><url>
     <loc>http://192.168.0.189:8088/posts/install-docker-arm/</loc>
-    <lastmod>2026-06-26T15:41:26+08:00</lastmod>
-  </url><url>
-    <loc>http://192.168.0.189:8088/posts/onecloud-install-hugo/</loc>
     <lastmod>2026-06-26T15:41:26+08:00</lastmod>
   </url><url>
     <loc>http://192.168.0.189:8088/posts/onecloud-install-easyimage/</loc>
@@ -231,9 +201,6 @@
     <lastmod>2026-06-26T15:41:26+08:00</lastmod>
   </url><url>
     <loc>http://192.168.0.189:8088/posts/onecloud-install-cups/</loc>
-    <lastmod>2026-06-26T15:41:26+08:00</lastmod>
-  </url><url>
-    <loc>http://192.168.0.189:8088/posts/onecloud-wordpress-lnmp/</loc>
     <lastmod>2026-06-26T15:41:26+08:00</lastmod>
   </url><url>
     <loc>http://192.168.0.189:8088/tags/%E7%9B%B4%E6%92%AD/</loc>
@@ -273,9 +240,6 @@
     <lastmod>2026-06-26T15:41:26+08:00</lastmod>
   </url><url>
     <loc>http://192.168.0.189:8088/posts/install-qinglong/</loc>
-    <lastmod>2026-06-26T15:41:26+08:00</lastmod>
-  </url><url>
-    <loc>http://192.168.0.189:8088/tags/%E9%9D%99%E6%80%81%E5%8D%9A%E5%AE%A2/</loc>
     <lastmod>2026-06-26T15:41:26+08:00</lastmod>
   </url><url>
     <loc>http://192.168.0.189:8088/tags/%E9%AD%94%E6%94%B9/</loc>
