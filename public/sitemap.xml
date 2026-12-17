@@ -35,6 +35,21 @@
     <loc>https://blog.sydrz.com/tags/%E8%AE%BF%E5%AE%A2%E7%BB%9F%E8%AE%A1/</loc>
     <lastmod>2026-12-17T09:08:06+08:00</lastmod>
   </url><url>
+    <loc>https://blog.sydrz.com/categories/hugo/</loc>
+    <lastmod>2026-12-17T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://blog.sydrz.com/tags/m10c/</loc>
+    <lastmod>2026-12-17T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://blog.sydrz.com/posts/blog-restyle-notes/</loc>
+    <lastmod>2026-12-17T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://blog.sydrz.com/tags/%E5%89%8D%E7%AB%AF%E6%A0%B7%E5%BC%8F/</loc>
+    <lastmod>2026-12-17T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://blog.sydrz.com/tags/%E8%B8%A9%E5%9D%91%E8%AE%B0%E5%BD%95/</loc>
+    <lastmod>2026-12-17T00:00:00+00:00</lastmod>
+  </url><url>
     <loc>https://blog.sydrz.com/tags/gitea/</loc>
     <lastmod>2026-12-16T19:06:26+08:00</lastmod>
   </url><url>
@@ -102,9 +117,6 @@
     <lastmod>2026-06-26T15:41:26+08:00</lastmod>
   </url><url>
     <loc>https://blog.sydrz.com/tags/ftp/</loc>
-    <lastmod>2026-06-26T15:41:26+08:00</lastmod>
-  </url><url>
-    <loc>https://blog.sydrz.com/categories/hugo/</loc>
     <lastmod>2026-06-26T15:41:26+08:00</lastmod>
   </url><url>
     <loc>https://blog.sydrz.com/posts/hugo-stack-theme-mod/</loc>
