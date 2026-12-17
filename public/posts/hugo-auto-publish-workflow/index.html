@@ -68,6 +68,38 @@
       .app-container tr:nth-child(even) td {
         background: rgba(74, 67, 54, .035);
       }
+       
+      .app-container .highlight pre code {
+        color: inherit;
+      }
+       
+      .app-container .highlight:has(code[data-lang="bash"]) > pre,
+      .app-container .highlight:has(code[data-lang="shell"]) > pre {
+        border-left-color: #7ee787;
+      }
+      .app-container .highlight:has(code[data-lang="json"]) > pre {
+        border-left-color: #58a6ff;
+      }
+      .app-container .highlight:has(code[data-lang="html"]) > pre,
+      .app-container .highlight:has(code[data-lang="xml"]) > pre {
+        border-left-color: #ffa657;
+      }
+      .app-container .highlight:has(code[data-lang="css"]) > pre {
+        border-left-color: #d2a8ff;
+      }
+      .app-container .highlight:has(code[data-lang="yaml"]) > pre,
+      .app-container .highlight:has(code[data-lang="toml"]) > pre,
+      .app-container .highlight:has(code[data-lang="ini"]) > pre {
+        border-left-color: #a5d6ff;
+      }
+      .app-container .highlight:has(code[data-lang="python"]) > pre {
+        border-left-color: #ff7b72;
+      }
+      .app-container .highlight:has(code[data-lang="text"]) > pre,
+      .app-container .highlight:has(code[data-lang="markdown"]) > pre,
+      .app-container .highlight:has(code[data-lang="cron"]) > pre {
+        border-left-color: #6e7681;
+      }
     </style>
 
   </head>
@@ -181,9 +213,9 @@
 <hr>
 <h2 id="二写作端hugo-本地环境">二、写作端：Hugo 本地环境</h2>
 <p>安装 Hugo（macOS）：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>brew install hugo
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>brew install hugo
 </span></span></code></pre></div><p>新建站点后，日常写作只关心 <code>content/posts/</code> 目录下的 Markdown 文件。每篇文章开头是 front matter（YAML 或 TOML 均可）：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-markdown" data-lang="markdown"><span style="display:flex;"><span>---
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-markdown" data-lang="markdown"><span style="display:flex;"><span>---
 </span></span><span style="display:flex;"><span>title: &#34;文章标题&#34;
 </span></span><span style="display:flex;"><span>date: 2026-12-16
 </span></span><span style="display:flex;"><span>categories: [&#34;随笔&#34;]
@@ -192,18 +224,18 @@
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>正文……
 </span></span></code></pre></div><p>本地实时预览：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>hugo server -D
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>hugo server -D
 </span></span></code></pre></div><hr>
 <h2 id="三版本库自建-gitea">三、版本库：自建 Gitea</h2>
 <p>在服务器上用容器跑一个 Gitea，建一个私有仓库，比如 <code>my-blog</code>。写作端生成一对 SSH key 并加到 Gitea 账号里，然后把仓库 clone 到本地：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>git clone ssh://git@&lt;服务器IP&gt;:&lt;SSH端口&gt;/&lt;用户名&gt;/my-blog.git
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>git clone ssh://git@&lt;服务器IP&gt;:&lt;SSH端口&gt;/&lt;用户名&gt;/my-blog.git
 </span></span></code></pre></div><p>两个容易踩的坑：</p>
 <ol>
 <li>
 <p><strong>容器里 Gitea 自带 SSH 服务和宿主 sshd 抢 22 端口</strong>，会导致容器反复重启。解决办法是在 compose 环境里关掉内置 SSH：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">environment</span>:
-</span></span><span style="display:flex;"><span>  - <span style="color:#ae81ff">GITEA__server__START_SSH_SERVER=false</span>
-</span></span></code></pre></div><p>然后统一走宿主 sshd 的端口。注意这类配置如果由面板模板托管，改容器内的配置会被覆盖，<strong>要改 compose 文件本身</strong>。</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#7ee787">environment</span>:<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span>- <span style="color:#a5d6ff">GITEA__server__START_SSH_SERVER=false</span><span style="color:#6e7681">
+</span></span></span></code></pre></div><p>然后统一走宿主 sshd 的端口。注意这类配置如果由面板模板托管，改容器内的配置会被覆盖，<strong>要改 compose 文件本身</strong>。</p>
 </li>
 <li>
 <p>Gitea 初始化时如果 Hive/数据库参数不全会装失败，按提示把缺失字段补齐即可。</p>
@@ -213,13 +245,13 @@
 <h2 id="四服务器端只做同步和托管">四、服务器端：只做同步和托管</h2>
 <h3 id="1-部署脚本">1. 部署脚本</h3>
 <p>服务器上放一个 <code>deploy.sh</code>，做两件事：拉取最新仓库、把 <code>public/</code> 同步到站点目录。</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e">#!/bin/bash
-</span></span></span><span style="display:flex;"><span>REPO_DIR<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;&lt;你的仓库路径&gt;&#34;</span>
-</span></span><span style="display:flex;"><span>SITE_DIR<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;&lt;nginx 站点目录&gt;&#34;</span>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-weight:bold;font-style:italic">#!/bin/bash
+</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff">REPO_DIR</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;&lt;你的仓库路径&gt;&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#79c0ff">SITE_DIR</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;&lt;nginx 站点目录&gt;&#34;</span>
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>cd <span style="color:#e6db74">&#34;</span>$REPO_DIR<span style="color:#e6db74">&#34;</span> <span style="color:#f92672">||</span> exit <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>cd <span style="color:#a5d6ff">&#34;</span><span style="color:#79c0ff">$REPO_DIR</span><span style="color:#a5d6ff">&#34;</span> <span style="color:#ff7b72;font-weight:bold">||</span> exit <span style="color:#a5d6ff">1</span>
 </span></span><span style="display:flex;"><span>git pull origin main
-</span></span><span style="display:flex;"><span>rsync -av --delete <span style="color:#e6db74">&#34;</span>$REPO_DIR<span style="color:#e6db74">/public/&#34;</span> <span style="color:#e6db74">&#34;</span>$SITE_DIR<span style="color:#e6db74">/&#34;</span>
+</span></span><span style="display:flex;"><span>rsync -av --delete <span style="color:#a5d6ff">&#34;</span><span style="color:#79c0ff">$REPO_DIR</span><span style="color:#a5d6ff">/public/&#34;</span> <span style="color:#a5d6ff">&#34;</span><span style="color:#79c0ff">$SITE_DIR</span><span style="color:#a5d6ff">/&#34;</span>
 </span></span></code></pre></div><ul>
 <li><code>--delete</code> 保证站点目录和 <code>public/</code> 完全一致，删掉的文章也会从站点移除；</li>
 <li>把脚本设为可执行：<code>chmod +x deploy.sh</code>。</li>
@@ -233,57 +265,57 @@
 <hr>
 <h2 id="五一键发布脚本">五、一键发布脚本</h2>
 <p>写作端放一个脚本 <code>deploy-blog.sh</code>，四步串起来：生成 → 提交 → 推送 → 触发服务器同步。</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e">#!/bin/bash
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-weight:bold;font-style:italic">#!/bin/bash
 </span></span></span><span style="display:flex;"><span>set -e
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>SITE_DIR<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;&lt;本地博客目录&gt;&#34;</span>
-</span></span><span style="display:flex;"><span>BASE_URL<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;http://&lt;服务器IP&gt;:&lt;端口&gt;/&#34;</span>
-</span></span><span style="display:flex;"><span>REMOTE_HOST<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;&lt;用户名&gt;@&lt;服务器IP&gt;&#34;</span>
-</span></span><span style="display:flex;"><span>DEPLOY_SCRIPT<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;&lt;服务器上的 deploy.sh 路径&gt;&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#79c0ff">SITE_DIR</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;&lt;本地博客目录&gt;&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#79c0ff">BASE_URL</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;http://&lt;服务器IP&gt;:&lt;端口&gt;/&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#79c0ff">REMOTE_HOST</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;&lt;用户名&gt;@&lt;服务器IP&gt;&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#79c0ff">DEPLOY_SCRIPT</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;&lt;服务器上的 deploy.sh 路径&gt;&#34;</span>
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;==&gt; [1/4] 生成静态页&#34;</span>
-</span></span><span style="display:flex;"><span>cd <span style="color:#e6db74">&#34;</span>$SITE_DIR<span style="color:#e6db74">&#34;</span>
-</span></span><span style="display:flex;"><span>hugo -b <span style="color:#e6db74">&#34;</span>$BASE_URL<span style="color:#e6db74">&#34;</span> --cleanDestinationDir 2&gt;&amp;<span style="color:#ae81ff">1</span> | tail -4
+</span></span><span style="display:flex;"><span>echo <span style="color:#a5d6ff">&#34;==&gt; [1/4] 生成静态页&#34;</span>
+</span></span><span style="display:flex;"><span>cd <span style="color:#a5d6ff">&#34;</span><span style="color:#79c0ff">$SITE_DIR</span><span style="color:#a5d6ff">&#34;</span>
+</span></span><span style="display:flex;"><span>hugo -b <span style="color:#a5d6ff">&#34;</span><span style="color:#79c0ff">$BASE_URL</span><span style="color:#a5d6ff">&#34;</span> --cleanDestinationDir 2&gt;&amp;<span style="color:#a5d6ff">1</span> | tail -4
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;==&gt; [2/4] 提交改动&#34;</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#a5d6ff">&#34;==&gt; [2/4] 提交改动&#34;</span>
 </span></span><span style="display:flex;"><span>git add -A
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> git diff --cached --quiet; <span style="color:#66d9ef">then</span>
-</span></span><span style="display:flex;"><span>    echo <span style="color:#e6db74">&#34;    无改动，跳过提交&#34;</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">else</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># 提交说明：优先用手动传参，否则自动取本次改动文章的 title</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> <span style="color:#f92672">[</span> -n <span style="color:#e6db74">&#34;</span>$1<span style="color:#e6db74">&#34;</span> <span style="color:#f92672">]</span>; <span style="color:#66d9ef">then</span>
-</span></span><span style="display:flex;"><span>        MSG<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;</span>$1<span style="color:#e6db74">&#34;</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">else</span>
-</span></span><span style="display:flex;"><span>        TITLES<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;&#34;</span>
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">while</span> IFS<span style="color:#f92672">=</span> read -r f; <span style="color:#66d9ef">do</span>
-</span></span><span style="display:flex;"><span>            <span style="color:#f92672">[</span> -z <span style="color:#e6db74">&#34;</span>$f<span style="color:#e6db74">&#34;</span> <span style="color:#f92672">]</span> <span style="color:#f92672">&amp;&amp;</span> <span style="color:#66d9ef">continue</span>
-</span></span><span style="display:flex;"><span>            t<span style="color:#f92672">=</span><span style="color:#66d9ef">$(</span>grep -m1 -E <span style="color:#e6db74">&#39;^title[[:space:]]*[:=]&#39;</span> <span style="color:#e6db74">&#34;</span>$f<span style="color:#e6db74">&#34;</span> 2&gt;/dev/null <span style="color:#ae81ff">\
-</span></span></span><span style="display:flex;"><span>                | sed -E <span style="color:#e6db74">&#34;s/^title[[:space:]]*[:=][[:space:]]*//; s/^[&#39;\&#34;]//; s/[&#39;\&#34;]</span>$<span style="color:#e6db74">//&#34;</span> <span style="color:#f92672">||</span> true<span style="color:#66d9ef">)</span>
-</span></span><span style="display:flex;"><span>            <span style="color:#f92672">[</span> -z <span style="color:#e6db74">&#34;</span>$t<span style="color:#e6db74">&#34;</span> <span style="color:#f92672">]</span> <span style="color:#f92672">&amp;&amp;</span> <span style="color:#66d9ef">continue</span>
-</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> <span style="color:#f92672">[</span> -z <span style="color:#e6db74">&#34;</span>$TITLES<span style="color:#e6db74">&#34;</span> <span style="color:#f92672">]</span>; <span style="color:#66d9ef">then</span> TITLES<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;</span>$t<span style="color:#e6db74">&#34;</span>; <span style="color:#66d9ef">else</span> TITLES<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>TITLES<span style="color:#e6db74">}</span><span style="color:#e6db74">、</span><span style="color:#e6db74">${</span>t<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>; <span style="color:#66d9ef">fi</span>
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">done</span> &lt; &lt;<span style="color:#f92672">(</span>git -c core.quotepath<span style="color:#f92672">=</span>false diff --cached --name-only <span style="color:#ae81ff">\
-</span></span></span><span style="display:flex;"><span>                    --diff-filter<span style="color:#f92672">=</span>AM -- <span style="color:#e6db74">&#39;content/&#39;</span> | grep -E <span style="color:#e6db74">&#39;\.md$&#39;</span> <span style="color:#f92672">||</span> true<span style="color:#f92672">)</span>
-</span></span><span style="display:flex;"><span>        MSG<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>TITLES<span style="color:#66d9ef">:-</span>博客更新 <span style="color:#66d9ef">$(</span>date <span style="color:#e6db74">&#39;+%Y-%m-%d %H:%M&#39;</span><span style="color:#66d9ef">)</span><span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fi</span>
-</span></span><span style="display:flex;"><span>    echo <span style="color:#e6db74">&#34;    提交说明: </span>$MSG<span style="color:#e6db74">&#34;</span>
-</span></span><span style="display:flex;"><span>    git commit -m <span style="color:#e6db74">&#34;</span>$MSG<span style="color:#e6db74">&#34;</span> 2&gt;&amp;<span style="color:#ae81ff">1</span> | tail -2
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">if</span> git diff --cached --quiet; <span style="color:#ff7b72">then</span>
+</span></span><span style="display:flex;"><span>    echo <span style="color:#a5d6ff">&#34;    无改动，跳过提交&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">else</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#8b949e;font-style:italic"># 提交说明：优先用手动传参，否则自动取本次改动文章的 title</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">if</span> <span style="color:#ff7b72;font-weight:bold">[</span> -n <span style="color:#a5d6ff">&#34;</span><span style="color:#79c0ff">$1</span><span style="color:#a5d6ff">&#34;</span> <span style="color:#ff7b72;font-weight:bold">]</span>; <span style="color:#ff7b72">then</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#79c0ff">MSG</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;</span><span style="color:#79c0ff">$1</span><span style="color:#a5d6ff">&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">else</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#79c0ff">TITLES</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">while</span> <span style="color:#79c0ff">IFS</span><span style="color:#ff7b72;font-weight:bold">=</span> read -r f; <span style="color:#ff7b72">do</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#ff7b72;font-weight:bold">[</span> -z <span style="color:#a5d6ff">&#34;</span><span style="color:#79c0ff">$f</span><span style="color:#a5d6ff">&#34;</span> <span style="color:#ff7b72;font-weight:bold">]</span> <span style="color:#ff7b72;font-weight:bold">&amp;&amp;</span> <span style="color:#ff7b72">continue</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#79c0ff">t</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#ff7b72">$(</span>grep -m1 -E <span style="color:#a5d6ff">&#39;^title[[:space:]]*[:=]&#39;</span> <span style="color:#a5d6ff">&#34;</span><span style="color:#79c0ff">$f</span><span style="color:#a5d6ff">&#34;</span> 2&gt;/dev/null <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>                | sed -E <span style="color:#a5d6ff">&#34;s/^title[[:space:]]*[:=][[:space:]]*//; s/^[&#39;\&#34;]//; s/[&#39;\&#34;]</span>$<span style="color:#a5d6ff">//&#34;</span> <span style="color:#ff7b72;font-weight:bold">||</span> true<span style="color:#ff7b72">)</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#ff7b72;font-weight:bold">[</span> -z <span style="color:#a5d6ff">&#34;</span><span style="color:#79c0ff">$t</span><span style="color:#a5d6ff">&#34;</span> <span style="color:#ff7b72;font-weight:bold">]</span> <span style="color:#ff7b72;font-weight:bold">&amp;&amp;</span> <span style="color:#ff7b72">continue</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#ff7b72">if</span> <span style="color:#ff7b72;font-weight:bold">[</span> -z <span style="color:#a5d6ff">&#34;</span><span style="color:#79c0ff">$TITLES</span><span style="color:#a5d6ff">&#34;</span> <span style="color:#ff7b72;font-weight:bold">]</span>; <span style="color:#ff7b72">then</span> <span style="color:#79c0ff">TITLES</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;</span><span style="color:#79c0ff">$t</span><span style="color:#a5d6ff">&#34;</span>; <span style="color:#ff7b72">else</span> <span style="color:#79c0ff">TITLES</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;</span><span style="color:#a5d6ff">${</span><span style="color:#79c0ff">TITLES</span><span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">、</span><span style="color:#a5d6ff">${</span><span style="color:#79c0ff">t</span><span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#34;</span>; <span style="color:#ff7b72">fi</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">done</span> &lt; &lt;<span style="color:#ff7b72;font-weight:bold">(</span>git -c core.quotepath<span style="color:#ff7b72;font-weight:bold">=</span>false diff --cached --name-only <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>                    --diff-filter<span style="color:#ff7b72;font-weight:bold">=</span>AM -- <span style="color:#a5d6ff">&#39;content/&#39;</span> | grep -E <span style="color:#a5d6ff">&#39;\.md$&#39;</span> <span style="color:#ff7b72;font-weight:bold">||</span> true<span style="color:#ff7b72;font-weight:bold">)</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#79c0ff">MSG</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;</span><span style="color:#a5d6ff">${</span><span style="color:#79c0ff">TITLES</span><span style="color:#ff7b72">:-</span><span style="color:#79c0ff">博客更新</span> <span style="color:#ff7b72">$(</span>date <span style="color:#a5d6ff">&#39;+%Y-%m-%d %H:%M&#39;</span><span style="color:#ff7b72">)</span><span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">fi</span>
+</span></span><span style="display:flex;"><span>    echo <span style="color:#a5d6ff">&#34;    提交说明: </span><span style="color:#79c0ff">$MSG</span><span style="color:#a5d6ff">&#34;</span>
+</span></span><span style="display:flex;"><span>    git commit -m <span style="color:#a5d6ff">&#34;</span><span style="color:#79c0ff">$MSG</span><span style="color:#a5d6ff">&#34;</span> 2&gt;&amp;<span style="color:#a5d6ff">1</span> | tail -2
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">fi</span>
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;==&gt; [3/4] 推送到版本库&#34;</span>
-</span></span><span style="display:flex;"><span>git push origin main 2&gt;&amp;<span style="color:#ae81ff">1</span> | tail -3
+</span></span><span style="display:flex;"><span>echo <span style="color:#a5d6ff">&#34;==&gt; [3/4] 推送到版本库&#34;</span>
+</span></span><span style="display:flex;"><span>git push origin main 2&gt;&amp;<span style="color:#a5d6ff">1</span> | tail -3
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;==&gt; [4/4] 触发服务器立即同步&#34;</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> ssh -o ConnectTimeout<span style="color:#f92672">=</span><span style="color:#ae81ff">10</span> <span style="color:#e6db74">&#34;</span>$REMOTE_HOST<span style="color:#e6db74">&#34;</span> <span style="color:#e6db74">&#34;/bin/bash </span>$DEPLOY_SCRIPT<span style="color:#e6db74">&#34;</span> &gt;/dev/null 2&gt;&amp;1; <span style="color:#66d9ef">then</span>
-</span></span><span style="display:flex;"><span>    echo <span style="color:#e6db74">&#34;    已同步&#34;</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">else</span>
-</span></span><span style="display:flex;"><span>    echo <span style="color:#e6db74">&#34;    立即同步失败，cron 会在 5 分钟内自动补上&#34;</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#a5d6ff">&#34;==&gt; [4/4] 触发服务器立即同步&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">if</span> ssh -o <span style="color:#79c0ff">ConnectTimeout</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">10</span> <span style="color:#a5d6ff">&#34;</span><span style="color:#79c0ff">$REMOTE_HOST</span><span style="color:#a5d6ff">&#34;</span> <span style="color:#a5d6ff">&#34;/bin/bash </span><span style="color:#79c0ff">$DEPLOY_SCRIPT</span><span style="color:#a5d6ff">&#34;</span> &gt;/dev/null 2&gt;&amp;1; <span style="color:#ff7b72">then</span>
+</span></span><span style="display:flex;"><span>    echo <span style="color:#a5d6ff">&#34;    已同步&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">else</span>
+</span></span><span style="display:flex;"><span>    echo <span style="color:#a5d6ff">&#34;    立即同步失败，cron 会在 5 分钟内自动补上&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">fi</span>
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;&#34;</span>
-</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;发布完成：</span>$BASE_URL<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#a5d6ff">&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#a5d6ff">&#34;发布完成：</span><span style="color:#79c0ff">$BASE_URL</span><span style="color:#a5d6ff">&#34;</span>
 </span></span></code></pre></div><p>用法：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>~/deploy-blog.sh                  <span style="color:#75715e"># 自动用改动文章的标题作为提交说明</span>
-</span></span><span style="display:flex;"><span>~/deploy-blog.sh <span style="color:#e6db74">&#34;自定义说明&#34;</span>      <span style="color:#75715e"># 手动指定提交说明</span>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>~/deploy-blog.sh                  <span style="color:#8b949e;font-style:italic"># 自动用改动文章的标题作为提交说明</span>
+</span></span><span style="display:flex;"><span>~/deploy-blog.sh <span style="color:#a5d6ff">&#34;自定义说明&#34;</span>      <span style="color:#8b949e;font-style:italic"># 手动指定提交说明</span>
 </span></span></code></pre></div><p><strong>自动标题</strong>这一行是整个脚本里最实用的小技巧：它从本次暂存的文章里提取 <code>title</code> 字段，兼容 <code>title: &quot;xxx&quot;</code> 和 <code>title = &quot;xxx&quot;</code> 两种写法，还会去掉首尾引号。这样提交历史里每一条都是有意义的文章标题，而不是清一色的 <code>update</code>。</p>
 <p>第 4 步即时同步失败也不影响最终结果——服务器上的 cron 会兜底。</p>
 <hr>

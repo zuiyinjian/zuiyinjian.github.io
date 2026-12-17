@@ -51,6 +51,38 @@
       .app-container tr:nth-child(even) td {
         background: rgba(74, 67, 54, .035);
       }
+       
+      .app-container .highlight pre code {
+        color: inherit;
+      }
+       
+      .app-container .highlight:has(code[data-lang="bash"]) > pre,
+      .app-container .highlight:has(code[data-lang="shell"]) > pre {
+        border-left-color: #7ee787;
+      }
+      .app-container .highlight:has(code[data-lang="json"]) > pre {
+        border-left-color: #58a6ff;
+      }
+      .app-container .highlight:has(code[data-lang="html"]) > pre,
+      .app-container .highlight:has(code[data-lang="xml"]) > pre {
+        border-left-color: #ffa657;
+      }
+      .app-container .highlight:has(code[data-lang="css"]) > pre {
+        border-left-color: #d2a8ff;
+      }
+      .app-container .highlight:has(code[data-lang="yaml"]) > pre,
+      .app-container .highlight:has(code[data-lang="toml"]) > pre,
+      .app-container .highlight:has(code[data-lang="ini"]) > pre {
+        border-left-color: #a5d6ff;
+      }
+      .app-container .highlight:has(code[data-lang="python"]) > pre {
+        border-left-color: #ff7b72;
+      }
+      .app-container .highlight:has(code[data-lang="text"]) > pre,
+      .app-container .highlight:has(code[data-lang="markdown"]) > pre,
+      .app-container .highlight:has(code[data-lang="cron"]) > pre {
+        border-left-color: #6e7681;
+      }
     </style>
 
   </head>

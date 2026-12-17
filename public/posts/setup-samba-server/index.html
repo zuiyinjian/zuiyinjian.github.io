@@ -58,6 +58,38 @@ $ vim /etc/samba/smb.conf root@Server02:/etc/samba# vim smb.conf 自定义共享
       .app-container tr:nth-child(even) td {
         background: rgba(74, 67, 54, .035);
       }
+       
+      .app-container .highlight pre code {
+        color: inherit;
+      }
+       
+      .app-container .highlight:has(code[data-lang="bash"]) > pre,
+      .app-container .highlight:has(code[data-lang="shell"]) > pre {
+        border-left-color: #7ee787;
+      }
+      .app-container .highlight:has(code[data-lang="json"]) > pre {
+        border-left-color: #58a6ff;
+      }
+      .app-container .highlight:has(code[data-lang="html"]) > pre,
+      .app-container .highlight:has(code[data-lang="xml"]) > pre {
+        border-left-color: #ffa657;
+      }
+      .app-container .highlight:has(code[data-lang="css"]) > pre {
+        border-left-color: #d2a8ff;
+      }
+      .app-container .highlight:has(code[data-lang="yaml"]) > pre,
+      .app-container .highlight:has(code[data-lang="toml"]) > pre,
+      .app-container .highlight:has(code[data-lang="ini"]) > pre {
+        border-left-color: #a5d6ff;
+      }
+      .app-container .highlight:has(code[data-lang="python"]) > pre {
+        border-left-color: #ff7b72;
+      }
+      .app-container .highlight:has(code[data-lang="text"]) > pre,
+      .app-container .highlight:has(code[data-lang="markdown"]) > pre,
+      .app-container .highlight:has(code[data-lang="cron"]) > pre {
+        border-left-color: #6e7681;
+      }
     </style>
 
   </head>
@@ -110,23 +142,23 @@ $ vim /etc/samba/smb.conf root@Server02:/etc/samba# vim smb.conf 自定义共享
 <ol>
 <li>安装 samba</li>
 </ol>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo apt-get -y install samba
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo apt-get -y install samba
 </span></span></code></pre></div><ol>
 <li>创建共享目录</li>
 </ol>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>mkdir -p /share/public
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>mkdir -p /share/public
 </span></span><span style="display:flex;"><span>vim file.txt
 </span></span><span style="display:flex;"><span>mkdir -p /share/files
 </span></span></code></pre></div><ol>
 <li>创建 samba 用户</li>
 </ol>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>useradd &lt;用户名&gt;
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>useradd &lt;用户名&gt;
 </span></span><span style="display:flex;"><span>smbpasswd -a &lt;用户名&gt;
 </span></span></code></pre></div><ol>
 <li>编辑 smb.conf 文件</li>
 </ol>
 <p>/media/&lt;用户名&gt;</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>$ vim /etc/samba/smb.conf 
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>$ vim /etc/samba/smb.conf 
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>root@Server02:/etc/samba# vim smb.conf
 </span></span><span style="display:flex;"><span>自定义共享模块可以复制配置文件里现成的，节约时间
@@ -206,11 +238,11 @@ $ vim /etc/samba/smb.conf root@Server02:/etc/samba# vim smb.conf 自定义共享
 </span></span></code></pre></div><ol>
 <li></li>
 </ol>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>root@Server02:~# chmod <span style="color:#ae81ff">777</span> /share/files/ <span style="color:#75715e">#设置777权限，使用户能够进入，并且可以创建文件</span>
-</span></span><span style="display:flex;"><span>root@Server02:~# chown zhangsan /share/files/ <span style="color:#75715e">#设置共享目录的所有者为zhangsan</span>
-</span></span><span style="display:flex;"><span>root@Server02:~# chmod o+t /share/files <span style="color:#75715e">#设置t权限，与配置文件选项create mask配合使用，使wangwu不能查看和删除别人的文件，但是此番修改导致zhangsan不能查看别人的文件了，可以删除别人的文件。针对此问题有两种解决方法</span>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>root@Server02:~# chmod <span style="color:#a5d6ff">777</span> /share/files/ <span style="color:#8b949e;font-style:italic">#设置777权限，使用户能够进入，并且可以创建文件</span>
+</span></span><span style="display:flex;"><span>root@Server02:~# chown zhangsan /share/files/ <span style="color:#8b949e;font-style:italic">#设置共享目录的所有者为zhangsan</span>
+</span></span><span style="display:flex;"><span>root@Server02:~# chmod o+t /share/files <span style="color:#8b949e;font-style:italic">#设置t权限，与配置文件选项create mask配合使用，使wangwu不能查看和删除别人的文件，但是此番修改导致zhangsan不能查看别人的文件了，可以删除别人的文件。针对此问题有两种解决方法</span>
 </span></span><span style="display:flex;"><span>第一种：
-</span></span><span style="display:flex;"><span>可以在smb.conf配置文件中添加admin users <span style="color:#f92672">=</span> zhangsan 这个选项，使zhangsan成为共享目录的管理员
+</span></span><span style="display:flex;"><span>可以在smb.conf配置文件中添加admin <span style="color:#79c0ff">users</span> <span style="color:#ff7b72;font-weight:bold">=</span> zhangsan 这个选项，使zhangsan成为共享目录的管理员
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>第二种：
 </span></span><span style="display:flex;"><span>groupadd admin
@@ -221,9 +253,9 @@ $ vim /etc/samba/smb.conf root@Server02:/etc/samba# vim smb.conf 自定义共享
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>由于本人能力有限，只能想到这两种方法，如果大家有其他的方法可以私下和我交流
 </span></span></code></pre></div><p>重启</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>root@Server02:/share/files# systemctl restart smbd.service
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>root@Server02:/share/files# systemctl restart smbd.service
 </span></span></code></pre></div><p>测试</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>root@Client:~# smbclient //&lt;内网IP&gt;/files -U zhangsan
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>root@Client:~# smbclient //&lt;内网IP&gt;/files -U zhangsan
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>大家也可以用 Windows 测试，更直观
 </span></span></code></pre></div>

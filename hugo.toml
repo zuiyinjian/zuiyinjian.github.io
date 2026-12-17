@@ -54,3 +54,10 @@ theme = "hugo-theme-m10c"                       # 使用的主题名称
   name = "关于我"
   url = "/about/"
   weight = 30
+
+# ============================================
+# 代码语法高亮（GitHub Dark，对比度高、注释清晰）
+# ============================================
+[markup.highlight]
+  style = "github-dark"
+  noClasses = true

@@ -71,6 +71,38 @@ sudo rm -rf /etc/systemd/system/docker.service.d sudo rm -rf /var/lib/docker sud
       .app-container tr:nth-child(even) td {
         background: rgba(74, 67, 54, .035);
       }
+       
+      .app-container .highlight pre code {
+        color: inherit;
+      }
+       
+      .app-container .highlight:has(code[data-lang="bash"]) > pre,
+      .app-container .highlight:has(code[data-lang="shell"]) > pre {
+        border-left-color: #7ee787;
+      }
+      .app-container .highlight:has(code[data-lang="json"]) > pre {
+        border-left-color: #58a6ff;
+      }
+      .app-container .highlight:has(code[data-lang="html"]) > pre,
+      .app-container .highlight:has(code[data-lang="xml"]) > pre {
+        border-left-color: #ffa657;
+      }
+      .app-container .highlight:has(code[data-lang="css"]) > pre {
+        border-left-color: #d2a8ff;
+      }
+      .app-container .highlight:has(code[data-lang="yaml"]) > pre,
+      .app-container .highlight:has(code[data-lang="toml"]) > pre,
+      .app-container .highlight:has(code[data-lang="ini"]) > pre {
+        border-left-color: #a5d6ff;
+      }
+      .app-container .highlight:has(code[data-lang="python"]) > pre {
+        border-left-color: #ff7b72;
+      }
+      .app-container .highlight:has(code[data-lang="text"]) > pre,
+      .app-container .highlight:has(code[data-lang="markdown"]) > pre,
+      .app-container .highlight:has(code[data-lang="cron"]) > pre {
+        border-left-color: #6e7681;
+      }
     </style>
 
   </head>
@@ -121,31 +153,31 @@ sudo rm -rf /etc/systemd/system/docker.service.d sudo rm -rf /var/lib/docker sud
     </header>
     <div class="post-content">
       <p>卸载 Docker 的命令如下：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 卸载Docker CE</span>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 卸载Docker CE</span>
 </span></span><span style="display:flex;"><span>sudo apt-get purge docker-ce
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># 卸载Docker EE</span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 卸载Docker EE</span>
 </span></span><span style="display:flex;"><span>sudo apt-get purge docker-ee
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># 删除Docker镜像、容器、数据卷等文件</span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 删除Docker镜像、容器、数据卷等文件</span>
 </span></span><span style="display:flex;"><span>sudo rm -rf /var/lib/docker
 </span></span></code></pre></div><p>在完成这些操作之后，运行以下命令检查系统中是否还存在 docker 文件：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo find / -name <span style="color:#e6db74">&#39;*docker*&#39;</span>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo find / -name <span style="color:#a5d6ff">&#39;*docker*&#39;</span>
 </span></span></code></pre></div><p>可能仍然存在一些 docker 文件。这个时候，你可以执行一下删除操作，再次进行卸载。</p>
 <p>删除安装时自动安装的所有包</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo apt-get autoremove docker docker-ce docker-engine docker.io containerd runc
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo apt-get autoremove docker docker-ce docker-engine docker.io containerd runc
 </span></span></code></pre></div><p>查看是否还有没卸载干净的 docker 包</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>dpkg -l | grep docker
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>dpkg -l | grep docker
 </span></span></code></pre></div><p>卸载相应的包</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo apt-get autoremove docker-ce-*
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo apt-get autoremove docker-ce-*
 </span></span></code></pre></div><p>删除 docker 的相关配置和目录</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo rm -rf /etc/systemd/system/docker.service.d
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo rm -rf /etc/systemd/system/docker.service.d
 </span></span><span style="display:flex;"><span>sudo rm -rf /var/lib/docker
 </span></span><span style="display:flex;"><span>sudo rm /etc/apparmor.d/docker
 </span></span><span style="display:flex;"><span>sudo groupdel docker
 </span></span><span style="display:flex;"><span>sudo rm -rf /var/run/docker.sock
 </span></span></code></pre></div><p>确定 docker 卸载完毕</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker --version
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker --version
 </span></span></code></pre></div><p>最后可以再执行一遍检查：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo find / -name <span style="color:#e6db74">&#34;*docker*&#34;</span> -exec <span style="color:#e6db74">`</span>rm -rf<span style="color:#e6db74">`</span> <span style="color:#f92672">{}</span> +
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo find / -name <span style="color:#a5d6ff">&#34;*docker*&#34;</span> -exec <span style="color:#a5d6ff">`</span>rm -rf<span style="color:#a5d6ff">`</span> <span style="color:#ff7b72;font-weight:bold">{}</span> +
 </span></span></code></pre></div><p>删除所有相关文件即可。</p>
 
     </div>

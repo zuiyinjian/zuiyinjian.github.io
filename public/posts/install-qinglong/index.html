@@ -64,6 +64,38 @@
       .app-container tr:nth-child(even) td {
         background: rgba(74, 67, 54, .035);
       }
+       
+      .app-container .highlight pre code {
+        color: inherit;
+      }
+       
+      .app-container .highlight:has(code[data-lang="bash"]) > pre,
+      .app-container .highlight:has(code[data-lang="shell"]) > pre {
+        border-left-color: #7ee787;
+      }
+      .app-container .highlight:has(code[data-lang="json"]) > pre {
+        border-left-color: #58a6ff;
+      }
+      .app-container .highlight:has(code[data-lang="html"]) > pre,
+      .app-container .highlight:has(code[data-lang="xml"]) > pre {
+        border-left-color: #ffa657;
+      }
+      .app-container .highlight:has(code[data-lang="css"]) > pre {
+        border-left-color: #d2a8ff;
+      }
+      .app-container .highlight:has(code[data-lang="yaml"]) > pre,
+      .app-container .highlight:has(code[data-lang="toml"]) > pre,
+      .app-container .highlight:has(code[data-lang="ini"]) > pre {
+        border-left-color: #a5d6ff;
+      }
+      .app-container .highlight:has(code[data-lang="python"]) > pre {
+        border-left-color: #ff7b72;
+      }
+      .app-container .highlight:has(code[data-lang="text"]) > pre,
+      .app-container .highlight:has(code[data-lang="markdown"]) > pre,
+      .app-container .highlight:has(code[data-lang="cron"]) > pre {
+        border-left-color: #6e7681;
+      }
     </style>
 
   </head>
@@ -114,13 +146,13 @@
     <div class="post-content">
       <h2 id="安装">安装</h2>
 <h3 id="一键脚本">一键脚本</h3>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>wget -q https://raw.githubusercontents.com/yanyuwangluo/VIP/main/Scripts/sh/ql.sh -O ql.sh <span style="color:#f92672">&amp;&amp;</span> bash ql.sh
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>wget -q https://raw.githubusercontents.com/yanyuwangluo/VIP/main/Scripts/sh/ql.sh -O ql.sh <span style="color:#ff7b72;font-weight:bold">&amp;&amp;</span> bash ql.sh
 </span></span></code></pre></div><blockquote>
 <p>缺点：老版本界面</p>
 </blockquote>
 <h3 id="拉库">拉库</h3>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker pull whyour/qinglong
-</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker pull whyour/qinglong:2.10.13 
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker pull whyour/qinglong
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker pull whyour/qinglong:2.10.13 
 </span></span></code></pre></div><p>（青龙 2.11.1 后面的版本中某个 BUG 影响到了 32 位 arm，因此如果你是玩客云，推荐旧版本 2.10.13）</p>
 <blockquote>
 <p>观察到很多人拉库失败，这边给出两个建议：</p>
@@ -130,12 +162,12 @@
 </ol>
 </blockquote>
 <h3 id="安装-1">安装</h3>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker run -dit -v $PWD/ql:/ql/data -p 5700:5700 --name qinglong --hostname qinglong --restart unless-stopped whyour/qinglong:latest
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker run -dit -v <span style="color:#79c0ff">$PWD</span>/ql:/ql/data -p 5700:5700 --name qinglong --hostname qinglong --restart unless-stopped whyour/qinglong:latest
 </span></span></code></pre></div><h3 id="初次登录">初次登录</h3>
 <h3 id="配置依赖">配置依赖</h3>
 <p>下面提供一些常用依赖，此部分内容感谢：https://blog.csdn.net/Magic_Zsir/article/details/124201351</p>
 <h4 id="1-nodejs-下">1. NodeJs 下</h4>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>ts-md5
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>ts-md5
 </span></span><span style="display:flex;"><span>@types/node
 </span></span><span style="display:flex;"><span>prettytable
 </span></span><span style="display:flex;"><span>node-telegram-bot-api
@@ -164,14 +196,14 @@
 </span></span><span style="display:flex;"><span>dotenv
 </span></span><span style="display:flex;"><span>qs
 </span></span></code></pre></div><h4 id="2-python3-下">2. Python3 下</h4>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>ping3
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>ping3
 </span></span><span style="display:flex;"><span>canvas
 </span></span><span style="display:flex;"><span>requests
 </span></span><span style="display:flex;"><span>jieba
 </span></span><span style="display:flex;"><span>PyExecJS
 </span></span><span style="display:flex;"><span>httpx
 </span></span></code></pre></div><h4 id="3-linux-下">3. Linux 下</h4>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>lxml
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>lxml
 </span></span><span style="display:flex;"><span>bizMsg
 </span></span><span style="display:flex;"><span>bizCode
 </span></span><span style="display:flex;"><span>gcc
@@ -196,7 +228,7 @@
 <li>启动青龙 bot，前提是你已配置好青龙 BOT：<code>docker exec -it qinglong ql bot</code></li>
 </ol>
 <h3 id="定时规则">定时规则</h3>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>*/5 * * * * ?    # 每隔 5 秒执行一次
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>*/5 * * * * ?    # 每隔 5 秒执行一次
 </span></span><span style="display:flex;"><span>0 */1 * * * ?    # 每隔 1 分钟执行一次
 </span></span><span style="display:flex;"><span>0 0 2 1 * ? *    # 每月 1 日的凌晨 2 点执行一次
 </span></span><span style="display:flex;"><span>0 15 10 ? *    # MON-FRI 周一到周五每天上午 10:15 执行
@@ -231,10 +263,10 @@
 <h3 id="b站任务脚本">B站任务脚本</h3>
 <p>官方教程：https://github.com/RayWangQvQ/BiliBiliToolPro/blob/main/qinglong/README.md</p>
 <p>如果遇到下面的错误代码：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>-bash: /ql/data/config/extra.sh: no such file or directory
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>-bash: /ql/data/config/extra.sh: no such file or directory
 </span></span></code></pre></div><p>原因：这个脚本没有执行权限。</p>
 <p>解决方法：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker exec -it qinglong bash chmod +x /ql/data/config/extra.sh
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker exec -it qinglong bash chmod +x /ql/data/config/extra.sh
 </span></span><span style="display:flex;"><span>docker exec -it qinglong bash /ql/data/config/extra.sh
 </span></span></code></pre></div><h3 id="京东脚本">京东脚本</h3>
 <p><a href="https://blog.csdn.net/qq_41847721/article/details/127357865">https://blog.csdn.net/qq_41847721/article/details/127357865</a></p>

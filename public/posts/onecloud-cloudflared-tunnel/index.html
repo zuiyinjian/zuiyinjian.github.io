@@ -61,6 +61,38 @@ sudo cloudflared service install &lt;YOUR_TOKEN&gt; Docker 方式运行 docker r
       .app-container tr:nth-child(even) td {
         background: rgba(74, 67, 54, .035);
       }
+       
+      .app-container .highlight pre code {
+        color: inherit;
+      }
+       
+      .app-container .highlight:has(code[data-lang="bash"]) > pre,
+      .app-container .highlight:has(code[data-lang="shell"]) > pre {
+        border-left-color: #7ee787;
+      }
+      .app-container .highlight:has(code[data-lang="json"]) > pre {
+        border-left-color: #58a6ff;
+      }
+      .app-container .highlight:has(code[data-lang="html"]) > pre,
+      .app-container .highlight:has(code[data-lang="xml"]) > pre {
+        border-left-color: #ffa657;
+      }
+      .app-container .highlight:has(code[data-lang="css"]) > pre {
+        border-left-color: #d2a8ff;
+      }
+      .app-container .highlight:has(code[data-lang="yaml"]) > pre,
+      .app-container .highlight:has(code[data-lang="toml"]) > pre,
+      .app-container .highlight:has(code[data-lang="ini"]) > pre {
+        border-left-color: #a5d6ff;
+      }
+      .app-container .highlight:has(code[data-lang="python"]) > pre {
+        border-left-color: #ff7b72;
+      }
+      .app-container .highlight:has(code[data-lang="text"]) > pre,
+      .app-container .highlight:has(code[data-lang="markdown"]) > pre,
+      .app-container .highlight:has(code[data-lang="cron"]) > pre {
+        border-left-color: #6e7681;
+      }
     </style>
 
   </head>
@@ -110,31 +142,31 @@ sudo cloudflared service install &lt;YOUR_TOKEN&gt; Docker 方式运行 docker r
       </div>
     </header>
     <div class="post-content">
-      <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>jauderho/cloudflared:latest
+      <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>jauderho/cloudflared:latest
 </span></span></code></pre></div><h2 id="下载与安装">下载与安装</h2>
 <p>使用国内镜像加速下载：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>curl -L --output cloudflared.deb https://ghfast.top/https://github.com/cloudflare/cloudflared/releases/download/2025.5.0/cloudflared-linux-armhf.deb
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>curl -L --output cloudflared.deb https://ghfast.top/https://github.com/cloudflare/cloudflared/releases/download/2025.5.0/cloudflared-linux-armhf.deb
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>sudo dpkg -i cloudflared.deb
 </span></span></code></pre></div><h2 id="安装并运行服务">安装并运行服务</h2>
 <p>使用 Token 安装 Cloudflared 服务：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo cloudflared service install &lt;YOUR_TOKEN&gt;
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo cloudflared service install &lt;YOUR_TOKEN&gt;
 </span></span></code></pre></div><h2 id="docker-方式运行">Docker 方式运行</h2>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker run -d jauderho/cloudflared:latest tunnel --no-autoupdate run --token &lt;YOUR_TOKEN&gt;
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker run -d jauderho/cloudflared:latest tunnel --no-autoupdate run --token &lt;YOUR_TOKEN&gt;
 </span></span></code></pre></div><h2 id="apt-安装官方源">APT 安装（官方源）</h2>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Add cloudflare gpg key</span>
-</span></span><span style="display:flex;"><span>sudo mkdir -p --mode<span style="color:#f92672">=</span><span style="color:#ae81ff">0755</span> /usr/share/keyrings
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Add cloudflare gpg key</span>
+</span></span><span style="display:flex;"><span>sudo mkdir -p --mode<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">0755</span> /usr/share/keyrings
 </span></span><span style="display:flex;"><span>curl -fsSL https://pkg.cloudflare.com/cloudflare-main.gpg | sudo tee /usr/share/keyrings/cloudflare-main.gpg &gt;/dev/null
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># Add this repo to your apt repositories</span>
-</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#39;deb [signed-by=/usr/share/keyrings/cloudflare-main.gpg] https://pkg.cloudflare.com/cloudflared any main&#39;</span> | sudo tee /etc/apt/sources.list.d/cloudflared.list
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Add this repo to your apt repositories</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#a5d6ff">&#39;deb [signed-by=/usr/share/keyrings/cloudflare-main.gpg] https://pkg.cloudflare.com/cloudflared any main&#39;</span> | sudo tee /etc/apt/sources.list.d/cloudflared.list
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># install cloudflared</span>
-</span></span><span style="display:flex;"><span>sudo apt-get update <span style="color:#f92672">&amp;&amp;</span> sudo apt-get install cloudflared
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># install cloudflared</span>
+</span></span><span style="display:flex;"><span>sudo apt-get update <span style="color:#ff7b72;font-weight:bold">&amp;&amp;</span> sudo apt-get install cloudflared
 </span></span></code></pre></div><h2 id="常用-docker-命令">常用 Docker 命令</h2>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker container ls
-</span></span><span style="display:flex;"><span>docker container logs <span style="color:#f92672">[</span>ID<span style="color:#f92672">]</span>
-</span></span><span style="display:flex;"><span>docker stop <span style="color:#f92672">[</span>ID<span style="color:#f92672">]</span>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker container ls
+</span></span><span style="display:flex;"><span>docker container logs <span style="color:#ff7b72;font-weight:bold">[</span>ID<span style="color:#ff7b72;font-weight:bold">]</span>
+</span></span><span style="display:flex;"><span>docker stop <span style="color:#ff7b72;font-weight:bold">[</span>ID<span style="color:#ff7b72;font-weight:bold">]</span>
 </span></span></code></pre></div>
     </div>
     <div class="post-footer">
