@@ -3,7 +3,7 @@ date: '2026-06-26T15:41:26+08:00'
 draft: false
 title: '配置Debian11服务器允许root用户远程SSH登录'
 slug: configure-ssh-root-login
-tags: ['玩客云', 'SSH', 'Debian', '远程登录']
+tags: ['玩客云', '网络', 'Debian']
 categories: ['玩客云']
 ---
 

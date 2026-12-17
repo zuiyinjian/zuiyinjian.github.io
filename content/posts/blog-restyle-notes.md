@@ -2,7 +2,7 @@
 title: "今天给我的博客折腾了下换肤，顺手踩了几个坑"
 date: 2026-12-17
 categories: ["博客", "Hugo"]
-tags: ["Hugo", "m10c", "前端样式", "踩坑记录"]
+tags: ["Hugo"]
 draft: false
 ---
 

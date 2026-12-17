@@ -2,7 +2,7 @@
 date: '2026-06-26T15:41:26+08:00'
 draft: false
 title: 'Linux 磁盘分区、格式化、目录挂载'
-tags: ['Linux', '磁盘管理', '分区']
+tags: ['Linux', '存储']
 categories: ['Linux']
 slug: linux-disk-partition-mount
 ---

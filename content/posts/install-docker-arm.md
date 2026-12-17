@@ -3,7 +3,7 @@ date: '2026-06-26T15:41:26+08:00'
 draft: false
 title: '玩客云 Docker 安装与配置'
 slug: install-docker-arm
-tags: ['Docker', '玩客云', 'ARM', 'Linux']
+tags: ['Docker', '玩客云', 'Linux']
 categories: ['玩客云']
 ---
 

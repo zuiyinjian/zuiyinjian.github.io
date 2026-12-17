@@ -3,7 +3,7 @@ date: '2026-12-17T09:08:06+08:00'
 draft: false
 title: '给静态博客加上访客统计：Cloudflare Web Analytics 接入记'
 slug: cloudflare-web-analytics-static-blog
-tags: ['Hugo', 'Cloudflare', 'Web Analytics', '访客统计', 'GitHub Pages']
+tags: ['Hugo']
 categories: ['博客']
 ---
 

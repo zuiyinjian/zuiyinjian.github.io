@@ -2,7 +2,7 @@
 date: '2026-06-26T15:41:26+08:00'
 draft: false
 title: 'Linux Ubuntu 设置及删除SWAP虚拟内存详细教程'
-tags: ['Linux', 'SWAP', '虚拟内存', 'Ubuntu']
+tags: ['Linux', 'Ubuntu', '存储']
 categories: ['Linux']
 slug: setup-swap-ubuntu
 ---

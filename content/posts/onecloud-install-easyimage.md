@@ -3,7 +3,7 @@ date: '2026-06-26T15:41:26+08:00'
 draft: false
 title: '玩客云使用1panel安装easyimage'
 slug: onecloud-install-easyimage
-tags: ['玩客云', '1Panel', 'EasyImage', '图床']
+tags: ['玩客云', '建站']
 categories: ['玩客云']
 ---
 

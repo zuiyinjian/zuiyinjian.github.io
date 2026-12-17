@@ -3,7 +3,7 @@ date: '2026-06-26T15:41:26+08:00'
 draft: false
 title: 'FFmpeg + Nginx 实现 B 站推流直播'
 slug: nginx-ffmpeg-streaming
-tags: ["FFmpeg", "Nginx", "直播", "B站", "推流"]
+tags: ["FFmpeg", "Nginx"]
 categories: ["工具软件"]
 ---
 

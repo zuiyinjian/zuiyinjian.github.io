@@ -2,7 +2,7 @@
 date: '2026-06-26T15:41:26+08:00'
 draft: false
 title: 'Debian/Ubuntu 完全卸载删除 Docker'
-tags: ['Linux', 'Docker', '卸载', 'Debian']
+tags: ['Linux', 'Docker', 'Debian']
 categories: ['Linux']
 ---
 

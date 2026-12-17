@@ -3,7 +3,7 @@ date: '2026-06-26T15:41:26+08:00'
 draft: false
 title: '玩客云安装 Cloudflared 隧道（内网穿透）'
 slug: onecloud-cloudflared-tunnel
-tags: ['玩客云', 'Cloudflared', '隧道', '内网穿透']
+tags: ['玩客云', '网络']
 categories: ['玩客云']
 ---
 

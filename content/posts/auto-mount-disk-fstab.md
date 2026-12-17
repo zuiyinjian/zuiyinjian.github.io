@@ -2,7 +2,7 @@
 date: '2026-06-26T15:41:26+08:00'
 draft: false
 title: '自动挂载硬盘（/etc/fstab UUID）'
-tags: ['Linux', 'fstab', '自动挂载', '磁盘']
+tags: ['Linux', '存储']
 categories: ['Linux']
 ---
 

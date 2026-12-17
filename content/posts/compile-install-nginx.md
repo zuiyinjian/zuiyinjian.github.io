@@ -2,7 +2,7 @@
 date: '2026-06-26T15:41:26+08:00'
 draft: true
 title: 'Debian/Ubuntu 使用源码编译安装 Nginx'
-tags: ['Linux', 'Nginx', '源码编译', 'Debian']
+tags: ['Linux', 'Nginx', 'Debian']
 categories: ['Linux']
 ---
 

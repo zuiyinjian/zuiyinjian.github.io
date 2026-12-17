@@ -3,7 +3,7 @@ date: '2026-06-26T15:41:26+08:00'
 draft: false
 title: '安装qBittorrent-nox 并设置开机自启'
 slug: install-qbittorrent-nox
-tags: ["qBittorrent", "BT下载", "Linux", "开机自启"]
+tags: ["Linux", "网络"]
 categories: ["工具软件"]
 ---
 

@@ -3,7 +3,7 @@ date: '2026-06-26T15:41:26+08:00'
 draft: true
 title: '玩客云搭建WordPress环境（lnmp）教程'
 slug: onecloud-wordpress-lnmp
-tags: ['玩客云', 'WordPress', 'LNMP', 'OneCloud']
+tags: ['玩客云', '建站']
 categories: ['玩客云']
 ---
 

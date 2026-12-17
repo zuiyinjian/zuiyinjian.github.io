@@ -3,7 +3,7 @@ date: '2026-12-16T19:06:26+08:00'
 draft: false
 title: '从写文章到上线只要点一下：我的 Hugo 博客自动化发布流程'
 slug: hugo-auto-publish-workflow
-tags: ['Hugo', 'Gitea', 'rsync', 'nginx', '自动化部署']
+tags: ['Hugo', 'Gitea', '网络']
 categories: ['博客']
 ---
 

@@ -2,7 +2,7 @@
 date: '2026-06-26T15:41:26+08:00'
 draft: false
 title: '搭建Samba文件共享服务器'
-tags: ['Linux', 'Samba', '文件共享']
+tags: ['Linux', '共享']
 categories: ['Linux']
 slug: setup-samba-server
 ---

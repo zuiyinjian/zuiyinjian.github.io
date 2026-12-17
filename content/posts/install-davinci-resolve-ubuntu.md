@@ -2,7 +2,7 @@
 date: '2026-06-26T15:41:26+08:00'
 draft: false
 title: 'Ubuntu 安装 DaVinci Resolve（达芬奇）'
-tags: ['Linux', 'Ubuntu', '达芬奇', 'DaVinci Resolve', '视频编辑']
+tags: ['Linux', 'Ubuntu']
 categories: ['Linux']
 ---
 

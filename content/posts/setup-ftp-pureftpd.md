@@ -2,7 +2,7 @@
 date: '2026-06-26T15:41:26+08:00'
 draft: false
 title: 'FTP'
-tags: ['Linux', 'FTP', 'Pure-FTPd']
+tags: ['Linux', '共享']
 categories: ['Linux']
 slug: setup-ftp-pureftpd
 ---

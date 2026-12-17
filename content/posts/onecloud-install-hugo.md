@@ -3,7 +3,7 @@ date: '2026-06-26T15:41:26+08:00'
 draft: true
 title: '玩客云 安装 hugo 静态博客'
 slug: onecloud-install-hugo
-tags: ['玩客云', 'Hugo', '静态博客', 'OneCloud']
+tags: ['玩客云', 'Hugo']
 categories: ['玩客云']
 ---
 

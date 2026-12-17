@@ -3,7 +3,7 @@ date: '2026-06-26T15:41:26+08:00'
 draft: false
 title: '玩客云安装 CUPS 打印服务器'
 slug: onecloud-install-cups
-tags: ['玩客云', 'CUPS', '打印服务器']
+tags: ['玩客云', '共享']
 categories: ['玩客云']
 ---
 

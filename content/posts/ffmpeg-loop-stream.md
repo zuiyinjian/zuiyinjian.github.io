@@ -3,7 +3,7 @@ date: '2026-06-26T15:41:26+08:00'
 draft: false
 title: 'FFmpeg 循环推流脚本'
 slug: ffmpeg-loop-stream
-tags: ["FFmpeg", "直播", "推流", "Linux"]
+tags: ["FFmpeg", "Linux"]
 categories: ["工具软件"]
 ---
 
