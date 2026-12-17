@@ -7,7 +7,9 @@ tags: ['玩客云', 'Docker', 'Gitea', '数据迁移', 'OneCloud']
 categories: ['玩客云']
 ---
 
-## 一、环境信息
+玩客云自带的那点 eMMC 实在不够折腾，跑着跑着 Docker 就快把盘占满了😂 干脆买块外接硬盘，把 Docker 和 Gitea 的数据都搬过去。整个过程我边做边记，留个完整档，省得以后再迁移又从头摸索。
+
+## 一、先把环境交代清楚
 
 | 项目           | 详情              |
 | :------------- | :---------------- |
@@ -20,7 +22,7 @@ categories: ['玩客云']
 
 ------
 
-## 二、迁移前磁盘状态
+## 二、动手前先看磁盘长啥样
 
 ```bash
 root@onecloud:~# lsblk
@@ -41,15 +43,15 @@ root@onecloud:~# blkid /dev/sda1
 
 ------
 
-## 三、硬盘格式化与开机自动挂载
+## 三、新硬盘：分区、格式化、自动挂载
 
-### 3.1 重新分区（清除旧分区表）
+### 3.1 重新分区，旧分区表清掉
 
 ```bash
 sudo fdisk /dev/sda
 ```
 
-交互操作步骤：
+交互操作就照这个敲：
 
 | 输入    | 说明                     |
 | :------ | :----------------------- |
@@ -64,13 +66,13 @@ sudo fdisk /dev/sda
 sudo partprobe /dev/sda   # 刷新分区表
 ```
 
-### 3.2 格式化为 ext4
+### 3.2 格式化成 ext4
 
 ```bash
 sudo mkfs.ext4 /dev/sda1
 ```
 
-### 3.3 创建挂载目录并手动挂载
+### 3.3 建目录，手动挂一次
 
 ```bash
 sudo mkdir -p /media/<用户名>
@@ -78,7 +80,7 @@ sudo mount /dev/sda1 /media/<用户名>
 df -h /media/<用户名>   # 验证挂载
 ```
 
-### 3.4 获取 UUID 并设置开机自动挂载
+### 3.4 拿 UUID，写进 fstab 开机自动挂
 
 ```bash
 sudo blkid /dev/sda1
@@ -91,7 +93,7 @@ sudo blkid /dev/sda1
 sudo nano /etc/fstab
 ```
 
-添加以下内容到文件末尾：
+在文件末尾添加以下内容：
 
 ```
 UUID=<UUID>  /media/<用户名>  ext4  defaults,noatime  0  2
@@ -103,7 +105,7 @@ UUID=<UUID>  /media/<用户名>  ext4  defaults,noatime  0  2
 sudo mount -a   # 无报错则配置正确
 ```
 
-### 3.5 设置目录权限
+### 3.5 权限放开
 
 ```bash
 sudo chmod 777 /media/<用户名>
@@ -111,15 +113,15 @@ sudo chmod 777 /media/<用户名>
 
 ------
 
-## 四、Docker 数据迁移到外置硬盘
+## 四、Docker 数据搬过去
 
-### 4.1 创建新的 Docker 数据目录
+### 4.1 先建个新家
 
 ```bash
 sudo mkdir -p /media/<用户名>/docker_data
 ```
 
-### 4.2 停止 Docker 服务
+### 4.2 先把 Docker 停了
 
 ```bash
 sudo systemctl stop docker.socket
@@ -127,13 +129,13 @@ sudo systemctl stop docker
 sudo systemctl stop containerd
 ```
 
-### 4.3 迁移 Docker 数据
+### 4.3 用 rsync 搬数据
 
 ```bash
 sudo rsync -avP /var/lib/docker/ /media/<用户名>/docker_data/
 ```
 
-### 4.4 修改 Docker 配置
+### 4.4 告诉 Docker 新家在哪
 
 ```bash
 sudo nano /etc/docker/daemon.json
@@ -147,9 +149,9 @@ sudo nano /etc/docker/daemon.json
 }
 ```
 
-> 如果已有其他配置（如镜像加速器），在 `{}` 内追加 `"data-root": "/media/<用户名>/docker_data"`，注意用逗号分隔。
+> 我原来里面还有其他配置（比如镜像加速器），这种情况就在 `{}` 内追加 `"data-root": "/media/<用户名>/docker_data"`，记得用逗号分隔，别把原来的配置冲掉。
 
-### 4.5 启动 Docker 并验证
+### 4.5 启起来验一下
 
 ```bash
 sudo systemctl start docker
@@ -159,7 +161,7 @@ docker info | grep "Docker Root Dir"
 docker ps -a   # 检查所有容器状态
 ```
 
-### 4.6 清理旧数据（确认无误后执行）
+### 4.6 确认没问题再删旧的
 
 ```bash
 sudo rm -rf /var/lib/docker
@@ -167,9 +169,9 @@ sudo rm -rf /var/lib/docker
 
 ------
 
-## 五、Gitea 数据迁移到外置硬盘
+## 五、Gitea 也搬过去
 
-### 5.1 环境信息
+### 5.1 先记下几个关键路径
 
 | 项目       | 详情                                |
 | :--------- | :---------------------------------- |
@@ -177,32 +179,32 @@ sudo rm -rf /var/lib/docker
 | 原数据目录 | `/opt/1panel/apps/gitea/gitea/data` |
 | 新数据目录 | `/media/<用户名>/gitea_data`         |
 
-### 5.2 创建新目录
+### 5.2 建新目录
 
 ```bash
 sudo mkdir -p /media/<用户名>/gitea_data
 ```
 
-### 5.3 停止 Gitea 容器
+### 5.3 停容器
 
 ```bash
 docker stop 1Panel-gitea-7cy3
 ```
 
-### 5.4 迁移数据
+### 5.4 还是 rsync
 
 ```bash
 sudo rsync -avP /opt/1panel/apps/gitea/gitea/data/ /media/<用户名>/gitea_data/
 ```
 
-### 5.5 备份旧目录并创建软链接
+### 5.5 旧目录改名备份，再做个软链接
 
 ```bash
 sudo mv /opt/1panel/apps/gitea/gitea/data /opt/1panel/apps/gitea/gitea/data.bak
 sudo ln -s /media/<用户名>/gitea_data /opt/1panel/apps/gitea/gitea/data
 ```
 
-### 5.6 启动容器并验证
+### 5.6 启动并验证
 
 ```bash
 docker start 1Panel-gitea-7cy3
@@ -222,7 +224,7 @@ ls -l /opt/1panel/apps/gitea/gitea/data
 http://<内网IP>:3000
 ```
 
-### 5.7 清理旧数据（确认无误后执行）
+### 5.7 确认无误后清理
 
 ```bash
 sudo rm -rf /opt/1panel/apps/gitea/gitea/data.bak
@@ -230,7 +232,7 @@ sudo rm -rf /opt/1panel/apps/gitea/gitea/data.bak
 
 ------
 
-## 六、最终验证清单
+## 六、最后过一遍验证清单
 
 | 检查项           | 验证命令                                  | 预期结果                         |
 | :--------------- | :---------------------------------------- | :------------------------------- |
@@ -243,7 +245,7 @@ sudo rm -rf /opt/1panel/apps/gitea/gitea/data.bak
 
 ------
 
-## 七、应急回滚方案
+## 七、万一翻车怎么退回来
 
 ### 7.1 Docker 回滚
 
@@ -280,7 +282,7 @@ docker start 1Panel-gitea-7cy3
 
 ------
 
-## 八、操作记录摘要
+## 八、操作流水账
 
 | 时间       | 操作                                           | 状态 |
 | :--------- | :--------------------------------------------- | :--- |
@@ -292,13 +294,13 @@ docker start 1Panel-gitea-7cy3
 
 ------
 
-## 九、注意事项
+## 九、几条注意事项
 
-1. **数据安全**：迁移前已确认外置硬盘数据为空（原为 APFS 格式，已格式化）。
-2. **软链接方案**：采用软链接而非修改 Compose 文件，便于 1Panel 面板管理。
-3. **ext4 格式**：Linux 原生格式，性能优于 NTFS/FAT32。
-4. **`noatime` 挂载参数**：减少硬盘读写次数，延长 USB 硬盘寿命。
+1. **数据安全**：迁移前我确认过外置硬盘是空的（原来是 APFS 格式，已经格掉了）。
+2. **软链接方案**：我选了软链接而不是改 Compose 文件，主要是方便 1Panel 面板接着管。
+3. **ext4 格式**：Linux 原生格式，性能比 NTFS/FAT32 好。
+4. **`noatime` 挂载参数**：减少硬盘读写次数，USB 硬盘寿命也能长点。
 
 ------
 
-> 本文档供日后查阅和问题排查使用，如有新增迁移应用可参照 Gitea 流程操作。
+> 这份记录主要是留着自己以后查阅、排查问题用的。以后再往外接盘上迁别的应用，照着 Gitea 这套流程来就行，套路都一样。

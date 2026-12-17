@@ -7,11 +7,13 @@ categories: ['Linux']
 slug: setup-swap-ubuntu
 ---
 
-## Linux Ubuntu 设置及删除SWAP虚拟内存详细教程
+有台 Ubuntu 小机器内存就 1G 左右，跑着跑着就吃紧，动不动卡一下。没辙，只能给它加个 SWAP 顶一顶。下面这套流程是我自己一步步摸出来的——先加、再确认、最后不想用了怎么干净删掉，全记在这儿了。
 
-### 设置SWAP
+## 给 Ubuntu 加 SWAP，再顺手删掉
 
-使用 **free -m** 命令查看当前系统 **Swap** 设置情况；
+### 先把 SWAP 加上
+
+我习惯先敲一下 `free -m`，看看当前 Swap 到底是个什么状态：
 
 ```bash
  root@SunPma ~ # free -m      // 查看当前Swap设置情况（可以看到当前系统并没有虚拟内存）
@@ -42,7 +44,7 @@ slug: setup-swap-ubuntu
  Swap:          2047           0        2047
 ```
 
-**注意：设置完成后的虚拟内存会在重新启动后失效；** 如果需要永久生效，可以修改 /etc/fstab 文件，在最后添加如下代码：
+注意：这样设置完的虚拟内存**重启之后就没了**。想让它永久生效，得改 `/etc/fstab`，在最后面添上这么一行：
 
 ```bash
  // 编辑`/etc/fstab`文件
@@ -52,9 +54,9 @@ slug: setup-swap-ubuntu
  /swap/swapfile swap swap defaults 0 0
 ```
 
-### 删除SWAP
+### 不想要了怎么删
 
-使用 **free -m** 命令查看系统 **Swap** 设置情况；
+删之前我还是先 `free -m` 看一眼现在挂了多少，心里有数再动手：
 
 ```bash
  root@SunPma ~ # free -m             // 查看当前Swap设置情况（当前系统设置有1162MB的虚拟内存）
@@ -72,3 +74,5 @@ slug: setup-swap-ubuntu
  
  root@SunPma ~ # vi /etc/fstab       // 删除开机启动项目
 ```
+
+踩坑心得：`/swap/swapfile` 这个路径得和 `fstab` 里写的一致，删的时候也一样——先 `swapoff` 再删文件，顺序反了容易出乱子。2G 的 SWAP 对 1G 内存的小机器来说差不多够用了，别贪多占着磁盘😂

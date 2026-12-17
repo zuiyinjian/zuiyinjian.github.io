@@ -6,11 +6,11 @@ tags: ['Linux', 'Ubuntu', '达芬奇', 'DaVinci Resolve', '视频编辑']
 categories: ['Linux']
 ---
 
-## 安装显卡驱动
+想在 Ubuntu 上剪片，达芬奇基本绕不开。我这张卡是 4060，装的时候被那一堆 AppImage 依赖折腾得够呛，干脆把跑通的步骤记下来，下次重装直接照抄😂
 
-Ubuntu 24.04 对 `NVIDIA` 有相关支持，可以从 `软件和更新` - `附加驱动` 中安装
+## 先把显卡驱动收拾利索
 
-显卡是 4060
+Ubuntu 24.04 对 `NVIDIA` 是有现成支持的，我直接从 `软件和更新` - `附加驱动` 里装就行，比命令行省心。
 
 ```bash
 ubuntu-drivers devices
@@ -18,7 +18,7 @@ ubuntu-drivers devices
 nvidia-smi
 ```
 
-安装 CUDA
+CUDA 也得跟上，顺手装了：
 
 ```bash
 sudo apt-get install nvidia-cuda-toolkit
@@ -26,7 +26,7 @@ sudo apt-get install nvidia-cuda-toolkit
 nvcc -V
 ```
 
-## 正式安装达芬奇
+## 正式开装达芬奇
 
 ```bash
 # 解压
@@ -49,7 +49,9 @@ sudo ./AppRun -i
 # 两个确认 y y
 ```
 
-### 新建一个文件
+### 顺手新建一个脚本文件
+
+解包完还得补一堆软链接，我习惯写个小脚本一次搞定：
 
 ```bash
 # 随便起个名字
@@ -83,33 +85,31 @@ done
 保存
 ```
 
-运行一下
+存好运行一下就完事。
 
 ######################################################################################
 
-以下不是必须的
+下面这块不是必须的，跳过也不影响达芬奇正常用。
 
-## Nvidia 的设置
+## Nvidia 这边再补几刀（可选）
 
-在我们的例子中，我们用一张 Nvidia 显卡来加速，因为所用的是支持 GPU 加速的 Studio 版本，相当引人注目，因此需要安装专有的 Nvidia 驱动程序和 CUDA 库。
+我用的是一张 Nvidia 显卡来加速，而且装的是支持 GPU 加速的 Studio 版本，效果确实醒目，所以专有 Nvidia 驱动和 CUDA 库都得装上，不然等于白瞎这张卡。
 
-首先安装 Nvidia 驱动程序
+先把 Nvidia 驱动装上：
 
 ```shell
 sudo apt update
 sudo apt instal nvidia-driver-550
 ```
 
-最好在这之后重启，并通过执行命令检查一切是否正常
+装完最好重启一下，再用 `nvidia-smi` 确认一切正常。
 
-英伟达-SMI
-
-接下来使用以下命令在您的发行版上安装 Nvidia CUDA Toolkit 依赖项
+然后用下面的命令把 CUDA Toolkit 依赖装上：
 
 ```shell
 sudo apt install nvidia-cuda-toolkit
 ```
 
-如果您使用 AMD 或 Intel 显卡，请查找有关如何在 Intel 中管理 mRoc 加速或类似的信息。
+要是你手里是 AMD 或 Intel 显卡，那就得另找路子了，比如 Intel 那边怎么弄 ROCm 加速之类的。
 
-有了这些，我们应该已经具备所需的环境了。
+到这儿环境就算齐活了。说实话最坑的就是 `AppRun` 自带那几个老库，版本对不上根本起不来——上面那行 `sed` 就是专门把它们排除掉的，千万别手滑删了😂

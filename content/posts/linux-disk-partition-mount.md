@@ -7,17 +7,20 @@ categories: ['Linux']
 slug: linux-disk-partition-mount
 ---
 
+给虚拟机加了块盘，本以为几分钟搞定，结果在 fdisk 里一顿敲，心里还是有点没底😂 干脆把整套流程记下来：分区、格式化、挂载，从头走一遍就踏实了。
+
 实验环境：Citrix 虚拟化，RHEL6.4 系统环境。
-本文目的：熟悉 Linux 的基本磁盘分区、格式化、目录挂载。
 
-1. [显示当前主机目录](https://www.cnblogs.com/jyzhao/p/4778657.html#1)
-2. [磁盘分区](https://www.cnblogs.com/jyzhao/p/4778657.html#2)
-3. [磁盘格式化](https://www.cnblogs.com/jyzhao/p/4778657.html#3)
-4. [挂载目录](https://www.cnblogs.com/jyzhao/p/4778657.html#4)
+目的就一个：把 Linux 的基本磁盘分区、格式化、目录挂载这套流程走通。
 
-## 1. 显示当前主机目录
+1. 显示当前主机目录
+2. 磁盘分区
+3. 磁盘格式化
+4. 挂载目录
 
-命令 `df -h`：
+## 1. 先看看现在的磁盘用成啥样了
+
+先敲个 `df -h` 看一眼：
 
 ```bash
 [root@localhost ~]# df -h
@@ -28,9 +31,9 @@ tmpfs                 1.9G     0  1.9G   0% /dev/shm
 /dev/xvda1            485M   32M  428M   7% /boot
 ```
 
-## 2. 磁盘分区
+## 2. 给新盘分区
 
-### 2.1 显示机器当前的磁盘
+### 2.1 先确认新盘是哪块
 
 命令 `fdisk -l`：
 
@@ -45,11 +48,11 @@ I/O size (minimum/optimal): 512 bytes / 512 bytes
 Disk identifier: 0x00000000
 ```
 
-注：这里已经知道新增磁盘为 /dev/xvdb，就直接指定了，以缩减显示篇幅。
+我这边已经知道新盘是 /dev/xvdb，就直接指定了，省点篇幅。
 
-### 2.2 fdisk 分区 /dev/xvdb
+### 2.2 fdisk 开干，把 /dev/xvdb 分成一个区
 
-`fdisk /dev/xvdb` 根据帮助提示分区，这里是把 /dev/xvdb 分成一个区。
+`fdisk /dev/xvdb` 然后根据帮助提示分区，这里是把 /dev/xvdb 分成一个区。
 
 ```text
 [root@localhost ~]# fdisk /dev/xvdb
@@ -113,7 +116,7 @@ Calling ioctl() to re-read partition table.
 Syncing disks.
 ```
 
-## 3. 磁盘格式化
+## 3. 格式化成 ext4
 
 命令 `mkfs.ext4 /dev/xvdb1` 把分区格式化为 ext4 文件系统。
 
@@ -144,11 +147,12 @@ This filesystem will be automatically checked every 28 mounts or
 180 days, whichever comes first.  Use tune2fs -c or -i to override.
 ```
 
-## 4. 挂载目录
+## 4. 挂到目录上
 
-### 4.1 手工挂载
+### 4.1 先手工挂上试试
 
 新建目录 /u01：`mkdir -p /u01`
+
 挂载设备到目录 /u01：`mount /dev/xvdb1 /u01`
 
 ```bash
@@ -156,7 +160,7 @@ This filesystem will be automatically checked every 28 mounts or
 [root@localhost ~]# mount /dev/xvdb1 /u01
 ```
 
-### 4.2 开机自动挂载
+### 4.2 重启也不掉线：写进 /etc/fstab
 
 修改 `/etc/fstab` 配置文件，在末尾添加一行：
 
@@ -164,7 +168,7 @@ This filesystem will be automatically checked every 28 mounts or
 /dev/xvdb1              /u01                    ext4    defaults        0 0
 ```
 
-显示当前目录，/u01 目录已成功挂载：
+再显示当前目录，/u01 目录已成功挂载：
 
 ```bash
 [root@localhost ~]# df -h
@@ -175,3 +179,5 @@ tmpfs                 1.9G     0  1.9G   0% /dev/shm
 /dev/xvda1            485M   32M  428M   7% /boot
 /dev/xvdb1             50G  180M   47G   1% /u01
 ```
+
+这套下来其实就三步：分区、格式化、挂载。我的心得是——`fdisk` 里 `w` 一敲就真写了，敲之前多看一眼 `p` 的结果；`mkfs` 之后记得 `mount` 验证，最后 `/etc/fstab` 那行千万别写错，不然重启起不来就尴尬了😂

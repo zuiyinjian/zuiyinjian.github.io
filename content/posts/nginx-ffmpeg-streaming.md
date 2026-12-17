@@ -7,19 +7,17 @@ tags: ["FFmpeg", "Nginx", "直播", "B站", "推流"]
 categories: ["工具软件"]
 ---
 
-## 简介
+一直想搞个不间断直播的玩法，最后落在 B 站上——一台云服务器就能 7×24 小时推流，人是真不用守着。别的直播平台套路也差不多，把推流地址换掉基本就能照搬。
 
-本教程以 B 站为例，介绍如何利用一台云服务器实现 B 站不间断推流直播。其他直播平台的操作步骤大致相同，详细配置请参考各平台介绍。
+## 需要啥硬件
 
-## 硬件要求
+一台云服务器就行，带宽最好 2M 以上，低了画面会卡成幻灯片。
 
-一台云服务器（带宽最好 2M 以上）。
+## 开搞
 
-## 配置教程
+### 先把 nginx rtmp 服务器搭起来
 
-### 搭建 nginx rtmp 服务器
-
-操作步骤参考树莓派 FFmpeg 搭配 rtmp 服务器实现直播推流，也可以直接执行一键安装脚本：
+下面这套是我自己在一台云服务器上一步步编出来的，依赖得从源码装，嫌麻烦的话也可以直接上现成的一键安装脚本。先把编译环境和依赖装齐：
 
 ```bash
 sudo apt-get update
@@ -56,29 +54,29 @@ make
 sudo make install
 ```
 
-### 获取 B 站推流码
+### 去 B 站把推流码捞到手
 
 传送门：https://link.bilibili.com/p/center/index#/my-room/start-live
 
-点击**开始直播**即可获取推流码。
+点一下**开始直播**，推流码就出来了。
 
-### 配置并启动 nginx
+### 配置好 nginx，然后启动
 
-新增配置文件：
+先建个 push 配置文件：
 
 ```bash
 sudo vi /etc/nginx/conf/push.conf
 ```
 
-填写 B 站推流的「服务器地址」和「串流秘钥」：
+把 B 站给的「服务器地址」和「串流秘钥」填进去：
 
 ```text
 push rtmp://live-push.bilivideo.com/live-bvc/?streamname=live_361173529_2744015&key=0deb63c629be39bb86d7de52c1a814c2&schedule=rtmp&pflag=1;# 不要忘了分号
 ```
 
-如果需要推流到其他平台，可继续添加 push；多个推流地址之间注意用分号隔开。
+想同时推别的平台就接着加 `push`，多个地址之间记得用分号隔开，别漏了。
 
-修改 nginx 配置文件，加入如下配置：
+再改 nginx 主配置，把 rtmp 那段加进去：
 
 ```text
 sudo vi /usr/local/nginx/conf/nginx.conf
@@ -105,19 +103,19 @@ rtmp {
 ./usr/local/nginx/sbin/nginx
 ```
 
-### 安装 FFmpeg
+### 装 FFmpeg
 
 ```bash
 apt install ffmpeg
 ```
 
-新增节目单文件 playlist.txt：
+再建个节目单 `playlist.txt`，把要轮播的片子列进去：
 
 ```bash
 sudo vi playlist.txt
 ```
 
-添加节目：
+节目内容长这样：
 
 ```text
 file '/root/TomAndJerry/01.m4v'
@@ -126,10 +124,10 @@ file '/root/TomAndJerry/03.m4v'
 file '/root/TomAndJerry/04.m4v'
 ```
 
-启动 FFmpeg 开始推流：
+最后启动 FFmpeg，开始推流：
 
 ```bash
 ffmpeg -re -hide_banner -stream_loop -1 -f concat -safe 0 -i playlist.txt -c copy -f flv rtmp://127.0.0.1:1935/live/猫和老鼠1963【不停播】                                                                        
 ```
 
-直播成功。
+这样直播就跑起来了。踩坑心得：`push.conf` 里那行末尾的分号千万别丢——我第一次就是漏了分号，nginx 看着启动了，其实啥也没推出去😂

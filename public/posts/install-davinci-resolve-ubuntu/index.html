@@ -15,18 +15,18 @@
     
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Ubuntu 安装 DaVinci Resolve（达芬奇）">
-	<meta name="twitter:description" content="安装显卡驱动 Ubuntu 24.04 对 NVIDIA 有相关支持，可以从 软件和更新 - 附加驱动 中安装
-显卡是 4060
-ubuntu-drivers devices nvidia-smi 安装 CUDA
-sudo apt-get install nvidia-cuda-toolkit # 检查是否安装成功 nvcc -V 正式安装达芬奇 # 解压 unzip DaVinci_Resolve_Studio_18.6.6_Linux.zip # 安装依赖项 sudo apt update sudo apt install -y libfuse2 ./DaVinci_Resolve_18.6.6_Linux.run --appimage-extract cd squashfs-root # 排除掉这几个依赖 sed -i &#39;/libapr1/d; /libaprutil1/d; /libasound2/d; /libglib2.0-0/d&#39; ./AppRun # 安装这几个依赖 sudo apt update sudo apt install -y libapr1 libaprutil1 libasound2t64 libglib2.0-0 libxcb-cursor0 # 安装达芬奇 sudo ./AppRun -i # 两个确认 y y 新建一个文件 # 随便起个名字 vim dafenq.sh #!/bin/bash # Array con los nombres de las bibliotecas libraries=( &#34;libglib-2.0.so.0&#34; &#34;libgobject-2.0.so.0&#34; &#34;libgstreamer-1.0.so.0&#34; &#34;libgstsdp-1.0.so.0&#34; &#34;libgstwebrtc-1.0.so.0&#34; &#34;libgio-2.0.so.0&#34; &#34;libgmodule-2.0.so.0&#34; &#34;libgstrtp-1.0.so.0&#34; &#34;libgstpbutils-1.0.so.0&#34; &#34;libgstbase-1.0.so.0&#34; &#34;libgstvideo-1.0.so.0&#34; &#34;libgstaudio-1.0.so.0&#34; &#34;libgsttag-1.0.so.0&#34; &#34;liborc-0.4.so.0&#34; ) # Loop para crear los enlaces simbólicos for lib in &#34;${libraries[@]}&#34;; do ln -sf &#34;/usr/lib/x86_64-linux-gnu/$lib&#34; /opt/resolve/libs/ done 保存 运行一下">
+	<meta name="twitter:description" content="想在 Ubuntu 上剪片，达芬奇基本绕不开。我这张卡是 4060，装的时候被那一堆 AppImage 依赖折腾得够呛，干脆把跑通的步骤记下来，下次重装直接照抄😂
+先把显卡驱动收拾利索 Ubuntu 24.04 对 NVIDIA 是有现成支持的，我直接从 软件和更新 - 附加驱动 里装就行，比命令行省心。
+ubuntu-drivers devices nvidia-smi CUDA 也得跟上，顺手装了：
+sudo apt-get install nvidia-cuda-toolkit # 检查是否安装成功 nvcc -V 正式开装达芬奇 # 解压 unzip DaVinci_Resolve_Studio_18.6.6_Linux.zip # 安装依赖项 sudo apt update sudo apt install -y libfuse2 ./DaVinci_Resolve_18.6.6_Linux.run --appimage-extract cd squashfs-root # 排除掉这几个依赖 sed -i &#39;/libapr1/d; /libaprutil1/d; /libasound2/d; /libglib2.0-0/d&#39; ./AppRun # 安装这几个依赖 sudo apt update sudo apt install -y libapr1 libaprutil1 libasound2t64 libglib2.0-0 libxcb-cursor0 # 安装达芬奇 sudo ./AppRun -i # 两个确认 y y 顺手新建一个脚本文件 解包完还得补一堆软链接，我习惯写个小脚本一次搞定：">
 
     <meta property="og:url" content="https://blog.sydrz.com/posts/install-davinci-resolve-ubuntu/">
 	<meta property="og:site_name" content="我的 Hugo 博客">
 	<meta property="og:title" content="Ubuntu 安装 DaVinci Resolve（达芬奇）">
-	<meta property="og:description" content="安装显卡驱动 Ubuntu 24.04 对 NVIDIA 有相关支持，可以从 软件和更新 - 附加驱动 中安装
-显卡是 4060
-ubuntu-drivers devices nvidia-smi 安装 CUDA
-sudo apt-get install nvidia-cuda-toolkit # 检查是否安装成功 nvcc -V 正式安装达芬奇 # 解压 unzip DaVinci_Resolve_Studio_18.6.6_Linux.zip # 安装依赖项 sudo apt update sudo apt install -y libfuse2 ./DaVinci_Resolve_18.6.6_Linux.run --appimage-extract cd squashfs-root # 排除掉这几个依赖 sed -i &#39;/libapr1/d; /libaprutil1/d; /libasound2/d; /libglib2.0-0/d&#39; ./AppRun # 安装这几个依赖 sudo apt update sudo apt install -y libapr1 libaprutil1 libasound2t64 libglib2.0-0 libxcb-cursor0 # 安装达芬奇 sudo ./AppRun -i # 两个确认 y y 新建一个文件 # 随便起个名字 vim dafenq.sh #!/bin/bash # Array con los nombres de las bibliotecas libraries=( &#34;libglib-2.0.so.0&#34; &#34;libgobject-2.0.so.0&#34; &#34;libgstreamer-1.0.so.0&#34; &#34;libgstsdp-1.0.so.0&#34; &#34;libgstwebrtc-1.0.so.0&#34; &#34;libgio-2.0.so.0&#34; &#34;libgmodule-2.0.so.0&#34; &#34;libgstrtp-1.0.so.0&#34; &#34;libgstpbutils-1.0.so.0&#34; &#34;libgstbase-1.0.so.0&#34; &#34;libgstvideo-1.0.so.0&#34; &#34;libgstaudio-1.0.so.0&#34; &#34;libgsttag-1.0.so.0&#34; &#34;liborc-0.4.so.0&#34; ) # Loop para crear los enlaces simbólicos for lib in &#34;${libraries[@]}&#34;; do ln -sf &#34;/usr/lib/x86_64-linux-gnu/$lib&#34; /opt/resolve/libs/ done 保存 运行一下">
+	<meta property="og:description" content="想在 Ubuntu 上剪片，达芬奇基本绕不开。我这张卡是 4060，装的时候被那一堆 AppImage 依赖折腾得够呛，干脆把跑通的步骤记下来，下次重装直接照抄😂
+先把显卡驱动收拾利索 Ubuntu 24.04 对 NVIDIA 是有现成支持的，我直接从 软件和更新 - 附加驱动 里装就行，比命令行省心。
+ubuntu-drivers devices nvidia-smi CUDA 也得跟上，顺手装了：
+sudo apt-get install nvidia-cuda-toolkit # 检查是否安装成功 nvcc -V 正式开装达芬奇 # 解压 unzip DaVinci_Resolve_Studio_18.6.6_Linux.zip # 安装依赖项 sudo apt update sudo apt install -y libfuse2 ./DaVinci_Resolve_18.6.6_Linux.run --appimage-extract cd squashfs-root # 排除掉这几个依赖 sed -i &#39;/libapr1/d; /libaprutil1/d; /libasound2/d; /libglib2.0-0/d&#39; ./AppRun # 安装这几个依赖 sudo apt update sudo apt install -y libapr1 libaprutil1 libasound2t64 libglib2.0-0 libxcb-cursor0 # 安装达芬奇 sudo ./AppRun -i # 两个确认 y y 顺手新建一个脚本文件 解包完还得补一堆软链接，我习惯写个小脚本一次搞定：">
 	<meta property="og:locale" content="zh_cn">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
@@ -146,17 +146,17 @@ sudo apt-get install nvidia-cuda-toolkit # 检查是否安装成功 nvcc -V 正�
       </div>
     </header>
     <div class="post-content">
-      <h2 id="安装显卡驱动">安装显卡驱动</h2>
-<p>Ubuntu 24.04 对 <code>NVIDIA</code> 有相关支持，可以从 <code>软件和更新</code> - <code>附加驱动</code> 中安装</p>
-<p>显卡是 4060</p>
+      <p>想在 Ubuntu 上剪片，达芬奇基本绕不开。我这张卡是 4060，装的时候被那一堆 AppImage 依赖折腾得够呛，干脆把跑通的步骤记下来，下次重装直接照抄😂</p>
+<h2 id="先把显卡驱动收拾利索">先把显卡驱动收拾利索</h2>
+<p>Ubuntu 24.04 对 <code>NVIDIA</code> 是有现成支持的，我直接从 <code>软件和更新</code> - <code>附加驱动</code> 里装就行，比命令行省心。</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ubuntu-drivers devices
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>nvidia-smi
-</span></span></code></pre></div><p>安装 CUDA</p>
+</span></span></code></pre></div><p>CUDA 也得跟上，顺手装了：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo apt-get install nvidia-cuda-toolkit
 </span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 检查是否安装成功</span>
 </span></span><span style="display:flex;"><span>nvcc -V
-</span></span></code></pre></div><h2 id="正式安装达芬奇">正式安装达芬奇</h2>
+</span></span></code></pre></div><h2 id="正式开装达芬奇">正式开装达芬奇</h2>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 解压</span>
 </span></span><span style="display:flex;"><span>unzip DaVinci_Resolve_Studio_18.6.6_Linux.zip
 </span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 安装依赖项</span>
@@ -175,7 +175,8 @@ sudo apt-get install nvidia-cuda-toolkit # 检查是否安装成功 nvcc -V 正�
 </span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 安装达芬奇</span>
 </span></span><span style="display:flex;"><span>sudo ./AppRun -i 
 </span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 两个确认 y y</span>
-</span></span></code></pre></div><h3 id="新建一个文件">新建一个文件</h3>
+</span></span></code></pre></div><h3 id="顺手新建一个脚本文件">顺手新建一个脚本文件</h3>
+<p>解包完还得补一堆软链接，我习惯写个小脚本一次搞定：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 随便起个名字</span>
 </span></span><span style="display:flex;"><span>vim  dafenq.sh
 </span></span><span style="display:flex;"><span>
@@ -205,20 +206,19 @@ sudo apt-get install nvidia-cuda-toolkit # 检查是否安装成功 nvcc -V 正�
 </span></span><span style="display:flex;"><span><span style="color:#ff7b72">done</span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>保存
-</span></span></code></pre></div><p>运行一下</p>
+</span></span></code></pre></div><p>存好运行一下就完事。</p>
 <p>######################################################################################</p>
-<p>以下不是必须的</p>
-<h2 id="nvidia-的设置">Nvidia 的设置</h2>
-<p>在我们的例子中，我们用一张 Nvidia 显卡来加速，因为所用的是支持 GPU 加速的 Studio 版本，相当引人注目，因此需要安装专有的 Nvidia 驱动程序和 CUDA 库。</p>
-<p>首先安装 Nvidia 驱动程序</p>
+<p>下面这块不是必须的，跳过也不影响达芬奇正常用。</p>
+<h2 id="nvidia-这边再补几刀可选">Nvidia 这边再补几刀（可选）</h2>
+<p>我用的是一张 Nvidia 显卡来加速，而且装的是支持 GPU 加速的 Studio 版本，效果确实醒目，所以专有 Nvidia 驱动和 CUDA 库都得装上，不然等于白瞎这张卡。</p>
+<p>先把 Nvidia 驱动装上：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span>sudo apt update
 </span></span><span style="display:flex;"><span>sudo apt instal nvidia-driver-550
-</span></span></code></pre></div><p>最好在这之后重启，并通过执行命令检查一切是否正常</p>
-<p>英伟达-SMI</p>
-<p>接下来使用以下命令在您的发行版上安装 Nvidia CUDA Toolkit 依赖项</p>
+</span></span></code></pre></div><p>装完最好重启一下，再用 <code>nvidia-smi</code> 确认一切正常。</p>
+<p>然后用下面的命令把 CUDA Toolkit 依赖装上：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span>sudo apt install nvidia-cuda-toolkit
-</span></span></code></pre></div><p>如果您使用 AMD 或 Intel 显卡，请查找有关如何在 Intel 中管理 mRoc 加速或类似的信息。</p>
-<p>有了这些，我们应该已经具备所需的环境了。</p>
+</span></span></code></pre></div><p>要是你手里是 AMD 或 Intel 显卡，那就得另找路子了，比如 Intel 那边怎么弄 ROCm 加速之类的。</p>
+<p>到这儿环境就算齐活了。说实话最坑的就是 <code>AppRun</code> 自带那几个老库，版本对不上根本起不来——上面那行 <code>sed</code> 就是专门把它们排除掉的，千万别手滑删了😂</p>
 
     </div>
     <div class="post-footer">

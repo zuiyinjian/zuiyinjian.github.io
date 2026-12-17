@@ -15,26 +15,30 @@
     
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="玩客云使用1panel安装easyimage">
-	<meta name="twitter:description" content="开头说两句 生命在于折腾，作为一个会修电脑的程序员，前段时间在 PDD 收了两个玩客云，一个连着打印机，另一个也不能让它闲着，于是就有了这个实验笔记，留作以后查找使用。
-为什么要装 1panel？
-因为我不会装宝塔… 看到 1panel 还有专门为 armv7 做的文档 不想一个一个编译 PHP 环境 我是个懒人，所以索性不折腾，直接上 为什么要装 easyimage？
-想用图库 不想花钱 瞎折腾 安装 安装1panel # 这个是debian的 直接认到armv7 真好 curl -sSL https://resource.fit2cloud.com/1panel/package/quick_start.sh -o quick_start.sh &amp;&amp; bash quick_start.sh 安装easyimage 直接去easyimage官方下载安装包 上传到网站根目录，解压 结束 遇到的问题 easyimage 没有什么大问题，就是广场缩略图不显示，一番百度&#43;Google
-可惜我对 docker 不是太懂
-只好从 php 方向下手了，一阵 var_dump();die();
-找到是 glob() 这个函数的问题，那么问题又来了，我还是不懂，就下面的主要部分看懂了，于是乎就随便给了别的 flags，结束完工！！！
-[video] # 共享文件夹备注 comment = blog file folder # 文件夹的真实路径 path = /&lt;挂载点&gt;/video # 新建文件的权限 create mask = 0744 # 文件夹的权限 directory mask = 0744 # 有效的访问用户 valid users = &lt;用户名&gt; # 局域网内是否可见 browseable = yes # 是否可写 writable = yes # 是否只读 read only = no # 是否公开（指是否可以无账号访问） public = no # 是否访客开放（指是否可以无账号访问） guest ok = no">
+	<meta name="twitter:description" content="PDD 上淘了两个玩客云，一个接了打印机在干活，剩一个总不能让它吃灰吧？寻思着给它找点事做——搭个自己的图床得了。下面就是这通折腾的记录，先留个档，下次再弄就不用从头翻。
+为啥会折腾上这俩玩意儿 先说 1panel，理由其实挺朴素的：
+因为我不会装宝塔… 看到 1panel 还有专门为 armv7 做的文档 不想一个一个编译 PHP 环境 我是个懒人，所以索性不折腾，直接上 至于 easyimage，那就更简单了：
+想用图库 不想花钱 瞎折腾 开始装 先把 1panel 装上 一行命令搞定，debian 包直接认到 armv7，这点真挺爽：
+# 这个是debian的 直接认到armv7 真好 curl -sSL https://resource.fit2cloud.com/1panel/package/quick_start.sh -o quick_start.sh &amp;&amp; bash quick_start.sh 再装 easyimage 直接去easyimage官方下载安装包 上传到网站根目录，解压 结束 就这么几步，没啥可展开的。
+中间踩的坑 坑在 easyimage 上 大毛病没有，就一个：广场里的缩略图死活不显示。一番百度 &#43; Google 翻下来……
+可惜我对 docker 不太懂，人家说的容器那套我是真没看明白。
+只好从 php 方向硬啃，一阵 var_dump();die(); 伺候。
+最后定位到是 glob() 这个函数的问题。得，结论有了，但原理我还是没整明白——好在下面这段主要配置我看懂了，于是随手给它换了个别的 flags，收工，能跑了😂：
+[video] # 共享文件夹备注 comment = blog file folder # 文件夹的真实路径 path = /&lt;挂载点&gt;/video # 新建文件的权限 create mask = 0744 # 文件夹的权限 directory mask = 0744 # 有效的访问用户 valid users = &lt;用户名&gt; # 局域网内是否可见 browseable = yes # 是否可写 writable = yes # 是否只读 read only = no # 是否公开（指是否可以无账号访问） public = no # 是否访客开放（指是否可以无账号访问） guest ok = no 踩坑心得：玩客云是 armv7 架构，找包的时候认准 armv7/armhf 的别下错，不然折腾半天都白搭。这种小机器折腾归折腾，真跑起来那一刻还是挺有成就感的。">
 
     <meta property="og:url" content="https://blog.sydrz.com/posts/onecloud-install-easyimage/">
 	<meta property="og:site_name" content="我的 Hugo 博客">
 	<meta property="og:title" content="玩客云使用1panel安装easyimage">
-	<meta property="og:description" content="开头说两句 生命在于折腾，作为一个会修电脑的程序员，前段时间在 PDD 收了两个玩客云，一个连着打印机，另一个也不能让它闲着，于是就有了这个实验笔记，留作以后查找使用。
-为什么要装 1panel？
-因为我不会装宝塔… 看到 1panel 还有专门为 armv7 做的文档 不想一个一个编译 PHP 环境 我是个懒人，所以索性不折腾，直接上 为什么要装 easyimage？
-想用图库 不想花钱 瞎折腾 安装 安装1panel # 这个是debian的 直接认到armv7 真好 curl -sSL https://resource.fit2cloud.com/1panel/package/quick_start.sh -o quick_start.sh &amp;&amp; bash quick_start.sh 安装easyimage 直接去easyimage官方下载安装包 上传到网站根目录，解压 结束 遇到的问题 easyimage 没有什么大问题，就是广场缩略图不显示，一番百度&#43;Google
-可惜我对 docker 不是太懂
-只好从 php 方向下手了，一阵 var_dump();die();
-找到是 glob() 这个函数的问题，那么问题又来了，我还是不懂，就下面的主要部分看懂了，于是乎就随便给了别的 flags，结束完工！！！
-[video] # 共享文件夹备注 comment = blog file folder # 文件夹的真实路径 path = /&lt;挂载点&gt;/video # 新建文件的权限 create mask = 0744 # 文件夹的权限 directory mask = 0744 # 有效的访问用户 valid users = &lt;用户名&gt; # 局域网内是否可见 browseable = yes # 是否可写 writable = yes # 是否只读 read only = no # 是否公开（指是否可以无账号访问） public = no # 是否访客开放（指是否可以无账号访问） guest ok = no">
+	<meta property="og:description" content="PDD 上淘了两个玩客云，一个接了打印机在干活，剩一个总不能让它吃灰吧？寻思着给它找点事做——搭个自己的图床得了。下面就是这通折腾的记录，先留个档，下次再弄就不用从头翻。
+为啥会折腾上这俩玩意儿 先说 1panel，理由其实挺朴素的：
+因为我不会装宝塔… 看到 1panel 还有专门为 armv7 做的文档 不想一个一个编译 PHP 环境 我是个懒人，所以索性不折腾，直接上 至于 easyimage，那就更简单了：
+想用图库 不想花钱 瞎折腾 开始装 先把 1panel 装上 一行命令搞定，debian 包直接认到 armv7，这点真挺爽：
+# 这个是debian的 直接认到armv7 真好 curl -sSL https://resource.fit2cloud.com/1panel/package/quick_start.sh -o quick_start.sh &amp;&amp; bash quick_start.sh 再装 easyimage 直接去easyimage官方下载安装包 上传到网站根目录，解压 结束 就这么几步，没啥可展开的。
+中间踩的坑 坑在 easyimage 上 大毛病没有，就一个：广场里的缩略图死活不显示。一番百度 &#43; Google 翻下来……
+可惜我对 docker 不太懂，人家说的容器那套我是真没看明白。
+只好从 php 方向硬啃，一阵 var_dump();die(); 伺候。
+最后定位到是 glob() 这个函数的问题。得，结论有了，但原理我还是没整明白——好在下面这段主要配置我看懂了，于是随手给它换了个别的 flags，收工，能跑了😂：
+[video] # 共享文件夹备注 comment = blog file folder # 文件夹的真实路径 path = /&lt;挂载点&gt;/video # 新建文件的权限 create mask = 0744 # 文件夹的权限 directory mask = 0744 # 有效的访问用户 valid users = &lt;用户名&gt; # 局域网内是否可见 browseable = yes # 是否可写 writable = yes # 是否只读 read only = no # 是否公开（指是否可以无账号访问） public = no # 是否访客开放（指是否可以无账号访问） guest ok = no 踩坑心得：玩客云是 armv7 架构，找包的时候认准 armv7/armhf 的别下错，不然折腾半天都白搭。这种小机器折腾归折腾，真跑起来那一刻还是挺有成就感的。">
 	<meta property="og:locale" content="zh_cn">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
@@ -152,37 +156,39 @@
       </div>
     </header>
     <div class="post-content">
-      <h2 id="开头说两句">开头说两句</h2>
-<p>生命在于折腾，作为一个会修电脑的程序员，前段时间在 PDD 收了两个玩客云，一个连着打印机，另一个也不能让它闲着，于是就有了这个实验笔记，留作以后查找使用。</p>
-<p>为什么要装 1panel？</p>
+      <p>PDD 上淘了两个玩客云，一个接了打印机在干活，剩一个总不能让它吃灰吧？寻思着给它找点事做——搭个自己的图床得了。下面就是这通折腾的记录，先留个档，下次再弄就不用从头翻。</p>
+<h2 id="为啥会折腾上这俩玩意儿">为啥会折腾上这俩玩意儿</h2>
+<p>先说 1panel，理由其实挺朴素的：</p>
 <ol>
 <li>因为我不会装宝塔&hellip;</li>
 <li>看到 1panel 还有专门为 armv7 做的文档</li>
 <li>不想一个一个编译 PHP 环境</li>
 <li>我是个懒人，所以索性不折腾，直接上</li>
 </ol>
-<p>为什么要装 easyimage？</p>
+<p>至于 easyimage，那就更简单了：</p>
 <ol>
 <li>想用图库</li>
 <li>不想花钱</li>
 <li>瞎折腾</li>
 </ol>
-<h2 id="安装">安装</h2>
-<h3 id="安装1panel">安装1panel</h3>
+<h2 id="开始装">开始装</h2>
+<h3 id="先把-1panel-装上">先把 1panel 装上</h3>
+<p>一行命令搞定，debian 包直接认到 armv7，这点真挺爽：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 这个是debian的 直接认到armv7 真好</span>
 </span></span><span style="display:flex;"><span>curl -sSL https://resource.fit2cloud.com/1panel/package/quick_start.sh -o quick_start.sh <span style="color:#ff7b72;font-weight:bold">&amp;&amp;</span> bash quick_start.sh
-</span></span></code></pre></div><h3 id="安装easyimage">安装easyimage</h3>
+</span></span></code></pre></div><h3 id="再装-easyimage">再装 easyimage</h3>
 <ul>
 <li>直接去<a href="https://github.com/icret/EasyImages2.0">easyimage官方</a>下载安装包</li>
 <li>上传到网站根目录，解压</li>
 <li>结束</li>
 </ul>
-<h2 id="遇到的问题">遇到的问题</h2>
-<h3 id="easyimage">easyimage</h3>
-<p>没有什么大问题，就是广场缩略图不显示，一番百度+Google</p>
-<p>可惜我对 docker 不是太懂</p>
-<p>只好从 php 方向下手了，一阵 <code>var_dump();die();</code></p>
-<p>找到是 glob() 这个函数的问题，那么问题又来了，我还是不懂，就下面的主要部分看懂了，于是乎就随便给了别的 flags，结束完工！！！</p>
+<p>就这么几步，没啥可展开的。</p>
+<h2 id="中间踩的坑">中间踩的坑</h2>
+<h3 id="坑在-easyimage-上">坑在 easyimage 上</h3>
+<p>大毛病没有，就一个：广场里的缩略图死活不显示。一番百度 + Google 翻下来……</p>
+<p>可惜我对 docker 不太懂，人家说的容器那套我是真没看明白。</p>
+<p>只好从 php 方向硬啃，一阵 <code>var_dump();die();</code> 伺候。</p>
+<p>最后定位到是 <code>glob()</code> 这个函数的问题。得，结论有了，但原理我还是没整明白——好在下面这段主要配置我看懂了，于是随手给它换了个别的 flags，收工，能跑了😂：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ini" data-lang="ini"><span style="display:flex;"><span><span style="color:#ff7b72">[video]</span>
 </span></span><span style="display:flex;"><span>   <span style="color:#8b949e;font-style:italic"># 共享文件夹备注</span>
 </span></span><span style="display:flex;"><span>   comment <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">blog file folder
@@ -204,7 +210,8 @@
 </span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">   public = no
 </span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">   # 是否访客开放（指是否可以无账号访问）
 </span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">   guest ok = no</span>
-</span></span></code></pre></div>
+</span></span></code></pre></div><p>踩坑心得：玩客云是 armv7 架构，找包的时候认准 armv7/armhf 的别下错，不然折腾半天都白搭。这种小机器折腾归折腾，真跑起来那一刻还是挺有成就感的。</p>
+
     </div>
     <div class="post-footer">
       

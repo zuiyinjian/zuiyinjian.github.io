@@ -7,15 +7,17 @@ categories: ['Linux']
 slug: setup-samba-server
 ---
 
-## 搭建Samba文件共享服务器
+家里几台设备要互传文件，挨个插 U 盘实在太麻烦，我干脆找了台常开的机器搭了个 Samba，把硬盘挂出去当共享盘。下面是我配的过程，顺手把权限那段坑也记下来了😂
 
-1. 安装 samba
+## 搭建 Samba 文件共享服务器，把硬盘挂到局域网里
+
+1. 先把 samba 装上
 
 ```bash
 sudo apt-get -y install samba
 ```
 
-1. 创建共享目录
+1. 建几个共享目录
 
 ```bash
 mkdir -p /share/public
@@ -23,14 +25,14 @@ vim file.txt
 mkdir -p /share/files
 ```
 
-1. 创建 samba 用户
+1. 建 samba 用户（这步别忘了）
 
 ```bash
 useradd <用户名>
 smbpasswd -a <用户名>
 ```
 
-1. 编辑 smb.conf 文件
+1. 改 smb.conf，重点都在这一段
 
 /media/<用户名>
 
@@ -133,16 +135,18 @@ gpasswd -a zhangsan admin
 由于本人能力有限，只能想到这两种方法，如果大家有其他的方法可以私下和我交流
 ```
 
-重启
+重启一下服务：
 
 ```bash
 root@Server02:/share/files# systemctl restart smbd.service
 ```
 
-测试
+测试能不能连上：
 
 ```bash
 root@Client:~# smbclient //<内网IP>/files -U zhangsan
 
 大家也可以用 Windows 测试，更直观
 ```
+
+折腾完就一点体会：Samba 真正难的不是装，是权限。`create mask`、`directory mask`、`valid users` 这几个得和 `chmod` 对上，不然要么谁都能写，要么死活传不上去。我最后选了配置文件里 `admin users` 那条路，省事😂

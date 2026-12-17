@@ -8,70 +8,74 @@ categories: ['Linux']
 
 ## 前言
 
-Nginx是一款轻量级的 HTTP 服务器，也可以用于服务端的反向代理和负载均衡。在 Debian/Ubuntu 系统可以通过 apt 进行安装，但是这里主要讲如何通过源码进行编译安装。演示的系统是 Debian，Ubuntu系统尚未测试，可参考。
+说起来 apt 一把就能装上 Nginx，但我这次偏要自己源码编译一遍😂 一是想按自己的需求把模块裁剪好，二是编译完那套目录结构清清楚楚，后面维护心里有数。
 
-## 环境准备
+Nginx 是一款轻量级的 HTTP 服务器，也可以拿来做服务端的反向代理和负载均衡。Debian/Ubuntu 上直接 apt 当然可以，但这里主要讲怎么通过源码编译安装。我是在 Debian 上做的，Ubuntu 系统还没测过，理论上差不多，可参考。
 
-### 1.查询软件包更新
+## 环境准备，先把依赖装齐
+
+### 1. 先更新一下软件包
 
 ```
 apt update
 ```
 
-### 2.安装gcc编译器
+### 2. gcc 编译器，编译总得有编译器
 
 ```
 apt install -y build-essential
 ```
 
-### 3.安装正则库
+### 3. 正则库 pcre
 
 ```
 apt install -y libpcre3 libpcre3-dev
 ```
 
-### 4.安装zlib库
+### 4. zlib 压缩库
 
 ```
 apt install -y zlib1g-dev
 ```
 
-### 5.安装OpenSSL库
+### 5. OpenSSL，HTTPS 靠它
 
 ```
 apt install -y openssl libssl-dev
 ```
 
-### 6.UFW 防火墙放行服务端口
+### 6. 防火墙先把 80/443 放行
 
 ```
 ufw allow http
 ufw allow https
 ```
 
-### 7.下载Nginx源码
+这步我一开始差点忘了，结果装完怎么都访问不了，别学我。
+
+### 7. 下载源码包（1.24.0）
 
 ```
 wget https://nginx.org/download/nginx-1.24.0.tar.gz
 ```
 
-> 最新版下载地址可以在 Nginx 官网查看并复制
+> 想用更新的版本，去 Nginx 官网看最新版下载地址，复制过来替换就行。
 
-### 8.解压源码压缩包
+### 8. 解压
 
 ```
 tar -xf nginx-1.24.0.tar.gz
 ```
 
-### 9.进入源码文件夹
+### 9. 进到源码目录
 
 ```
 cd nginx-1.24.0
 ```
 
-## 编译并安装
+## 编译并安装，这步别乱改参数
 
-### 1.编译前的配置（整块复制粘贴）
+### 1. 编译前的配置，整块复制粘贴就行
 
 ```
 ./configure \
@@ -114,7 +118,7 @@ cd nginx-1.24.0
 --with-stream_ssl_preread_module
 ```
 
-输出内容：
+这一长串参数我建议整块粘，别手抖删一个反斜杠。跑完会输出一大段，关键的几行长这样：
 
 ```
 Configuration summary
@@ -138,15 +142,19 @@ nginx http uwsgi temporary files: "/var/cache/nginx/uwsgi_temp"
 nginx http scgi temporary files: "/var/cache/nginx/scgi_temp"
 ```
 
-### 2.编译并安装
+看到这些路径跟你预期的一致，就可以放心往下走了。
+
+### 2. make 编译并安装，然后等
 
 ```
 make && make install
 ```
 
-## 系统配置
+## 系统配置，让 nginx 像正规服务一样跑
 
-### 1.编辑系统变量配置文件，添加 nginx 命令的变量
+### 1. 先把 nginx 命令加进 PATH
+
+编辑系统变量配置文件：
 
 ```
 nano /etc/profile
@@ -160,15 +168,19 @@ PATH=$PATH:/usr/local/nginx/sbin
 export PATH
 ```
 
-### 2.添加后保存并退出，保存：Ctrl+O，退出：Ctrl+X
+### 2. 保存退出：Ctrl+O 保存，Ctrl+X 退出
 
-### 3.刷新系统变量
+别加完就关，没保存等于白改。
+
+### 3. 刷新一下环境变量
 
 ```
 source /etc/profile
 ```
 
-### 4.创建 systemd 守护服务
+不刷新的话 `nginx` 命令还是找不到，我就在这卡过一下。
+
+### 4. 建个 systemd 服务，方便开机自启
 
 ```
 nano /usr/lib/systemd/system/nginx.service
@@ -194,63 +206,63 @@ PrivateTmp=true
 WantedBy=multi-user.target
 ```
 
-### 5.重新加载 systemctl ，使新增的服务生效
+### 5. 让 systemctl 认识这个新服务
 
 ```
 systemctl daemon-reload
 ```
 
-### 6.设置 nginx 在开机时启动
+### 6. 设成开机自启
 
 ```
 systemctl enable nginx
 ```
 
-## Nginx 初始化配置
+## 初始化配置，把目录和主配置文件搭起来
 
-### 1.创建文件夹用于存放缓存文件
+### 1. 缓存目录
 
 ```
 mkdir -p /var/cache/nginx/client_temp
 ```
 
-### 2.创建文件夹用于存放虚拟主机配置文件
+### 2. 虚拟主机配置目录（sites-available）
 
 ```
 mkdir -p /usr/local/nginx/sites-available
 ```
 
-### 3.创建文件夹用于存放虚拟主机配置文件的软连接
+### 3. 启用的站点目录（sites-enabled）
 
 ```
 mkdir -p /usr/local/nginx/sites-enabled
 ```
 
-### 4.创建文件夹用于存放网站文件
+### 4. 网站根目录
 
 ```
 mkdir -p /www/wwwroot
 ```
 
-### 5.创建文件夹用于存放网站证书
+### 5. 证书目录
 
 ```
 mkdir -p /www/cert
 ```
 
-### 6.备份Nginx主配置文件
+### 6. 老配置先备份，别直接覆盖
 
 ```
 mv /usr/local/nginx/nginx.conf /usr/local/nginx/nginx.conf.bak
 ```
 
-### 7.新建Nginx主配置文件
+### 7. 写一份新的 nginx.conf
 
 ```
 nano /usr/local/nginx/nginx.conf
 ```
 
-插入以下代码：
+插入以下代码，里面该调的参数我都写了注释，照着改就行：
 
 ```
 # 定义 nginx 运行用户
@@ -325,53 +337,55 @@ http {
 }
 ```
 
-### 8.测试Nginx配置文件
+### 8. nginx -t 验一下配置
 
 ```
 nginx -t
 ```
 
-输出内容：
+输出长这样：
 
 ```
 nginx: the configuration file /usr/local/nginx/nginx.conf syntax is ok
 nginx: configuration file /usr/local/nginx/nginx.conf test is successful
 ```
 
-### 9.运行Nginx
+### 9. 启动 nginx
 
 ```
 systemctl start nginx
 ```
 
-### 10.查看 nginx 运行状态
+### 10. 看一眼运行状态
 
 ```
 systemctl status nginx
 ```
 
-### 11.nginx 的安装至此已经完成，如果需要新建站点，可以按以下步骤操作
+### 11. 装完了，新建站点照这个来
 
-#### （1）在 /usr/local/nginx/sites-available 目录创建配置文件
+#### （1）在 sites-available 建个配置文件
 
 ```
 nano /usr/local/nginx/sites-available/test.conf
 ```
 
-#### （2）在/usr/local/nginx/sites-enabled 目录创建配置文件的软链接以启用站点
+#### （2）在 sites-enabled 做个软链接启用站点
 
 ```
 ln -s /usr/local/nginx/sites-available/test.conf /usr/local/nginx/sites-enabled/test.conf
 ```
 
-#### （3）测试配置文件
+#### （3）测一下配置
 
 ```
 nginx -t
 ```
 
-#### （4）重新加载 nginx
+#### （4）reload 一下生效
 
 ```
 systemctl reload nginx
 ```
+
+源码编译听着唬人，其实顺下来就是：装依赖 → configure → make → 写 systemd → 配 nginx.conf，一路敲下去就行。我的教训是两点：configure 那串参数别乱删，`nginx -t` 每次改完配置都跑一遍。别嫌烦，这比出错后满地找原因省事多了😂

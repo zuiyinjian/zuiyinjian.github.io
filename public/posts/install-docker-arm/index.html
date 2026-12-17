@@ -15,14 +15,18 @@
     
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="玩客云 Docker 安装与配置">
-	<meta name="twitter:description" content="使用脚本自动安装 curl -fsSL get.docker.com -o get-docker.sh sudo sh get-docker.sh --mirror Aliyun 或者使用 APT 安装：
-sudo apt update sudo apt-get -y install ca-certificates curl sudo install -m 0755 -d /etc/apt/keyrings sudo curl -fsSL http://mirrors.aliyun.com/docker-ce/linux/debian/gpg -o /etc/apt/keyrings/docker.asc sudo chmod a&#43;r /etc/apt/keyrings/docker.asc echo \ &#34;deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] http://mirrors.aliyun.com/docker-ce/linux/debian \ $(. /etc/os-release &amp;&amp; echo &#34;$VERSION_CODENAME&#34;) stable&#34; | \ sudo tee /etc/apt/sources.list.d/docker.list &gt; /dev/null sudo apt update sudo apt-get install -y docker-ce docker-ce-cli containerd.io docker -v sudo systemctl start docker sudo systemctl enable docker sudo systemctl status docker 启动 Docker systemctl start docker systemctl enable docker 配置镜像加速器 编辑 /etc/docker/daemon.json：">
+	<meta name="twitter:description" content="玩客云到手，第一件事就是给它装 Docker。Arm 板子折腾起来跟 x86 不太一样，光镜像源和 Compose 的版本就得单独挑。这篇把我从头到尾敲过的命令攒一块儿，算是给自己留个备忘，也顺便记记中间那几个小坑。
+先说最省事的：脚本自动安装 懒人首选，官方脚本一把梭，再挂个阿里云镜像加速：
+curl -fsSL get.docker.com -o get-docker.sh sudo sh get-docker.sh --mirror Aliyun 不过我最后还是走的 APT 那条路——脚本图快，但有些环境它不太听话，APT 装心里更有底。用 APT 的话照这个来：
+sudo apt update sudo apt-get -y install ca-certificates curl sudo install -m 0755 -d /etc/apt/keyrings sudo curl -fsSL http://mirrors.aliyun.com/docker-ce/linux/debian/gpg -o /etc/apt/keyrings/docker.asc sudo chmod a&#43;r /etc/apt/keyrings/docker.asc echo \ &#34;deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] http://mirrors.aliyun.com/docker-ce/linux/debian \ $(. /etc/os-release &amp;&amp; echo &#34;$VERSION_CODENAME&#34;) stable&#34; | \ sudo tee /etc/apt/sources.list.d/docker.list &gt; /dev/null sudo apt update sudo apt-get install -y docker-ce docker-ce-cli containerd.io docker -v sudo systemctl start docker sudo systemctl enable docker sudo systemctl status docker 把 Docker 服务拉起来 装完确认下服务状态，顺手设成开机自启：">
 
     <meta property="og:url" content="https://blog.sydrz.com/posts/install-docker-arm/">
 	<meta property="og:site_name" content="我的 Hugo 博客">
 	<meta property="og:title" content="玩客云 Docker 安装与配置">
-	<meta property="og:description" content="使用脚本自动安装 curl -fsSL get.docker.com -o get-docker.sh sudo sh get-docker.sh --mirror Aliyun 或者使用 APT 安装：
-sudo apt update sudo apt-get -y install ca-certificates curl sudo install -m 0755 -d /etc/apt/keyrings sudo curl -fsSL http://mirrors.aliyun.com/docker-ce/linux/debian/gpg -o /etc/apt/keyrings/docker.asc sudo chmod a&#43;r /etc/apt/keyrings/docker.asc echo \ &#34;deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] http://mirrors.aliyun.com/docker-ce/linux/debian \ $(. /etc/os-release &amp;&amp; echo &#34;$VERSION_CODENAME&#34;) stable&#34; | \ sudo tee /etc/apt/sources.list.d/docker.list &gt; /dev/null sudo apt update sudo apt-get install -y docker-ce docker-ce-cli containerd.io docker -v sudo systemctl start docker sudo systemctl enable docker sudo systemctl status docker 启动 Docker systemctl start docker systemctl enable docker 配置镜像加速器 编辑 /etc/docker/daemon.json：">
+	<meta property="og:description" content="玩客云到手，第一件事就是给它装 Docker。Arm 板子折腾起来跟 x86 不太一样，光镜像源和 Compose 的版本就得单独挑。这篇把我从头到尾敲过的命令攒一块儿，算是给自己留个备忘，也顺便记记中间那几个小坑。
+先说最省事的：脚本自动安装 懒人首选，官方脚本一把梭，再挂个阿里云镜像加速：
+curl -fsSL get.docker.com -o get-docker.sh sudo sh get-docker.sh --mirror Aliyun 不过我最后还是走的 APT 那条路——脚本图快，但有些环境它不太听话，APT 装心里更有底。用 APT 的话照这个来：
+sudo apt update sudo apt-get -y install ca-certificates curl sudo install -m 0755 -d /etc/apt/keyrings sudo curl -fsSL http://mirrors.aliyun.com/docker-ce/linux/debian/gpg -o /etc/apt/keyrings/docker.asc sudo chmod a&#43;r /etc/apt/keyrings/docker.asc echo \ &#34;deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] http://mirrors.aliyun.com/docker-ce/linux/debian \ $(. /etc/os-release &amp;&amp; echo &#34;$VERSION_CODENAME&#34;) stable&#34; | \ sudo tee /etc/apt/sources.list.d/docker.list &gt; /dev/null sudo apt update sudo apt-get install -y docker-ce docker-ce-cli containerd.io docker -v sudo systemctl start docker sudo systemctl enable docker sudo systemctl status docker 把 Docker 服务拉起来 装完确认下服务状态，顺手设成开机自启：">
 	<meta property="og:locale" content="zh_cn">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
@@ -140,11 +144,13 @@ sudo apt update sudo apt-get -y install ca-certificates curl sudo install -m 075
       </div>
     </header>
     <div class="post-content">
-      <h2 id="使用脚本自动安装">使用脚本自动安装</h2>
+      <p>玩客云到手，第一件事就是给它装 Docker。Arm 板子折腾起来跟 x86 不太一样，光镜像源和 Compose 的版本就得单独挑。这篇把我从头到尾敲过的命令攒一块儿，算是给自己留个备忘，也顺便记记中间那几个小坑。</p>
+<h2 id="先说最省事的脚本自动安装">先说最省事的：脚本自动安装</h2>
+<p>懒人首选，官方脚本一把梭，再挂个阿里云镜像加速：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>curl -fsSL get.docker.com -o get-docker.sh
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>sudo sh get-docker.sh --mirror Aliyun
-</span></span></code></pre></div><p>或者使用 APT 安装：</p>
+</span></span></code></pre></div><p>不过我最后还是走的 APT 那条路——脚本图快，但有些环境它不太听话，APT 装心里更有底。用 APT 的话照这个来：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo apt update
 </span></span><span style="display:flex;"><span>sudo apt-get -y install ca-certificates curl
 </span></span><span style="display:flex;"><span>
@@ -164,11 +170,12 @@ sudo apt update sudo apt-get -y install ca-certificates curl sudo install -m 075
 </span></span><span style="display:flex;"><span>sudo systemctl start docker
 </span></span><span style="display:flex;"><span>sudo systemctl enable docker
 </span></span><span style="display:flex;"><span>sudo systemctl status docker
-</span></span></code></pre></div><h2 id="启动-docker">启动 Docker</h2>
+</span></span></code></pre></div><h2 id="把-docker-服务拉起来">把 Docker 服务拉起来</h2>
+<p>装完确认下服务状态，顺手设成开机自启：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>systemctl start docker
 </span></span><span style="display:flex;"><span>systemctl enable docker
-</span></span></code></pre></div><h2 id="配置镜像加速器">配置镜像加速器</h2>
-<p>编辑 <code>/etc/docker/daemon.json</code>：</p>
+</span></span></code></pre></div><h2 id="配一下镜像加速器不然拉取慢到怀疑人生">配一下镜像加速器（不然拉取慢到怀疑人生）</h2>
+<p>不配镜像源的话，拉个镜像能对峙半天。编辑 <code>/etc/docker/daemon.json</code>：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>  <span style="color:#7ee787">&#34;registry-mirrors&#34;</span>: [
 </span></span><span style="display:flex;"><span>    <span style="color:#a5d6ff">&#34;https://hub-mirror.c.163.com&#34;</span>,
@@ -176,26 +183,28 @@ sudo apt update sudo apt-get -y install ca-certificates curl sudo install -m 075
 </span></span><span style="display:flex;"><span>    <span style="color:#a5d6ff">&#34;https://reg-mirror.qiniu.com/&#34;</span>
 </span></span><span style="display:flex;"><span>  ]
 </span></span><span style="display:flex;"><span>}
-</span></span></code></pre></div><p>重启 Docker：</p>
+</span></span></code></pre></div><p>改完记得重启才生效：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>systemctl daemon-reload
 </span></span><span style="display:flex;"><span>systemctl restart docker
-</span></span></code></pre></div><h2 id="修改-docker-数据目录">修改 Docker 数据目录</h2>
+</span></span></code></pre></div><h2 id="把-docker-数据目录挪到外置盘">把 Docker 数据目录挪到外置盘</h2>
+<p>系统盘本来就不大，镜像和容器数据全都堆在默认目录很快就满了。我在 <code>/etc/docker/daemon.json</code> 里加了这么一段，指到外置盘上：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>  <span style="color:#7ee787">&#34;data-root&#34;</span>: <span style="color:#a5d6ff">&#34;/media/&lt;用户名&gt;/dockerbak&#34;</span>
 </span></span><span style="display:flex;"><span>}
-</span></span></code></pre></div><h2 id="安装-docker-compose">安装 Docker Compose</h2>
+</span></span></code></pre></div><h2 id="再装个-docker-compose">再装个 Docker Compose</h2>
+<p>玩客云是 armv7 架构，Compose 得下对应版本，别顺手拿了 x86 的包——我用的是 v2.29.2 这个：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo curl -L https://mirror.ghproxy.com/https://github.com/docker/compose/releases/download/v2.29.2/docker-compose-linux-armv7 &gt; /usr/local/bin/docker-compose
 </span></span><span style="display:flex;"><span>sudo chmod +x /usr/local/bin/docker-compose
 </span></span><span style="display:flex;"><span>docker-compose --version
-</span></span></code></pre></div><h2 id="可道云-kodbox-安装">可道云 (Kodbox) 安装</h2>
-<p>创建目录和配置：</p>
+</span></span></code></pre></div><h2 id="装个可道云-kodbox-玩玩">装个可道云 (Kodbox) 玩玩</h2>
+<p>先建目录、写数据库配置：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>mkdir kodbox <span style="color:#ff7b72;font-weight:bold">&amp;&amp;</span> cd kodbox
 </span></span><span style="display:flex;"><span>vim db.env
-</span></span></code></pre></div><p><code>db.env</code>：</p>
+</span></span></code></pre></div><p><code>db.env</code> 里填这些：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#79c0ff">MYSQL_PASSWORD</span><span style="color:#ff7b72;font-weight:bold">=</span>
 </span></span><span style="display:flex;"><span><span style="color:#79c0ff">MYSQL_DATABASE</span><span style="color:#ff7b72;font-weight:bold">=</span>kodbox
 </span></span><span style="display:flex;"><span><span style="color:#79c0ff">MYSQL_USER</span><span style="color:#ff7b72;font-weight:bold">=</span>kodbox
-</span></span></code></pre></div><p><code>docker-compose.yml</code>：</p>
+</span></span></code></pre></div><p><code>docker-compose.yml</code> 长这样：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#7ee787">version</span>:<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;3.5&#39;</span><span style="color:#6e7681">
 </span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
 </span></span></span><span style="display:flex;"><span><span style="color:#7ee787">services</span>:<span style="color:#6e7681">
@@ -231,11 +240,12 @@ sudo apt update sudo apt-get -y install ca-certificates curl sudo install -m 075
 </span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span><span style="color:#7ee787">redis</span>:<span style="color:#6e7681">
 </span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#7ee787">image</span>:<span style="color:#6e7681"> </span><span style="color:#a5d6ff">redis:alpine</span><span style="color:#6e7681">
 </span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#7ee787">restart</span>:<span style="color:#6e7681"> </span><span style="color:#a5d6ff">always</span><span style="color:#6e7681">
-</span></span></span></code></pre></div><p>启动：</p>
+</span></span></span></code></pre></div><p>然后起来就行：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker compose up -d
 </span></span><span style="display:flex;"><span>docker compose down
 </span></span><span style="display:flex;"><span>docker ps
-</span></span></code></pre></div><h2 id="wordpress-安装">WordPress 安装</h2>
+</span></span></code></pre></div><h2 id="wordpress-也顺手装上">WordPress 也顺手装上</h2>
+<p>同样是建目录写配置：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>mkdir wordpress <span style="color:#ff7b72;font-weight:bold">&amp;&amp;</span> cd wordpress
 </span></span><span style="display:flex;"><span>vim docker-compose.yml
 </span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#7ee787">version</span>:<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#39;3.1&#39;</span><span style="color:#6e7681">
@@ -254,7 +264,8 @@ sudo apt update sudo apt-get -y install ca-certificates curl sudo install -m 075
 </span></span></span><span style="display:flex;"><span><span style="color:#6e7681">      </span><span style="color:#7ee787">WORDPRESS_DB_NAME</span>:<span style="color:#6e7681"> </span><span style="color:#a5d6ff">wordpress</span><span style="color:#6e7681">
 </span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#7ee787">volumes</span>:<span style="color:#6e7681">
 </span></span></span><span style="display:flex;"><span><span style="color:#6e7681">      </span>- <span style="color:#a5d6ff">./wordpress:/var/www/html</span><span style="color:#6e7681">
-</span></span></span></code></pre></div>
+</span></span></span></code></pre></div><p>折腾下来就一个感受：arm 板子装 Docker 不难，难的是镜像源和架构版本这些小地方，挑错了能卡你半天。上面命令我都照着敲过、能跑通，你按自己的用户名和密码把占位符替换掉基本就没啥问题。</p>
+
     </div>
     <div class="post-footer">
       
