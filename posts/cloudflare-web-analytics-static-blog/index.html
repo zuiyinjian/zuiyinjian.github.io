@@ -72,6 +72,38 @@ Web Analytics 的&#34;自动注入&#34;只对橙云有效——因为只有流�
       .app-container tr:nth-child(even) td {
         background: rgba(74, 67, 54, .035);
       }
+       
+      .app-container .highlight pre code {
+        color: inherit;
+      }
+       
+      .app-container .highlight:has(code[data-lang="bash"]) > pre,
+      .app-container .highlight:has(code[data-lang="shell"]) > pre {
+        border-left-color: #7ee787;
+      }
+      .app-container .highlight:has(code[data-lang="json"]) > pre {
+        border-left-color: #58a6ff;
+      }
+      .app-container .highlight:has(code[data-lang="html"]) > pre,
+      .app-container .highlight:has(code[data-lang="xml"]) > pre {
+        border-left-color: #ffa657;
+      }
+      .app-container .highlight:has(code[data-lang="css"]) > pre {
+        border-left-color: #d2a8ff;
+      }
+      .app-container .highlight:has(code[data-lang="yaml"]) > pre,
+      .app-container .highlight:has(code[data-lang="toml"]) > pre,
+      .app-container .highlight:has(code[data-lang="ini"]) > pre {
+        border-left-color: #a5d6ff;
+      }
+      .app-container .highlight:has(code[data-lang="python"]) > pre {
+        border-left-color: #ff7b72;
+      }
+      .app-container .highlight:has(code[data-lang="text"]) > pre,
+      .app-container .highlight:has(code[data-lang="markdown"]) > pre,
+      .app-container .highlight:has(code[data-lang="cron"]) > pre {
+        border-left-color: #6e7681;
+      }
     </style>
 
   </head>
@@ -189,10 +221,10 @@ Web Analytics 的&#34;自动注入&#34;只对橙云有效——因为只有流�
 </li>
 <li>点 <strong>Update</strong> 保存，页面就会显示一段带 token 的代码：</li>
 </ol>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-html" data-lang="html"><span style="display:flex;"><span><span style="color:#75715e">&lt;!-- Cloudflare Web Analytics --&gt;</span>
-</span></span><span style="display:flex;"><span>&lt;<span style="color:#f92672">script</span> <span style="color:#a6e22e">type</span><span style="color:#f92672">=</span><span style="color:#e6db74">&#39;module&#39;</span> <span style="color:#a6e22e">src</span><span style="color:#f92672">=</span><span style="color:#e6db74">&#39;https://static.cloudflareinsights.com/beacon.min.js&#39;</span>
-</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">data-cf-beacon</span><span style="color:#f92672">=</span><span style="color:#e6db74">&#39;{&#34;token&#34;: &#34;&lt;你的token&gt;&#34;}&#39;</span>&gt;&lt;/<span style="color:#f92672">script</span>&gt;
-</span></span><span style="display:flex;"><span><span style="color:#75715e">&lt;!-- End Cloudflare Web Analytics --&gt;</span>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-html" data-lang="html"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">&lt;!-- Cloudflare Web Analytics --&gt;</span>
+</span></span><span style="display:flex;"><span>&lt;<span style="color:#7ee787">script</span> type<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#39;module&#39;</span> src<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#39;https://static.cloudflareinsights.com/beacon.min.js&#39;</span>
+</span></span><span style="display:flex;"><span>  data-cf-beacon<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#39;{&#34;token&#34;: &#34;&lt;你的token&gt;&#34;}&#39;</span>&gt;&lt;/<span style="color:#7ee787">script</span>&gt;
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">&lt;!-- End Cloudflare Web Analytics --&gt;</span>
 </span></span></code></pre></div><p>那个 32 位的 <code>&lt;你的token&gt;</code> 就是关键。顺带一提，切换这个选项<strong>只影响脚本加载方式，不会动你的 DNS、不会把灰云变橙云</strong>，放心改。</p>
 <h2 id="脚本往哪放layout-覆盖的坑">脚本往哪放：layout 覆盖的坑</h2>
 <p>拿到代码后，要把它插进 Hugo 生成的所有页面。最直接的想法是改主题的 <code>baseof.html</code>，把脚本加到 <code>&lt;/body&gt;</code> 前——但这里有个坑：</p>
@@ -201,19 +233,19 @@ Web Analytics 的&#34;自动注入&#34;只对橙云有效——因为只有流�
 </blockquote>
 <p>正确做法是用 <strong>Hugo 的布局覆盖机制</strong>：在主仓库根目录建 <code>layouts/_default/baseof.html</code>，内容照抄主题的模板，在 <code>&lt;/body&gt;</code> 前加上那段脚本。Hugo 构建时会优先用主仓库的这份，submodule 怎么更新都不影响。</p>
 <p>然后照常生成静态页，验证脚本确实注入了：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>hugo -b <span style="color:#e6db74">&#34;&lt;你的baseURL&gt;&#34;</span> --cleanDestinationDir
-</span></span><span style="display:flex;"><span>grep -rl <span style="color:#e6db74">&#39;cloudflareinsights.com/beacon.min.js&#39;</span> public --include<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;*.html&#39;</span> | wc -l
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>hugo -b <span style="color:#a5d6ff">&#34;&lt;你的baseURL&gt;&#34;</span> --cleanDestinationDir
+</span></span><span style="display:flex;"><span>grep -rl <span style="color:#a5d6ff">&#39;cloudflareinsights.com/beacon.min.js&#39;</span> public --include<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#39;*.html&#39;</span> | wc -l
 </span></span></code></pre></div><p>文章首页、文章页都会带上脚本。分类页、标签页和跳转页有没有无所谓——访客真正会停留的是正文。</p>
 <h2 id="中途踩的-git-坑">中途踩的 git 坑</h2>
 <p>推送时遇到一个有意思的问题：一键发布脚本明明打印了&quot;推送成功&quot;，但公网死活不更新。</p>
 <p>查下来发现，脚本里写的是 <code>git push | tail -3</code>——管道会吞掉 push 的退出码，所以<strong>推送被拒绝了，脚本却误报成功</strong>。</p>
 <p>真正的原因是分叉：我之前在 GitHub 网页上手动创建过一个 <code>CNAME</code> 文件，产生了一个本地没有的提交，导致本地 push 是非快进的，被服务端拒绝。</p>
 <p>处理方法：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>git fetch github main
-</span></span><span style="display:flex;"><span>git rebase github/main   <span style="color:#75715e"># 把远端多出来的提交并进来</span>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>git fetch github main
+</span></span><span style="display:flex;"><span>git rebase github/main   <span style="color:#8b949e;font-style:italic"># 把远端多出来的提交并进来</span>
 </span></span><span style="display:flex;"><span>git push github main
 </span></span></code></pre></div><p>内网仓库如果也被 rebase 改写了历史，用 <code>--force-with-lease</code> 对齐——它会确认远端没被别人动过才覆盖，比直接 <code>-f</code> 安全：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>git push --force-with-lease origin main
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>git push --force-with-lease origin main
 </span></span></code></pre></div><p>最后确认本地、内网、GitHub 三方 HEAD 一致，工作区干净。GitHub Actions 重新构建后，用 curl 抓一下真实页面，看到 token 就说明彻底生效了。</p>
 <h2 id="怎么查看数据">怎么查看数据</h2>
 <p>记一个地址就够了：</p>

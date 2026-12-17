@@ -59,6 +59,38 @@ root@SunPma ~ # free -m // 查看当前Swap设置情况（可以看到当前系�
       .app-container tr:nth-child(even) td {
         background: rgba(74, 67, 54, .035);
       }
+       
+      .app-container .highlight pre code {
+        color: inherit;
+      }
+       
+      .app-container .highlight:has(code[data-lang="bash"]) > pre,
+      .app-container .highlight:has(code[data-lang="shell"]) > pre {
+        border-left-color: #7ee787;
+      }
+      .app-container .highlight:has(code[data-lang="json"]) > pre {
+        border-left-color: #58a6ff;
+      }
+      .app-container .highlight:has(code[data-lang="html"]) > pre,
+      .app-container .highlight:has(code[data-lang="xml"]) > pre {
+        border-left-color: #ffa657;
+      }
+      .app-container .highlight:has(code[data-lang="css"]) > pre {
+        border-left-color: #d2a8ff;
+      }
+      .app-container .highlight:has(code[data-lang="yaml"]) > pre,
+      .app-container .highlight:has(code[data-lang="toml"]) > pre,
+      .app-container .highlight:has(code[data-lang="ini"]) > pre {
+        border-left-color: #a5d6ff;
+      }
+      .app-container .highlight:has(code[data-lang="python"]) > pre {
+        border-left-color: #ff7b72;
+      }
+      .app-container .highlight:has(code[data-lang="text"]) > pre,
+      .app-container .highlight:has(code[data-lang="markdown"]) > pre,
+      .app-container .highlight:has(code[data-lang="cron"]) > pre {
+        border-left-color: #6e7681;
+      }
     </style>
 
   </head>
@@ -111,54 +143,54 @@ root@SunPma ~ # free -m // 查看当前Swap设置情况（可以看到当前系�
       <h2 id="linux-ubuntu-设置及删除swap虚拟内存详细教程">Linux Ubuntu 设置及删除SWAP虚拟内存详细教程</h2>
 <h3 id="设置swap">设置SWAP</h3>
 <p>使用 <strong>free -m</strong> 命令查看当前系统 <strong>Swap</strong> 设置情况；</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span> root@SunPma ~ <span style="color:#75715e"># free -m      // 查看当前Swap设置情况（可以看到当前系统并没有虚拟内存）</span>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span> root@SunPma ~ <span style="color:#8b949e;font-style:italic"># free -m      // 查看当前Swap设置情况（可以看到当前系统并没有虚拟内存）</span>
 </span></span><span style="display:flex;"><span>               total        used        free      shared  buff/cache   available
-</span></span><span style="display:flex;"><span> Mem:            <span style="color:#ae81ff">981</span>          <span style="color:#ae81ff">73</span>         <span style="color:#ae81ff">807</span>           <span style="color:#ae81ff">0</span>          <span style="color:#ae81ff">99</span>         <span style="color:#ae81ff">787</span>
-</span></span><span style="display:flex;"><span> Swap:             <span style="color:#ae81ff">0</span>           <span style="color:#ae81ff">0</span>           <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span> Mem:            <span style="color:#a5d6ff">981</span>          <span style="color:#a5d6ff">73</span>         <span style="color:#a5d6ff">807</span>           <span style="color:#a5d6ff">0</span>          <span style="color:#a5d6ff">99</span>         <span style="color:#a5d6ff">787</span>
+</span></span><span style="display:flex;"><span> Swap:             <span style="color:#a5d6ff">0</span>           <span style="color:#a5d6ff">0</span>           <span style="color:#a5d6ff">0</span>
 </span></span><span style="display:flex;"><span> 
-</span></span><span style="display:flex;"><span> root@SunPma ~ <span style="color:#75715e"># mkdir /swap   // 创建Swap文件夹</span>
+</span></span><span style="display:flex;"><span> root@SunPma ~ <span style="color:#8b949e;font-style:italic"># mkdir /swap   // 创建Swap文件夹</span>
 </span></span><span style="display:flex;"><span> 
-</span></span><span style="display:flex;"><span> root@SunPma ~ <span style="color:#75715e"># cd /swap      // 进入Swap文件夹</span>
+</span></span><span style="display:flex;"><span> root@SunPma ~ <span style="color:#8b949e;font-style:italic"># cd /swap      // 进入Swap文件夹</span>
 </span></span><span style="display:flex;"><span> 
-</span></span><span style="display:flex;"><span> root@SunPma ~/swap <span style="color:#75715e"># dd if=/dev/zero of=swapfile bs=1M count=2048  // 创建一个2G的内存配置文件</span>
+</span></span><span style="display:flex;"><span> root@SunPma ~/swap <span style="color:#8b949e;font-style:italic"># dd if=/dev/zero of=swapfile bs=1M count=2048  // 创建一个2G的内存配置文件</span>
 </span></span><span style="display:flex;"><span> 2048+0 records in
 </span></span><span style="display:flex;"><span> 2048+0 records out
-</span></span><span style="display:flex;"><span> <span style="color:#ae81ff">2147483648</span> bytes <span style="color:#f92672">(</span>2.1 GB, 2.0 GiB<span style="color:#f92672">)</span> copied, 2.13948 s, 1.0 GB/s
+</span></span><span style="display:flex;"><span> <span style="color:#a5d6ff">2147483648</span> bytes <span style="color:#ff7b72;font-weight:bold">(</span>2.1 GB, 2.0 GiB<span style="color:#ff7b72;font-weight:bold">)</span> copied, 2.13948 s, 1.0 GB/s
 </span></span><span style="display:flex;"><span> 
-</span></span><span style="display:flex;"><span> root@SunPma ~/swap <span style="color:#75715e"># chmod 0600 swapfile    // 设置为600权限</span>
+</span></span><span style="display:flex;"><span> root@SunPma ~/swap <span style="color:#8b949e;font-style:italic"># chmod 0600 swapfile    // 设置为600权限</span>
 </span></span><span style="display:flex;"><span> 
-</span></span><span style="display:flex;"><span> root@SunPma ~/swap <span style="color:#75715e"># mkswap swapfile        // 将配置文件转换成Swap文件</span>
-</span></span><span style="display:flex;"><span> Setting up swapspace version 1, size <span style="color:#f92672">=</span> <span style="color:#ae81ff">2</span> GiB <span style="color:#f92672">(</span><span style="color:#ae81ff">2147479552</span> bytes<span style="color:#f92672">)</span>
-</span></span><span style="display:flex;"><span> no label, UUID<span style="color:#f92672">=</span>&lt;UUID&gt;
+</span></span><span style="display:flex;"><span> root@SunPma ~/swap <span style="color:#8b949e;font-style:italic"># mkswap swapfile        // 将配置文件转换成Swap文件</span>
+</span></span><span style="display:flex;"><span> Setting up swapspace version 1, <span style="color:#79c0ff">size</span> <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">2</span> GiB <span style="color:#ff7b72;font-weight:bold">(</span><span style="color:#a5d6ff">2147479552</span> bytes<span style="color:#ff7b72;font-weight:bold">)</span>
+</span></span><span style="display:flex;"><span> no label, <span style="color:#79c0ff">UUID</span><span style="color:#ff7b72;font-weight:bold">=</span>&lt;UUID&gt;
 </span></span><span style="display:flex;"><span> 
-</span></span><span style="display:flex;"><span> root@SunPma ~/swap <span style="color:#75715e"># swapon swapfile       // 激活Swap文件</span>
+</span></span><span style="display:flex;"><span> root@SunPma ~/swap <span style="color:#8b949e;font-style:italic"># swapon swapfile       // 激活Swap文件</span>
 </span></span><span style="display:flex;"><span> 
-</span></span><span style="display:flex;"><span> root@SunPma ~/swap <span style="color:#75715e"># free -m               // 再次查看Swap情况，确定是否设置成功</span>
+</span></span><span style="display:flex;"><span> root@SunPma ~/swap <span style="color:#8b949e;font-style:italic"># free -m               // 再次查看Swap情况，确定是否设置成功</span>
 </span></span><span style="display:flex;"><span>               total        used        free      shared  buff/cache   available
-</span></span><span style="display:flex;"><span> Mem:            <span style="color:#ae81ff">981</span>          <span style="color:#ae81ff">74</span>          <span style="color:#ae81ff">67</span>           <span style="color:#ae81ff">0</span>         <span style="color:#ae81ff">839</span>         <span style="color:#ae81ff">761</span>
-</span></span><span style="display:flex;"><span> Swap:          <span style="color:#ae81ff">2047</span>           <span style="color:#ae81ff">0</span>        <span style="color:#ae81ff">2047</span>
+</span></span><span style="display:flex;"><span> Mem:            <span style="color:#a5d6ff">981</span>          <span style="color:#a5d6ff">74</span>          <span style="color:#a5d6ff">67</span>           <span style="color:#a5d6ff">0</span>         <span style="color:#a5d6ff">839</span>         <span style="color:#a5d6ff">761</span>
+</span></span><span style="display:flex;"><span> Swap:          <span style="color:#a5d6ff">2047</span>           <span style="color:#a5d6ff">0</span>        <span style="color:#a5d6ff">2047</span>
 </span></span></code></pre></div><p><strong>注意：设置完成后的虚拟内存会在重新启动后失效；</strong> 如果需要永久生效，可以修改 /etc/fstab 文件，在最后添加如下代码：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span> // 编辑<span style="color:#e6db74">`</span>/etc/fstab<span style="color:#e6db74">`</span>文件
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span> // 编辑<span style="color:#a5d6ff">`</span>/etc/fstab<span style="color:#a5d6ff">`</span>文件
 </span></span><span style="display:flex;"><span> vi /etc/fstab
 </span></span><span style="display:flex;"><span> 
 </span></span><span style="display:flex;"><span> // 在最后添加以下代码
-</span></span><span style="display:flex;"><span> /swap/swapfile swap swap defaults <span style="color:#ae81ff">0</span> <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span> /swap/swapfile swap swap defaults <span style="color:#a5d6ff">0</span> <span style="color:#a5d6ff">0</span>
 </span></span></code></pre></div><h3 id="删除swap">删除SWAP</h3>
 <p>使用 <strong>free -m</strong> 命令查看系统 <strong>Swap</strong> 设置情况；</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span> root@SunPma ~ <span style="color:#75715e"># free -m             // 查看当前Swap设置情况（当前系统设置有1162MB的虚拟内存）</span>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span> root@SunPma ~ <span style="color:#8b949e;font-style:italic"># free -m             // 查看当前Swap设置情况（当前系统设置有1162MB的虚拟内存）</span>
 </span></span><span style="display:flex;"><span>               total        used        free      shared  buff/cache   available
-</span></span><span style="display:flex;"><span> Mem:            <span style="color:#ae81ff">981</span>         <span style="color:#ae81ff">270</span>         <span style="color:#ae81ff">240</span>           <span style="color:#ae81ff">6</span>         <span style="color:#ae81ff">470</span>         <span style="color:#ae81ff">564</span>
-</span></span><span style="display:flex;"><span> Swap:          <span style="color:#ae81ff">1162</span>          <span style="color:#ae81ff">29</span>        <span style="color:#ae81ff">1133</span>
+</span></span><span style="display:flex;"><span> Mem:            <span style="color:#a5d6ff">981</span>         <span style="color:#a5d6ff">270</span>         <span style="color:#a5d6ff">240</span>           <span style="color:#a5d6ff">6</span>         <span style="color:#a5d6ff">470</span>         <span style="color:#a5d6ff">564</span>
+</span></span><span style="display:flex;"><span> Swap:          <span style="color:#a5d6ff">1162</span>          <span style="color:#a5d6ff">29</span>        <span style="color:#a5d6ff">1133</span>
 </span></span><span style="display:flex;"><span> 
-</span></span><span style="display:flex;"><span> root@SunPma ~ <span style="color:#75715e"># cat /proc/swaps     // 查看Swap挂载位置（当前系统设置在根目录下/swapfile）</span>
+</span></span><span style="display:flex;"><span> root@SunPma ~ <span style="color:#8b949e;font-style:italic"># cat /proc/swaps     // 查看Swap挂载位置（当前系统设置在根目录下/swapfile）</span>
 </span></span><span style="display:flex;"><span> Filename                                Type            Size    Used    Priority
-</span></span><span style="display:flex;"><span> /swapfile                               file            <span style="color:#ae81ff">1190340</span> <span style="color:#ae81ff">29952</span>   -2
+</span></span><span style="display:flex;"><span> /swapfile                               file            <span style="color:#a5d6ff">1190340</span> <span style="color:#a5d6ff">29952</span>   -2
 </span></span><span style="display:flex;"><span> 
-</span></span><span style="display:flex;"><span> root@SunPma ~ <span style="color:#75715e"># swapoff /swapfile   // 停止Swap交换分区（注意分区位置）</span>
+</span></span><span style="display:flex;"><span> root@SunPma ~ <span style="color:#8b949e;font-style:italic"># swapoff /swapfile   // 停止Swap交换分区（注意分区位置）</span>
 </span></span><span style="display:flex;"><span> 
-</span></span><span style="display:flex;"><span> root@SunPma ~ <span style="color:#75715e"># rm /swapfile        // 删除Swap分区文件</span>
+</span></span><span style="display:flex;"><span> root@SunPma ~ <span style="color:#8b949e;font-style:italic"># rm /swapfile        // 删除Swap分区文件</span>
 </span></span><span style="display:flex;"><span> 
-</span></span><span style="display:flex;"><span> root@SunPma ~ <span style="color:#75715e"># vi /etc/fstab       // 删除开机启动项目</span>
+</span></span><span style="display:flex;"><span> root@SunPma ~ <span style="color:#8b949e;font-style:italic"># vi /etc/fstab       // 删除开机启动项目</span>
 </span></span></code></pre></div>
     </div>
     <div class="post-footer">

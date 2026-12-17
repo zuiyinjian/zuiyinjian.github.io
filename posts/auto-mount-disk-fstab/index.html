@@ -57,6 +57,38 @@
       .app-container tr:nth-child(even) td {
         background: rgba(74, 67, 54, .035);
       }
+       
+      .app-container .highlight pre code {
+        color: inherit;
+      }
+       
+      .app-container .highlight:has(code[data-lang="bash"]) > pre,
+      .app-container .highlight:has(code[data-lang="shell"]) > pre {
+        border-left-color: #7ee787;
+      }
+      .app-container .highlight:has(code[data-lang="json"]) > pre {
+        border-left-color: #58a6ff;
+      }
+      .app-container .highlight:has(code[data-lang="html"]) > pre,
+      .app-container .highlight:has(code[data-lang="xml"]) > pre {
+        border-left-color: #ffa657;
+      }
+      .app-container .highlight:has(code[data-lang="css"]) > pre {
+        border-left-color: #d2a8ff;
+      }
+      .app-container .highlight:has(code[data-lang="yaml"]) > pre,
+      .app-container .highlight:has(code[data-lang="toml"]) > pre,
+      .app-container .highlight:has(code[data-lang="ini"]) > pre {
+        border-left-color: #a5d6ff;
+      }
+      .app-container .highlight:has(code[data-lang="python"]) > pre {
+        border-left-color: #ff7b72;
+      }
+      .app-container .highlight:has(code[data-lang="text"]) > pre,
+      .app-container .highlight:has(code[data-lang="markdown"]) > pre,
+      .app-container .highlight:has(code[data-lang="cron"]) > pre {
+        border-left-color: #6e7681;
+      }
     </style>
 
   </head>
@@ -107,23 +139,23 @@
     </header>
     <div class="post-content">
       <h2 id="自动挂载分区etcfstab--uuid">自动挂载分区（/etc/fstab | UUID）</h2>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cat /etc/fstab
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cat /etc/fstab
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>查看要挂载硬盘的 UUID
 </span></span><span style="display:flex;"><span>lsblk
 </span></span><span style="display:flex;"><span>mkfs.ext4 /dev/sda1
 </span></span><span style="display:flex;"><span>blkid /dev/sda1
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>dev/sda2: UUID<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;&lt;UUID&gt;&#34;</span> BLOCK_SIZE<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;4096&#34;</span> TYPE<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;apfs&#34;</span> PARTUUID<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;&lt;UUID&gt;&#34;</span>
+</span></span><span style="display:flex;"><span>dev/sda2: <span style="color:#79c0ff">UUID</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;&lt;UUID&gt;&#34;</span> <span style="color:#79c0ff">BLOCK_SIZE</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;4096&#34;</span> <span style="color:#79c0ff">TYPE</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;apfs&#34;</span> <span style="color:#79c0ff">PARTUUID</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;&lt;UUID&gt;&#34;</span>
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>/dev/sda1: UUID<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;&lt;UUID&gt;&#34;</span> BLOCK_SIZE<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;4096&#34;</span> TYPE<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;ext4&#34;</span> PARTUUID<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;&lt;PARTUUID&gt;&#34;</span>
+</span></span><span style="display:flex;"><span>/dev/sda1: <span style="color:#79c0ff">UUID</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;&lt;UUID&gt;&#34;</span> <span style="color:#79c0ff">BLOCK_SIZE</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;4096&#34;</span> <span style="color:#79c0ff">TYPE</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;ext4&#34;</span> <span style="color:#79c0ff">PARTUUID</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;&lt;PARTUUID&gt;&#34;</span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>vim /etc/fstab
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>UUID<span style="color:#f92672">=</span>&lt;UUID&gt; /&lt;挂载点&gt; ext4 defaults <span style="color:#ae81ff">0</span> <span style="color:#ae81ff">0</span>
-</span></span><span style="display:flex;"><span>UUID<span style="color:#f92672">=</span>&lt;UUID&gt; /&lt;挂载点&gt; ext4 defaults <span style="color:#ae81ff">0</span> <span style="color:#ae81ff">0</span>
-</span></span><span style="display:flex;"><span>UUID<span style="color:#f92672">=</span>&lt;UUID&gt; /media/&lt;用户名&gt; ext4 defaults <span style="color:#ae81ff">0</span> <span style="color:#ae81ff">0</span>
-</span></span><span style="display:flex;"><span>UUID<span style="color:#f92672">=</span>&lt;UUID&gt; /media/&lt;用户名&gt; ext4 defaults <span style="color:#ae81ff">0</span> <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span><span style="color:#79c0ff">UUID</span><span style="color:#ff7b72;font-weight:bold">=</span>&lt;UUID&gt; /&lt;挂载点&gt; ext4 defaults <span style="color:#a5d6ff">0</span> <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span><span style="color:#79c0ff">UUID</span><span style="color:#ff7b72;font-weight:bold">=</span>&lt;UUID&gt; /&lt;挂载点&gt; ext4 defaults <span style="color:#a5d6ff">0</span> <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span><span style="color:#79c0ff">UUID</span><span style="color:#ff7b72;font-weight:bold">=</span>&lt;UUID&gt; /media/&lt;用户名&gt; ext4 defaults <span style="color:#a5d6ff">0</span> <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span><span style="color:#79c0ff">UUID</span><span style="color:#ff7b72;font-weight:bold">=</span>&lt;UUID&gt; /media/&lt;用户名&gt; ext4 defaults <span style="color:#a5d6ff">0</span> <span style="color:#a5d6ff">0</span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>reboot
 </span></span><span style="display:flex;"><span>df -h
@@ -171,7 +203,7 @@
 	</tbody>
 </table>
 <h2 id="第二种方式我常用的">第二种方式（我常用的）</h2>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>mkdir /media/&lt;用户名&gt;
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>mkdir /media/&lt;用户名&gt;
 </span></span><span style="display:flex;"><span>vim /etc/rc.local
 </span></span><span style="display:flex;"><span>mount /dev/sda1 /media/&lt;用户名&gt;
 </span></span></code></pre></div>

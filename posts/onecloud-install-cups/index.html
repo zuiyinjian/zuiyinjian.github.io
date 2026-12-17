@@ -56,6 +56,38 @@
       .app-container tr:nth-child(even) td {
         background: rgba(74, 67, 54, .035);
       }
+       
+      .app-container .highlight pre code {
+        color: inherit;
+      }
+       
+      .app-container .highlight:has(code[data-lang="bash"]) > pre,
+      .app-container .highlight:has(code[data-lang="shell"]) > pre {
+        border-left-color: #7ee787;
+      }
+      .app-container .highlight:has(code[data-lang="json"]) > pre {
+        border-left-color: #58a6ff;
+      }
+      .app-container .highlight:has(code[data-lang="html"]) > pre,
+      .app-container .highlight:has(code[data-lang="xml"]) > pre {
+        border-left-color: #ffa657;
+      }
+      .app-container .highlight:has(code[data-lang="css"]) > pre {
+        border-left-color: #d2a8ff;
+      }
+      .app-container .highlight:has(code[data-lang="yaml"]) > pre,
+      .app-container .highlight:has(code[data-lang="toml"]) > pre,
+      .app-container .highlight:has(code[data-lang="ini"]) > pre {
+        border-left-color: #a5d6ff;
+      }
+      .app-container .highlight:has(code[data-lang="python"]) > pre {
+        border-left-color: #ff7b72;
+      }
+      .app-container .highlight:has(code[data-lang="text"]) > pre,
+      .app-container .highlight:has(code[data-lang="markdown"]) > pre,
+      .app-container .highlight:has(code[data-lang="cron"]) > pre {
+        border-left-color: #6e7681;
+      }
     </style>
 
   </head>
@@ -105,13 +137,13 @@
     </header>
     <div class="post-content">
       <h2 id="安装打印机驱动">安装打印机驱动</h2>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 安装兄弟打印机驱动</span>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 安装兄弟打印机驱动</span>
 </span></span><span style="display:flex;"><span>apt -y install printer-driver-brlaser
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># epson 打印机驱动</span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># epson 打印机驱动</span>
 </span></span><span style="display:flex;"><span>apt -y install printer-driver-escpr
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># 佳能打印机</span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 佳能打印机</span>
 </span></span><span style="display:flex;"><span>apt install printer-driver-gutenprint
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># 苹果手机 AirPrint 支持</span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 苹果手机 AirPrint 支持</span>
 </span></span><span style="display:flex;"><span>apt -y install avahi-daemon avahi-discover libnss-mdns
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>systemctl restart avahi-daemon
@@ -121,19 +153,19 @@
 </span></span><span style="display:flex;"><span>apt-get -y install avahi-daemon avahi-discover libnss-mdns
 </span></span><span style="display:flex;"><span>service avahi-daemon restart
 </span></span></code></pre></div><h2 id="系统更新">系统更新</h2>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>apt-get update
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>apt-get update
 </span></span><span style="display:flex;"><span>apt-get upgrade
 </span></span></code></pre></div><h2 id="安装-cups-及相关软件">安装 CUPS 及相关软件</h2>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>apt install ghostscript -y
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>apt install ghostscript -y
 </span></span><span style="display:flex;"><span>apt install dc -y
 </span></span><span style="display:flex;"><span>apt install foomatic-db-engine -y
 </span></span><span style="display:flex;"><span>apt install cups -y
 </span></span></code></pre></div><h2 id="配置-cups">配置 CUPS</h2>
 <p>编辑 CUPS 的配置文件：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>vim /etc/cups/cupsd.conf
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>vim /etc/cups/cupsd.conf
 </span></span></code></pre></div><p>首先将 <code>Listen localhost:631</code> 改成 <code>Listen 0.0.0.0:631</code>。</p>
 <p>然后，在以下 4 个配置段中加入 <code>Allow all</code>：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span># Restrict access to the server...
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span># Restrict access to the server...
 </span></span><span style="display:flex;"><span>&lt;Location /&gt;
 </span></span><span style="display:flex;"><span>  Order allow,deny
 </span></span><span style="display:flex;"><span>  Allow all
@@ -161,16 +193,16 @@
 </span></span><span style="display:flex;"><span>  Allow all
 </span></span><span style="display:flex;"><span>&lt;/Location&gt;
 </span></span></code></pre></div><p>保存后重启 CUPS 进程：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>service cups restart
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>service cups restart
 </span></span></code></pre></div><h2 id="改变时区">改变时区</h2>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>tzselect
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>tzselect
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>cp /usr/share/zoneinfo/Asia/Shanghai /etc/localtime
 </span></span></code></pre></div><h2 id="配置镜像源">配置镜像源</h2>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 清华源</span>
-</span></span><span style="display:flex;"><span>sudo sed -i <span style="color:#e6db74">&#39;s/deb.debian.org/mirrors.tuna.tsinghua.edu.cn/g&#39;</span> /etc/apt/sources.list
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># 中科大源</span>
-</span></span><span style="display:flex;"><span>sudo sed -i <span style="color:#e6db74">&#39;s/deb.debian.org/mirrors.ustc.edu.cn/g&#39;</span> /etc/apt/sources.list
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 清华源</span>
+</span></span><span style="display:flex;"><span>sudo sed -i <span style="color:#a5d6ff">&#39;s/deb.debian.org/mirrors.tuna.tsinghua.edu.cn/g&#39;</span> /etc/apt/sources.list
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 中科大源</span>
+</span></span><span style="display:flex;"><span>sudo sed -i <span style="color:#a5d6ff">&#39;s/deb.debian.org/mirrors.ustc.edu.cn/g&#39;</span> /etc/apt/sources.list
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>cp /etc/apt/sources.list /etc/apt/sources.list.bak
 </span></span><span style="display:flex;"><span>vim /etc/apt/sources.list
@@ -179,14 +211,14 @@
 </span></span><span style="display:flex;"><span>apt list --upgradable
 </span></span><span style="display:flex;"><span>apt upgrade
 </span></span></code></pre></div><h2 id="安装常用工具">安装常用工具</h2>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>apt install git zsh wget vim
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>apt install git zsh wget vim
 </span></span><span style="display:flex;"><span>apt install neofetch
 </span></span></code></pre></div><h2 id="安装-oh-my-zsh">安装 oh-my-zsh</h2>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sh -c <span style="color:#e6db74">&#34;</span><span style="color:#66d9ef">$(</span>curl -fsSL https://gitee.com/Devkings/oh_my_zsh_install/raw/master/install.sh<span style="color:#66d9ef">)</span><span style="color:#e6db74">&#34;</span>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sh -c <span style="color:#a5d6ff">&#34;</span><span style="color:#ff7b72">$(</span>curl -fsSL https://gitee.com/Devkings/oh_my_zsh_install/raw/master/install.sh<span style="color:#ff7b72">)</span><span style="color:#a5d6ff">&#34;</span>
 </span></span></code></pre></div><h2 id="安装-lrzsz">安装 lrzsz</h2>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>apt install lrzsz
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># rz 上传文件到服务端</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># sz filename 发送文件到客户端</span>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>apt install lrzsz
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># rz 上传文件到服务端</span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># sz filename 发送文件到客户端</span>
 </span></span></code></pre></div>
     </div>
     <div class="post-footer">

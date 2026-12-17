@@ -71,6 +71,38 @@
       .app-container tr:nth-child(even) td {
         background: rgba(74, 67, 54, .035);
       }
+       
+      .app-container .highlight pre code {
+        color: inherit;
+      }
+       
+      .app-container .highlight:has(code[data-lang="bash"]) > pre,
+      .app-container .highlight:has(code[data-lang="shell"]) > pre {
+        border-left-color: #7ee787;
+      }
+      .app-container .highlight:has(code[data-lang="json"]) > pre {
+        border-left-color: #58a6ff;
+      }
+      .app-container .highlight:has(code[data-lang="html"]) > pre,
+      .app-container .highlight:has(code[data-lang="xml"]) > pre {
+        border-left-color: #ffa657;
+      }
+      .app-container .highlight:has(code[data-lang="css"]) > pre {
+        border-left-color: #d2a8ff;
+      }
+      .app-container .highlight:has(code[data-lang="yaml"]) > pre,
+      .app-container .highlight:has(code[data-lang="toml"]) > pre,
+      .app-container .highlight:has(code[data-lang="ini"]) > pre {
+        border-left-color: #a5d6ff;
+      }
+      .app-container .highlight:has(code[data-lang="python"]) > pre {
+        border-left-color: #ff7b72;
+      }
+      .app-container .highlight:has(code[data-lang="text"]) > pre,
+      .app-container .highlight:has(code[data-lang="markdown"]) > pre,
+      .app-container .highlight:has(code[data-lang="cron"]) > pre {
+        border-left-color: #6e7681;
+      }
     </style>
 
   </head>
@@ -137,8 +169,8 @@
 </ol>
 <h2 id="安装">安装</h2>
 <h3 id="安装1panel">安装1panel</h3>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 这个是debian的 直接认到armv7 真好</span>
-</span></span><span style="display:flex;"><span>curl -sSL https://resource.fit2cloud.com/1panel/package/quick_start.sh -o quick_start.sh <span style="color:#f92672">&amp;&amp;</span> bash quick_start.sh
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 这个是debian的 直接认到armv7 真好</span>
+</span></span><span style="display:flex;"><span>curl -sSL https://resource.fit2cloud.com/1panel/package/quick_start.sh -o quick_start.sh <span style="color:#ff7b72;font-weight:bold">&amp;&amp;</span> bash quick_start.sh
 </span></span></code></pre></div><h3 id="安装easyimage">安装easyimage</h3>
 <ul>
 <li>直接去<a href="https://github.com/icret/EasyImages2.0">easyimage官方</a>下载安装包</li>
@@ -151,27 +183,27 @@
 <p>可惜我对 docker 不是太懂</p>
 <p>只好从 php 方向下手了，一阵 <code>var_dump();die();</code></p>
 <p>找到是 glob() 这个函数的问题，那么问题又来了，我还是不懂，就下面的主要部分看懂了，于是乎就随便给了别的 flags，结束完工！！！</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ini" data-lang="ini"><span style="display:flex;"><span><span style="color:#66d9ef">[video]</span>
-</span></span><span style="display:flex;"><span>   <span style="color:#75715e"># 共享文件夹备注</span>
-</span></span><span style="display:flex;"><span>   <span style="color:#a6e22e">comment</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">blog file folder
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   # 文件夹的真实路径
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   path = /&lt;挂载点&gt;/video
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   # 新建文件的权限
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   create mask = 0744
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   # 文件夹的权限
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   directory mask = 0744
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   # 有效的访问用户
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   valid users = &lt;用户名&gt;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   # 局域网内是否可见
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   browseable = yes
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   # 是否可写
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   writable = yes
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   # 是否只读
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   read only = no
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   # 是否公开（指是否可以无账号访问）
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   public = no
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   # 是否访客开放（指是否可以无账号访问）
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">   guest ok = no</span>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ini" data-lang="ini"><span style="display:flex;"><span><span style="color:#ff7b72">[video]</span>
+</span></span><span style="display:flex;"><span>   <span style="color:#8b949e;font-style:italic"># 共享文件夹备注</span>
+</span></span><span style="display:flex;"><span>   comment <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">blog file folder
+</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">   # 文件夹的真实路径
+</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">   path = /&lt;挂载点&gt;/video
+</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">   # 新建文件的权限
+</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">   create mask = 0744
+</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">   # 文件夹的权限
+</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">   directory mask = 0744
+</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">   # 有效的访问用户
+</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">   valid users = &lt;用户名&gt;
+</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">   # 局域网内是否可见
+</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">   browseable = yes
+</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">   # 是否可写
+</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">   writable = yes
+</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">   # 是否只读
+</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">   read only = no
+</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">   # 是否公开（指是否可以无账号访问）
+</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">   public = no
+</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">   # 是否访客开放（指是否可以无账号访问）
+</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">   guest ok = no</span>
 </span></span></code></pre></div>
     </div>
     <div class="post-footer">
