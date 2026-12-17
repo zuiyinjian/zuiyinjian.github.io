@@ -15,14 +15,16 @@
     
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="安装qBittorrent-nox 并设置开机自启">
-	<meta name="twitter:description" content="安装 qBittorrent-nox 并设置开机自启 安装 qBittorrent-nox。
-apt update apt install qbittorrent-nox wget https://mirror.ghproxy.com/https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh bash install.sh -u &lt;用户名&gt; -p &lt;密码&gt; -w 8080 -v 4.3.0.lt.1.2.10 bash &lt;(curl -Ls https://mirror.ghproxy.com/https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh) -u &lt;用户名&gt; -p &lt;密码&gt; \ -w 8080 -v 4.3.0.lt.1.2.10 bash &lt;(curl -Ls https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh) -u aaa -p 123456 \ -w 8080 -v 4.2.5.lt.1.2.10 bash &lt;(curl -Ls https://mirror.ghproxy.com/https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh) -u &lt;用户名&gt; -p &lt;密码&gt; \ -w 8080 -v 4.2.3.lt.1.1.14 mkdir -p ~/bin &amp;&amp; source ~/.zshrc wget -qO ~/bin/qbittorrent-nox https://mirror.ghproxy.com/https://github.com/userdocs/qbittorrent-nox-static/releases/latest/download/armv7-qbittorrent-nox chmod 700 ~/bin/qbittorrent-nox wget -qO ~/bin/qbittorrent-nox https://mirror.ghproxy.com/https://github.com/userdocs/qbittorrent-nox-static/releases/latest/download/armv7-icu-qbittorrent-nox 添加开机自启动 vim /etc/systemd/system/qbittorrent-nox.service 输入以下文本保存：">
+	<meta name="twitter:description" content="想在玩客云这类小机器上挂个 BT 下载，无界面的 qBittorrent-nox 是我的首选——占资源少，Web 面板照样能远程管理。这篇把我试过的几种装法、开机自启的配置，还有一堆平时会翻的命令都堆在这儿，省得每次重装都得现查。
+先把 qBittorrent-nox 装上 直接在机器上装：
+apt update apt install qbittorrent-nox wget https://mirror.ghproxy.com/https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh bash install.sh -u &lt;用户名&gt; -p &lt;密码&gt; -w 8080 -v 4.3.0.lt.1.2.10 bash &lt;(curl -Ls https://mirror.ghproxy.com/https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh) -u &lt;用户名&gt; -p &lt;密码&gt; \ -w 8080 -v 4.3.0.lt.1.2.10 bash &lt;(curl -Ls https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh) -u aaa -p 123456 \ -w 8080 -v 4.2.5.lt.1.2.10 bash &lt;(curl -Ls https://mirror.ghproxy.com/https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh) -u &lt;用户名&gt; -p &lt;密码&gt; \ -w 8080 -v 4.2.3.lt.1.1.14 mkdir -p ~/bin &amp;&amp; source ~/.zshrc wget -qO ~/bin/qbittorrent-nox https://mirror.ghproxy.com/https://github.com/userdocs/qbittorrent-nox-static/releases/latest/download/armv7-qbittorrent-nox chmod 700 ~/bin/qbittorrent-nox wget -qO ~/bin/qbittorrent-nox https://mirror.ghproxy.com/https://github.com/userdocs/qbittorrent-nox-static/releases/latest/download/armv7-icu-qbittorrent-nox 几种装法我都列着了：有走一键脚本的，有直接 curl 管道拉下来跑的，还有手动下 armv7 静态包丢进 ~/bin 的。版本覆盖 4.3.0.lt.1.2.10、4.2.5.lt.1.2.10、4.2.3.lt.1.1.14 这几个，按自己机器的架构和需求挑，别一股脑全跑。">
 
     <meta property="og:url" content="https://blog.sydrz.com/posts/install-qbittorrent-nox/">
 	<meta property="og:site_name" content="我的 Hugo 博客">
 	<meta property="og:title" content="安装qBittorrent-nox 并设置开机自启">
-	<meta property="og:description" content="安装 qBittorrent-nox 并设置开机自启 安装 qBittorrent-nox。
-apt update apt install qbittorrent-nox wget https://mirror.ghproxy.com/https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh bash install.sh -u &lt;用户名&gt; -p &lt;密码&gt; -w 8080 -v 4.3.0.lt.1.2.10 bash &lt;(curl -Ls https://mirror.ghproxy.com/https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh) -u &lt;用户名&gt; -p &lt;密码&gt; \ -w 8080 -v 4.3.0.lt.1.2.10 bash &lt;(curl -Ls https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh) -u aaa -p 123456 \ -w 8080 -v 4.2.5.lt.1.2.10 bash &lt;(curl -Ls https://mirror.ghproxy.com/https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh) -u &lt;用户名&gt; -p &lt;密码&gt; \ -w 8080 -v 4.2.3.lt.1.1.14 mkdir -p ~/bin &amp;&amp; source ~/.zshrc wget -qO ~/bin/qbittorrent-nox https://mirror.ghproxy.com/https://github.com/userdocs/qbittorrent-nox-static/releases/latest/download/armv7-qbittorrent-nox chmod 700 ~/bin/qbittorrent-nox wget -qO ~/bin/qbittorrent-nox https://mirror.ghproxy.com/https://github.com/userdocs/qbittorrent-nox-static/releases/latest/download/armv7-icu-qbittorrent-nox 添加开机自启动 vim /etc/systemd/system/qbittorrent-nox.service 输入以下文本保存：">
+	<meta property="og:description" content="想在玩客云这类小机器上挂个 BT 下载，无界面的 qBittorrent-nox 是我的首选——占资源少，Web 面板照样能远程管理。这篇把我试过的几种装法、开机自启的配置，还有一堆平时会翻的命令都堆在这儿，省得每次重装都得现查。
+先把 qBittorrent-nox 装上 直接在机器上装：
+apt update apt install qbittorrent-nox wget https://mirror.ghproxy.com/https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh bash install.sh -u &lt;用户名&gt; -p &lt;密码&gt; -w 8080 -v 4.3.0.lt.1.2.10 bash &lt;(curl -Ls https://mirror.ghproxy.com/https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh) -u &lt;用户名&gt; -p &lt;密码&gt; \ -w 8080 -v 4.3.0.lt.1.2.10 bash &lt;(curl -Ls https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh) -u aaa -p 123456 \ -w 8080 -v 4.2.5.lt.1.2.10 bash &lt;(curl -Ls https://mirror.ghproxy.com/https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh) -u &lt;用户名&gt; -p &lt;密码&gt; \ -w 8080 -v 4.2.3.lt.1.1.14 mkdir -p ~/bin &amp;&amp; source ~/.zshrc wget -qO ~/bin/qbittorrent-nox https://mirror.ghproxy.com/https://github.com/userdocs/qbittorrent-nox-static/releases/latest/download/armv7-qbittorrent-nox chmod 700 ~/bin/qbittorrent-nox wget -qO ~/bin/qbittorrent-nox https://mirror.ghproxy.com/https://github.com/userdocs/qbittorrent-nox-static/releases/latest/download/armv7-icu-qbittorrent-nox 几种装法我都列着了：有走一键脚本的，有直接 curl 管道拉下来跑的，还有手动下 armv7 静态包丢进 ~/bin 的。版本覆盖 4.3.0.lt.1.2.10、4.2.5.lt.1.2.10、4.2.3.lt.1.1.14 这几个，按自己机器的架构和需求挑，别一股脑全跑。">
 	<meta property="og:locale" content="zh_cn">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
@@ -140,8 +142,9 @@ apt update apt install qbittorrent-nox wget https://mirror.ghproxy.com/https://g
       </div>
     </header>
     <div class="post-content">
-      <h2 id="安装-qbittorrent-nox-并设置开机自启">安装 qBittorrent-nox 并设置开机自启</h2>
-<p>安装 qBittorrent-nox。</p>
+      <p>想在玩客云这类小机器上挂个 BT 下载，无界面的 qBittorrent-nox 是我的首选——占资源少，Web 面板照样能远程管理。这篇把我试过的几种装法、开机自启的配置，还有一堆平时会翻的命令都堆在这儿，省得每次重装都得现查。</p>
+<h2 id="先把-qbittorrent-nox-装上">先把 qBittorrent-nox 装上</h2>
+<p>直接在机器上装：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>apt update  
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>apt install qbittorrent-nox
@@ -163,9 +166,11 @@ apt update apt install qbittorrent-nox wget https://mirror.ghproxy.com/https://g
 </span></span><span style="display:flex;"><span>chmod <span style="color:#a5d6ff">700</span> ~/bin/qbittorrent-nox
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>wget -qO ~/bin/qbittorrent-nox https://mirror.ghproxy.com/https://github.com/userdocs/qbittorrent-nox-static/releases/latest/download/armv7-icu-qbittorrent-nox
-</span></span></code></pre></div><h3 id="添加开机自启动">添加开机自启动</h3>
+</span></span></code></pre></div><p>几种装法我都列着了：有走一键脚本的，有直接 <code>curl</code> 管道拉下来跑的，还有手动下 armv7 静态包丢进 <code>~/bin</code> 的。版本覆盖 <code>4.3.0.lt.1.2.10</code>、<code>4.2.5.lt.1.2.10</code>、<code>4.2.3.lt.1.1.14</code> 这几个，按自己机器的架构和需求挑，别一股脑全跑。</p>
+<h3 id="配置开机自启的服务文件">配置开机自启的服务文件</h3>
+<p>编辑服务文件：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>vim  /etc/systemd/system/qbittorrent-nox.service
-</span></span></code></pre></div><p>输入以下文本保存：</p>
+</span></span></code></pre></div><p>把下面内容贴进去存好（这里有两套 service 配置，按你实际用的方式二选一）：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ini" data-lang="ini"><span style="display:flex;"><span><span style="color:#ff7b72">[Unit]</span>
 </span></span><span style="display:flex;"><span>Description<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">qBittorrent-nox</span>
 </span></span><span style="display:flex;"><span>After<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">network.target</span>
@@ -193,31 +198,30 @@ apt update apt install qbittorrent-nox wget https://mirror.ghproxy.com/https://g
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#ff7b72">[Install]</span>
 </span></span><span style="display:flex;"><span>WantedBy<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">multi-user.target</span>
-</span></span></code></pre></div><p>输入以下命令，启动 qbittorrent-nox 并创建服务配置：</p>
+</span></span></code></pre></div><p>然后启动服务：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>    systemctl start qbittorrent-nox  
-</span></span></code></pre></div><h3 id="设置开机自动启动-qbittorrent-nox">设置开机自动启动 qbittorrent-nox</h3>
+</span></span></code></pre></div><h3 id="设为开机自动启动">设为开机自动启动</h3>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>    systemctl enable qbittorrent-nox 
-</span></span></code></pre></div><h3 id="常用命令">常用命令</h3>
-<p>启动 Qbittorrent：</p>
+</span></span></code></pre></div><h3 id="平时常用的几个命令">平时常用的几个命令</h3>
+<p>直接前台启动：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>qbittorrent-nox
-</span></span></code></pre></div><p>在后台启动 Qbittorrent：</p>
+</span></span></code></pre></div><p>丢到后台跑：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>qbittorrent-nox -d
-</span></span></code></pre></div><p>查看 Qbittorrent 版本：</p>
+</span></span></code></pre></div><p>看版本：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>qbittorrent-nox -v
-</span></span></code></pre></div><p>启动 Qbittorrent 并指定 Web 面板的端口：</p>
+</span></span></code></pre></div><p>指定 Web 面板端口启动：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>qbittorrent-nox --webui-port<span style="color:#ff7b72;font-weight:bold">=</span>xxxx
 </span></span></code></pre></div><p>查看帮助：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>qbittorrent-nox -h
-</span></span></code></pre></div><h2 id="安装-qbittorrent">安装 qBittorrent</h2>
-<h3 id="安装软件">安装软件</h3>
-<p>运行安装 qb 的命令：</p>
+</span></span></code></pre></div><h2 id="另一种安装-qbittorrent">另一种：安装 qBittorrent</h2>
+<p>前面是 nox 那套，这里再记一种普通 qBittorrent 的装法，留着备用。</p>
+<h3 id="装软件">装软件</h3>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>apt install qbittorrent-nox
-</span></span></code></pre></div><p>等待命令执行完即可。</p>
+</span></span></code></pre></div><p>等它跑完就行。</p>
 <h3 id="创建服务">创建服务</h3>
-<p>安装完成后，我们创建 qBittorrent 服务，方便设置开机自启。</p>
-<p>执行如下命令：</p>
+<p>装完顺手建个服务，方便设置开机自启：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>vim /etc/systemd/system/qbittorrent.service
-</span></span></code></pre></div><p>然后将下面的内容粘贴并保存：</p>
+</span></span></code></pre></div><p>把这段粘进去保存：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ini" data-lang="ini"><span style="display:flex;"><span><span style="color:#ff7b72">[Unit]</span>
 </span></span><span style="display:flex;"><span>Description<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">qBittorrent Daemon Service</span>
 </span></span><span style="display:flex;"><span>After<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">network.target</span>
@@ -227,9 +231,9 @@ apt update apt install qbittorrent-nox wget https://mirror.ghproxy.com/https://g
 </span></span><span style="display:flex;"><span>ExecStop<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">/usr/bin/killall -w qbittorrent-nox</span>
 </span></span><span style="display:flex;"><span><span style="color:#ff7b72">[Install]</span>
 </span></span><span style="display:flex;"><span>WantedBy<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">multi-user.target</span>
-</span></span></code></pre></div><p>执行下面的命令更新服务：</p>
+</span></span></code></pre></div><p>更新一下服务配置：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>systemctl daemon-reload
-</span></span></code></pre></div><h3 id="常用命令-1">常用命令</h3>
+</span></span></code></pre></div><h3 id="常用命令">常用命令</h3>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>启动qb
 </span></span><span style="display:flex;"><span>service qbittorrent start
 </span></span><span style="display:flex;"><span>
@@ -244,7 +248,8 @@ apt update apt install qbittorrent-nox wget https://mirror.ghproxy.com/https://g
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>关闭开机自启
 </span></span><span style="display:flex;"><span>systemctl disable qbitorrent
-</span></span></code></pre></div>
+</span></span></code></pre></div><p>老实说，这一篇命令攒得有点杂，我基本也没全跑过，都是陆续试的时候顺手记下来的。真要用的话盯住两点就够了：service 文件里 <code>ExecStart</code> 的路径要跟你实际装的位置对得上，还有 <code>daemon-reload</code> 别忘——改完服务不 reload，怎么起都不生效。</p>
+
     </div>
     <div class="post-footer">
       

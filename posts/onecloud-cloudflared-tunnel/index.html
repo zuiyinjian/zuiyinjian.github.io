@@ -15,16 +15,24 @@
     
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="玩客云安装 Cloudflared 隧道（内网穿透）">
-	<meta name="twitter:description" content="jauderho/cloudflared:latest 下载与安装 使用国内镜像加速下载：
-curl -L --output cloudflared.deb https://ghfast.top/https://github.com/cloudflare/cloudflared/releases/download/2025.5.0/cloudflared-linux-armhf.deb sudo dpkg -i cloudflared.deb 安装并运行服务 使用 Token 安装 Cloudflared 服务：
-sudo cloudflared service install &lt;YOUR_TOKEN&gt; Docker 方式运行 docker run -d jauderho/cloudflared:latest tunnel --no-autoupdate run --token &lt;YOUR_TOKEN&gt; APT 安装（官方源） # Add cloudflare gpg key sudo mkdir -p --mode=0755 /usr/share/keyrings curl -fsSL https://pkg.cloudflare.com/cloudflare-main.gpg | sudo tee /usr/share/keyrings/cloudflare-main.gpg &gt;/dev/null # Add this repo to your apt repositories echo &#39;deb [signed-by=/usr/share/keyrings/cloudflare-main.gpg] https://pkg.cloudflare.com/cloudflared any main&#39; | sudo tee /etc/apt/sources.list.d/cloudflared.list # install cloudflared sudo apt-get update &amp;&amp; sudo apt-get install cloudflared 常用 Docker 命令 docker container ls docker container logs [ID] docker stop [ID]">
+	<meta name="twitter:description" content="jauderho/cloudflared:latest 玩客云没有公网 IP，想在外面访问家里那点服务只能靠内网穿透。Cloudflared 这套隧道我折腾下来算比较省心的，不用自己搭服务器，拿个 Token 就能通。把几种安装方式都记一下，省得到处翻。
+先把包弄下来装上 GitHub 直连基本别想，走国内镜像快得多（下面这包是 armhf 的，正对玩客云）：
+curl -L --output cloudflared.deb https://ghfast.top/https://github.com/cloudflare/cloudflared/releases/download/2025.5.0/cloudflared-linux-armhf.deb sudo dpkg -i cloudflared.deb 用 Token 把它注册成服务 包装好之后，拿 Cloudflare 后台给的 Token 把服务装上，顺手就跑起来了：
+sudo cloudflared service install &lt;YOUR_TOKEN&gt; 把 &lt;YOUR_TOKEN&gt; 换成你自己的那一串就行。
+想用 Docker 跑也行 不想在宿主机上装？直接丢给 Docker 也一样，镜像就是开头那个 jauderho/cloudflared:latest：
+docker run -d jauderho/cloudflared:latest tunnel --no-autoupdate run --token &lt;YOUR_TOKEN&gt; 走官方 APT 源安装 还有一种更&#34;正规&#34;的路子——加 Cloudflare 官方源，之后升级也方便：
+# Add cloudflare gpg key sudo mkdir -p --mode=0755 /usr/share/keyrings curl -fsSL https://pkg.cloudflare.com/cloudflare-main.gpg | sudo tee /usr/share/keyrings/cloudflare-main.gpg &gt;/dev/null # Add this repo to your apt repositories echo &#39;deb [signed-by=/usr/share/keyrings/cloudflare-main.gpg] https://pkg.cloudflare.com/cloudflared any main&#39; | sudo tee /etc/apt/sources.list.d/cloudflared.list # install cloudflared sudo apt-get update &amp;&amp; sudo apt-get install cloudflared 平时常用的几个 Docker 命令 容器跑起来之后，查状态、看日志、停服务就靠这几条：">
 
     <meta property="og:url" content="https://blog.sydrz.com/posts/onecloud-cloudflared-tunnel/">
 	<meta property="og:site_name" content="我的 Hugo 博客">
 	<meta property="og:title" content="玩客云安装 Cloudflared 隧道（内网穿透）">
-	<meta property="og:description" content="jauderho/cloudflared:latest 下载与安装 使用国内镜像加速下载：
-curl -L --output cloudflared.deb https://ghfast.top/https://github.com/cloudflare/cloudflared/releases/download/2025.5.0/cloudflared-linux-armhf.deb sudo dpkg -i cloudflared.deb 安装并运行服务 使用 Token 安装 Cloudflared 服务：
-sudo cloudflared service install &lt;YOUR_TOKEN&gt; Docker 方式运行 docker run -d jauderho/cloudflared:latest tunnel --no-autoupdate run --token &lt;YOUR_TOKEN&gt; APT 安装（官方源） # Add cloudflare gpg key sudo mkdir -p --mode=0755 /usr/share/keyrings curl -fsSL https://pkg.cloudflare.com/cloudflare-main.gpg | sudo tee /usr/share/keyrings/cloudflare-main.gpg &gt;/dev/null # Add this repo to your apt repositories echo &#39;deb [signed-by=/usr/share/keyrings/cloudflare-main.gpg] https://pkg.cloudflare.com/cloudflared any main&#39; | sudo tee /etc/apt/sources.list.d/cloudflared.list # install cloudflared sudo apt-get update &amp;&amp; sudo apt-get install cloudflared 常用 Docker 命令 docker container ls docker container logs [ID] docker stop [ID]">
+	<meta property="og:description" content="jauderho/cloudflared:latest 玩客云没有公网 IP，想在外面访问家里那点服务只能靠内网穿透。Cloudflared 这套隧道我折腾下来算比较省心的，不用自己搭服务器，拿个 Token 就能通。把几种安装方式都记一下，省得到处翻。
+先把包弄下来装上 GitHub 直连基本别想，走国内镜像快得多（下面这包是 armhf 的，正对玩客云）：
+curl -L --output cloudflared.deb https://ghfast.top/https://github.com/cloudflare/cloudflared/releases/download/2025.5.0/cloudflared-linux-armhf.deb sudo dpkg -i cloudflared.deb 用 Token 把它注册成服务 包装好之后，拿 Cloudflare 后台给的 Token 把服务装上，顺手就跑起来了：
+sudo cloudflared service install &lt;YOUR_TOKEN&gt; 把 &lt;YOUR_TOKEN&gt; 换成你自己的那一串就行。
+想用 Docker 跑也行 不想在宿主机上装？直接丢给 Docker 也一样，镜像就是开头那个 jauderho/cloudflared:latest：
+docker run -d jauderho/cloudflared:latest tunnel --no-autoupdate run --token &lt;YOUR_TOKEN&gt; 走官方 APT 源安装 还有一种更&#34;正规&#34;的路子——加 Cloudflare 官方源，之后升级也方便：
+# Add cloudflare gpg key sudo mkdir -p --mode=0755 /usr/share/keyrings curl -fsSL https://pkg.cloudflare.com/cloudflare-main.gpg | sudo tee /usr/share/keyrings/cloudflare-main.gpg &gt;/dev/null # Add this repo to your apt repositories echo &#39;deb [signed-by=/usr/share/keyrings/cloudflare-main.gpg] https://pkg.cloudflare.com/cloudflared any main&#39; | sudo tee /etc/apt/sources.list.d/cloudflared.list # install cloudflared sudo apt-get update &amp;&amp; sudo apt-get install cloudflared 平时常用的几个 Docker 命令 容器跑起来之后，查状态、看日志、停服务就靠这几条：">
 	<meta property="og:locale" content="zh_cn">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
@@ -143,17 +151,21 @@ sudo cloudflared service install &lt;YOUR_TOKEN&gt; Docker 方式运行 docker r
     </header>
     <div class="post-content">
       <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>jauderho/cloudflared:latest
-</span></span></code></pre></div><h2 id="下载与安装">下载与安装</h2>
-<p>使用国内镜像加速下载：</p>
+</span></span></code></pre></div><p>玩客云没有公网 IP，想在外面访问家里那点服务只能靠内网穿透。Cloudflared 这套隧道我折腾下来算比较省心的，不用自己搭服务器，拿个 Token 就能通。把几种安装方式都记一下，省得到处翻。</p>
+<h2 id="先把包弄下来装上">先把包弄下来装上</h2>
+<p>GitHub 直连基本别想，走国内镜像快得多（下面这包是 armhf 的，正对玩客云）：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>curl -L --output cloudflared.deb https://ghfast.top/https://github.com/cloudflare/cloudflared/releases/download/2025.5.0/cloudflared-linux-armhf.deb
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>sudo dpkg -i cloudflared.deb
-</span></span></code></pre></div><h2 id="安装并运行服务">安装并运行服务</h2>
-<p>使用 Token 安装 Cloudflared 服务：</p>
+</span></span></code></pre></div><h2 id="用-token-把它注册成服务">用 Token 把它注册成服务</h2>
+<p>包装好之后，拿 Cloudflare 后台给的 Token 把服务装上，顺手就跑起来了：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo cloudflared service install &lt;YOUR_TOKEN&gt;
-</span></span></code></pre></div><h2 id="docker-方式运行">Docker 方式运行</h2>
+</span></span></code></pre></div><p>把 <code>&lt;YOUR_TOKEN&gt;</code> 换成你自己的那一串就行。</p>
+<h2 id="想用-docker-跑也行">想用 Docker 跑也行</h2>
+<p>不想在宿主机上装？直接丢给 Docker 也一样，镜像就是开头那个 <code>jauderho/cloudflared:latest</code>：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker run -d jauderho/cloudflared:latest tunnel --no-autoupdate run --token &lt;YOUR_TOKEN&gt;
-</span></span></code></pre></div><h2 id="apt-安装官方源">APT 安装（官方源）</h2>
+</span></span></code></pre></div><h2 id="走官方-apt-源安装">走官方 APT 源安装</h2>
+<p>还有一种更&quot;正规&quot;的路子——加 Cloudflare 官方源，之后升级也方便：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Add cloudflare gpg key</span>
 </span></span><span style="display:flex;"><span>sudo mkdir -p --mode<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">0755</span> /usr/share/keyrings
 </span></span><span style="display:flex;"><span>curl -fsSL https://pkg.cloudflare.com/cloudflare-main.gpg | sudo tee /usr/share/keyrings/cloudflare-main.gpg &gt;/dev/null
@@ -163,11 +175,13 @@ sudo cloudflared service install &lt;YOUR_TOKEN&gt; Docker 方式运行 docker r
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># install cloudflared</span>
 </span></span><span style="display:flex;"><span>sudo apt-get update <span style="color:#ff7b72;font-weight:bold">&amp;&amp;</span> sudo apt-get install cloudflared
-</span></span></code></pre></div><h2 id="常用-docker-命令">常用 Docker 命令</h2>
+</span></span></code></pre></div><h2 id="平时常用的几个-docker-命令">平时常用的几个 Docker 命令</h2>
+<p>容器跑起来之后，查状态、看日志、停服务就靠这几条：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker container ls
 </span></span><span style="display:flex;"><span>docker container logs <span style="color:#ff7b72;font-weight:bold">[</span>ID<span style="color:#ff7b72;font-weight:bold">]</span>
 </span></span><span style="display:flex;"><span>docker stop <span style="color:#ff7b72;font-weight:bold">[</span>ID<span style="color:#ff7b72;font-weight:bold">]</span>
-</span></span></code></pre></div>
+</span></span></code></pre></div><p>踩坑心得：玩客云是 armhf 架构，deb 包千万别下成 amd64 的，装不上还以为命令写错了。Token 那串也别手抖复制漏字符，不然服务起不来还一头雾水😅</p>
+
     </div>
     <div class="post-footer">
       

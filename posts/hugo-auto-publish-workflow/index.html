@@ -16,21 +16,21 @@
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="从写文章到上线只要点一下：我的 Hugo 博客自动化发布流程">
 	<meta name="twitter:description" content="很久没用 Hugo 了，最近重新把博客捡起来，顺手把整套「写作 → 提交 → 上线」的流程重做了一遍。目标是：写完文章不用敲一串命令，点一个按钮就能发布；同时服务器不装任何构建工具，只负责托管静态文件。
-这篇文章记录整套架构和关键配置，供有类似需求的朋友参考。文中的地址、账号、路径均已用占位符替换，请按自己的环境填写。
-一、为什么这么设计 先说清楚约束和目标：
+说白了就是想偷懒，但懒也得懒得有章法😂 索性把整套架构和几个关键配置都记下来，有类似需求的朋友可以照着抄。文中的地址、账号、路径均已用占位符替换，请按自己的环境填写。
+一、为什么这么设计 先说说我一开始给自己定的条条框框：
 写作在一台日常电脑（macOS）上完成； 有一台常开的家用服务器，希望它只托管静态页，不装 Hugo、不做构建； 文章要能版本管理、能回溯； 发布动作尽可能简单，最好一键完成； 即便忘记手动发布，网站也能最终同步到最新内容。 基于这些约束，最终选了这个组合：
 环节 工具 职责 写作端 Hugo（macOS 本地） 写 Markdown、生成 public/ 静态文件 版本库 自建 Gitea 存放源码 &#43; 生成的 public/，作为中转 服务器 Git &#43; rsync &#43; cron 拉取仓库、同步到站点目录 Web nginx（容器） 纯静态托管 public/ 可选前端 Electron 写作台 图形化新建/编辑/发布 核心思路一句话：构建在写作端完成，服务器只做「拉取 &#43; 同步」。这样服务器保持极简，也避免两端 Hugo 版本不一致导致渲染差异。
-[写作端 macOS] [中转] [服务器] 写 Markdown │ hugo 生成 public/ │ git commit &#43; push ──────────&gt; Gitea 仓库 │ └── git pull ──&gt; rsync ──&gt; nginx ──&gt; 网站 (cron 每 5 分钟兜底) 有个刻意的选择：把生成的 public/ 也提交进 Git。这样服务器完全不需要 Hugo，只要会 git pull 和 rsync 就行；代价是仓库里会有构建产物，但对个人博客来说完全可接受。">
+[写作端 macOS] [中转] [服务器] 写 Markdown │ hugo 生成 public/ │ git commit &#43; push ──────────&gt; Gitea 仓库 │ └── git pull ──&gt; rsync ──&gt; nginx ──&gt; 网站 (cron 每 5 分钟兜底) 有个我特意做的取舍：把生成的 public/ 也提交进 Git。这样服务器完全不需要 Hugo，只要会 git pull 和 rsync 就行；代价是仓库里会有构建产物，但对个人博客来说完全可接受。">
 
     <meta property="og:url" content="https://blog.sydrz.com/posts/hugo-auto-publish-workflow/">
 	<meta property="og:site_name" content="我的 Hugo 博客">
 	<meta property="og:title" content="从写文章到上线只要点一下：我的 Hugo 博客自动化发布流程">
 	<meta property="og:description" content="很久没用 Hugo 了，最近重新把博客捡起来，顺手把整套「写作 → 提交 → 上线」的流程重做了一遍。目标是：写完文章不用敲一串命令，点一个按钮就能发布；同时服务器不装任何构建工具，只负责托管静态文件。
-这篇文章记录整套架构和关键配置，供有类似需求的朋友参考。文中的地址、账号、路径均已用占位符替换，请按自己的环境填写。
-一、为什么这么设计 先说清楚约束和目标：
+说白了就是想偷懒，但懒也得懒得有章法😂 索性把整套架构和几个关键配置都记下来，有类似需求的朋友可以照着抄。文中的地址、账号、路径均已用占位符替换，请按自己的环境填写。
+一、为什么这么设计 先说说我一开始给自己定的条条框框：
 写作在一台日常电脑（macOS）上完成； 有一台常开的家用服务器，希望它只托管静态页，不装 Hugo、不做构建； 文章要能版本管理、能回溯； 发布动作尽可能简单，最好一键完成； 即便忘记手动发布，网站也能最终同步到最新内容。 基于这些约束，最终选了这个组合：
 环节 工具 职责 写作端 Hugo（macOS 本地） 写 Markdown、生成 public/ 静态文件 版本库 自建 Gitea 存放源码 &#43; 生成的 public/，作为中转 服务器 Git &#43; rsync &#43; cron 拉取仓库、同步到站点目录 Web nginx（容器） 纯静态托管 public/ 可选前端 Electron 写作台 图形化新建/编辑/发布 核心思路一句话：构建在写作端完成，服务器只做「拉取 &#43; 同步」。这样服务器保持极简，也避免两端 Hugo 版本不一致导致渲染差异。
-[写作端 macOS] [中转] [服务器] 写 Markdown │ hugo 生成 public/ │ git commit &#43; push ──────────&gt; Gitea 仓库 │ └── git pull ──&gt; rsync ──&gt; nginx ──&gt; 网站 (cron 每 5 分钟兜底) 有个刻意的选择：把生成的 public/ 也提交进 Git。这样服务器完全不需要 Hugo，只要会 git pull 和 rsync 就行；代价是仓库里会有构建产物，但对个人博客来说完全可接受。">
+[写作端 macOS] [中转] [服务器] 写 Markdown │ hugo 生成 public/ │ git commit &#43; push ──────────&gt; Gitea 仓库 │ └── git pull ──&gt; rsync ──&gt; nginx ──&gt; 网站 (cron 每 5 分钟兜底) 有个我特意做的取舍：把生成的 public/ 也提交进 Git。这样服务器完全不需要 Hugo，只要会 git pull 和 rsync 就行；代价是仓库里会有构建产物，但对个人博客来说完全可接受。">
 	<meta property="og:locale" content="zh_cn">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
@@ -151,10 +151,10 @@
     </header>
     <div class="post-content">
       <p>很久没用 Hugo 了，最近重新把博客捡起来，顺手把整套「写作 → 提交 → 上线」的流程重做了一遍。目标是：<strong>写完文章不用敲一串命令，点一个按钮就能发布</strong>；同时服务器不装任何构建工具，只负责托管静态文件。</p>
-<p>这篇文章记录整套架构和关键配置，供有类似需求的朋友参考。文中的地址、账号、路径均已用占位符替换，请按自己的环境填写。</p>
+<p>说白了就是想偷懒，但懒也得懒得有章法😂 索性把整套架构和几个关键配置都记下来，有类似需求的朋友可以照着抄。文中的地址、账号、路径均已用占位符替换，请按自己的环境填写。</p>
 <hr>
 <h2 id="一为什么这么设计">一、为什么这么设计</h2>
-<p>先说清楚约束和目标：</p>
+<p>先说说我一开始给自己定的条条框框：</p>
 <ul>
 <li>写作在一台日常电脑（macOS）上完成；</li>
 <li>有一台常开的家用服务器，希望它<strong>只托管静态页</strong>，不装 Hugo、不做构建；</li>
@@ -209,7 +209,7 @@
                                     │                   
                                     └── git pull ──&gt; rsync ──&gt; nginx ──&gt; 网站
                                                        (cron 每 5 分钟兜底)
-</code></pre><p>有个刻意的选择：<strong>把生成的 <code>public/</code> 也提交进 Git</strong>。这样服务器完全不需要 Hugo，只要会 <code>git pull</code> 和 <code>rsync</code> 就行；代价是仓库里会有构建产物，但对个人博客来说完全可接受。</p>
+</code></pre><p>有个我特意做的取舍：<strong>把生成的 <code>public/</code> 也提交进 Git</strong>。这样服务器完全不需要 Hugo，只要会 <code>git pull</code> 和 <code>rsync</code> 就行；代价是仓库里会有构建产物，但对个人博客来说完全可接受。</p>
 <hr>
 <h2 id="二写作端hugo-本地环境">二、写作端：Hugo 本地环境</h2>
 <p>安装 Hugo（macOS）：</p>
@@ -229,7 +229,7 @@
 <h2 id="三版本库自建-gitea">三、版本库：自建 Gitea</h2>
 <p>在服务器上用容器跑一个 Gitea，建一个私有仓库，比如 <code>my-blog</code>。写作端生成一对 SSH key 并加到 Gitea 账号里，然后把仓库 clone 到本地：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>git clone ssh://git@&lt;服务器IP&gt;:&lt;SSH端口&gt;/&lt;用户名&gt;/my-blog.git
-</span></span></code></pre></div><p>两个容易踩的坑：</p>
+</span></span></code></pre></div><p>有两个坑我是实打实踩过的：</p>
 <ol>
 <li>
 <p><strong>容器里 Gitea 自带 SSH 服务和宿主 sshd 抢 22 端口</strong>，会导致容器反复重启。解决办法是在 compose 环境里关掉内置 SSH：</p>
@@ -244,7 +244,7 @@
 <hr>
 <h2 id="四服务器端只做同步和托管">四、服务器端：只做同步和托管</h2>
 <h3 id="1-部署脚本">1. 部署脚本</h3>
-<p>服务器上放一个 <code>deploy.sh</code>，做两件事：拉取最新仓库、把 <code>public/</code> 同步到站点目录。</p>
+<p>我在服务器上放了个 <code>deploy.sh</code>，就干两件事：拉取最新仓库、把 <code>public/</code> 同步到站点目录。</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-weight:bold;font-style:italic">#!/bin/bash
 </span></span></span><span style="display:flex;"><span><span style="color:#79c0ff">REPO_DIR</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;&lt;你的仓库路径&gt;&#34;</span>
 </span></span><span style="display:flex;"><span><span style="color:#79c0ff">SITE_DIR</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;&lt;nginx 站点目录&gt;&#34;</span>
@@ -264,7 +264,7 @@
 <p>服务器这一侧到此为止——没有 Hugo，没有构建，只有 Git、rsync、cron 和 nginx。</p>
 <hr>
 <h2 id="五一键发布脚本">五、一键发布脚本</h2>
-<p>写作端放一个脚本 <code>deploy-blog.sh</code>，四步串起来：生成 → 提交 → 推送 → 触发服务器同步。</p>
+<p>写作端再放个 <code>deploy-blog.sh</code>，把四步串成一步：生成 → 提交 → 推送 → 触发服务器同步。</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-weight:bold;font-style:italic">#!/bin/bash
 </span></span></span><span style="display:flex;"><span>set -e
 </span></span><span style="display:flex;"><span>

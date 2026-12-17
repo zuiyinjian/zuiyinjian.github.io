@@ -15,14 +15,16 @@
     
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Linux Ubuntu 设置及删除SWAP虚拟内存详细教程">
-	<meta name="twitter:description" content="Linux Ubuntu 设置及删除SWAP虚拟内存详细教程 设置SWAP 使用 free -m 命令查看当前系统 Swap 设置情况；
-root@SunPma ~ # free -m // 查看当前Swap设置情况（可以看到当前系统并没有虚拟内存） total used free shared buff/cache available Mem: 981 73 807 0 99 787 Swap: 0 0 0 root@SunPma ~ # mkdir /swap // 创建Swap文件夹 root@SunPma ~ # cd /swap // 进入Swap文件夹 root@SunPma ~/swap # dd if=/dev/zero of=swapfile bs=1M count=2048 // 创建一个2G的内存配置文件 2048&#43;0 records in 2048&#43;0 records out 2147483648 bytes (2.1 GB, 2.0 GiB) copied, 2.13948 s, 1.0 GB/s root@SunPma ~/swap # chmod 0600 swapfile // 设置为600权限 root@SunPma ~/swap # mkswap swapfile // 将配置文件转换成Swap文件 Setting up swapspace version 1, size = 2 GiB (2147479552 bytes) no label, UUID=&lt;UUID&gt; root@SunPma ~/swap # swapon swapfile // 激活Swap文件 root@SunPma ~/swap # free -m // 再次查看Swap情况，确定是否设置成功 total used free shared buff/cache available Mem: 981 74 67 0 839 761 Swap: 2047 0 2047 注意：设置完成后的虚拟内存会在重新启动后失效； 如果需要永久生效，可以修改 /etc/fstab 文件，在最后添加如下代码：">
+	<meta name="twitter:description" content="有台 Ubuntu 小机器内存就 1G 左右，跑着跑着就吃紧，动不动卡一下。没辙，只能给它加个 SWAP 顶一顶。下面这套流程是我自己一步步摸出来的——先加、再确认、最后不想用了怎么干净删掉，全记在这儿了。
+给 Ubuntu 加 SWAP，再顺手删掉 先把 SWAP 加上 我习惯先敲一下 free -m，看看当前 Swap 到底是个什么状态：
+root@SunPma ~ # free -m // 查看当前Swap设置情况（可以看到当前系统并没有虚拟内存） total used free shared buff/cache available Mem: 981 73 807 0 99 787 Swap: 0 0 0 root@SunPma ~ # mkdir /swap // 创建Swap文件夹 root@SunPma ~ # cd /swap // 进入Swap文件夹 root@SunPma ~/swap # dd if=/dev/zero of=swapfile bs=1M count=2048 // 创建一个2G的内存配置文件 2048&#43;0 records in 2048&#43;0 records out 2147483648 bytes (2.1 GB, 2.0 GiB) copied, 2.13948 s, 1.0 GB/s root@SunPma ~/swap # chmod 0600 swapfile // 设置为600权限 root@SunPma ~/swap # mkswap swapfile // 将配置文件转换成Swap文件 Setting up swapspace version 1, size = 2 GiB (2147479552 bytes) no label, UUID=&lt;UUID&gt; root@SunPma ~/swap # swapon swapfile // 激活Swap文件 root@SunPma ~/swap # free -m // 再次查看Swap情况，确定是否设置成功 total used free shared buff/cache available Mem: 981 74 67 0 839 761 Swap: 2047 0 2047 注意：这样设置完的虚拟内存重启之后就没了。想让它永久生效，得改 /etc/fstab，在最后面添上这么一行：">
 
     <meta property="og:url" content="https://blog.sydrz.com/posts/setup-swap-ubuntu/">
 	<meta property="og:site_name" content="我的 Hugo 博客">
 	<meta property="og:title" content="Linux Ubuntu 设置及删除SWAP虚拟内存详细教程">
-	<meta property="og:description" content="Linux Ubuntu 设置及删除SWAP虚拟内存详细教程 设置SWAP 使用 free -m 命令查看当前系统 Swap 设置情况；
-root@SunPma ~ # free -m // 查看当前Swap设置情况（可以看到当前系统并没有虚拟内存） total used free shared buff/cache available Mem: 981 73 807 0 99 787 Swap: 0 0 0 root@SunPma ~ # mkdir /swap // 创建Swap文件夹 root@SunPma ~ # cd /swap // 进入Swap文件夹 root@SunPma ~/swap # dd if=/dev/zero of=swapfile bs=1M count=2048 // 创建一个2G的内存配置文件 2048&#43;0 records in 2048&#43;0 records out 2147483648 bytes (2.1 GB, 2.0 GiB) copied, 2.13948 s, 1.0 GB/s root@SunPma ~/swap # chmod 0600 swapfile // 设置为600权限 root@SunPma ~/swap # mkswap swapfile // 将配置文件转换成Swap文件 Setting up swapspace version 1, size = 2 GiB (2147479552 bytes) no label, UUID=&lt;UUID&gt; root@SunPma ~/swap # swapon swapfile // 激活Swap文件 root@SunPma ~/swap # free -m // 再次查看Swap情况，确定是否设置成功 total used free shared buff/cache available Mem: 981 74 67 0 839 761 Swap: 2047 0 2047 注意：设置完成后的虚拟内存会在重新启动后失效； 如果需要永久生效，可以修改 /etc/fstab 文件，在最后添加如下代码：">
+	<meta property="og:description" content="有台 Ubuntu 小机器内存就 1G 左右，跑着跑着就吃紧，动不动卡一下。没辙，只能给它加个 SWAP 顶一顶。下面这套流程是我自己一步步摸出来的——先加、再确认、最后不想用了怎么干净删掉，全记在这儿了。
+给 Ubuntu 加 SWAP，再顺手删掉 先把 SWAP 加上 我习惯先敲一下 free -m，看看当前 Swap 到底是个什么状态：
+root@SunPma ~ # free -m // 查看当前Swap设置情况（可以看到当前系统并没有虚拟内存） total used free shared buff/cache available Mem: 981 73 807 0 99 787 Swap: 0 0 0 root@SunPma ~ # mkdir /swap // 创建Swap文件夹 root@SunPma ~ # cd /swap // 进入Swap文件夹 root@SunPma ~/swap # dd if=/dev/zero of=swapfile bs=1M count=2048 // 创建一个2G的内存配置文件 2048&#43;0 records in 2048&#43;0 records out 2147483648 bytes (2.1 GB, 2.0 GiB) copied, 2.13948 s, 1.0 GB/s root@SunPma ~/swap # chmod 0600 swapfile // 设置为600权限 root@SunPma ~/swap # mkswap swapfile // 将配置文件转换成Swap文件 Setting up swapspace version 1, size = 2 GiB (2147479552 bytes) no label, UUID=&lt;UUID&gt; root@SunPma ~/swap # swapon swapfile // 激活Swap文件 root@SunPma ~/swap # free -m // 再次查看Swap情况，确定是否设置成功 total used free shared buff/cache available Mem: 981 74 67 0 839 761 Swap: 2047 0 2047 注意：这样设置完的虚拟内存重启之后就没了。想让它永久生效，得改 /etc/fstab，在最后面添上这么一行：">
 	<meta property="og:locale" content="zh_cn">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
@@ -140,9 +142,10 @@ root@SunPma ~ # free -m // 查看当前Swap设置情况（可以看到当前系�
       </div>
     </header>
     <div class="post-content">
-      <h2 id="linux-ubuntu-设置及删除swap虚拟内存详细教程">Linux Ubuntu 设置及删除SWAP虚拟内存详细教程</h2>
-<h3 id="设置swap">设置SWAP</h3>
-<p>使用 <strong>free -m</strong> 命令查看当前系统 <strong>Swap</strong> 设置情况；</p>
+      <p>有台 Ubuntu 小机器内存就 1G 左右，跑着跑着就吃紧，动不动卡一下。没辙，只能给它加个 SWAP 顶一顶。下面这套流程是我自己一步步摸出来的——先加、再确认、最后不想用了怎么干净删掉，全记在这儿了。</p>
+<h2 id="给-ubuntu-加-swap再顺手删掉">给 Ubuntu 加 SWAP，再顺手删掉</h2>
+<h3 id="先把-swap-加上">先把 SWAP 加上</h3>
+<p>我习惯先敲一下 <code>free -m</code>，看看当前 Swap 到底是个什么状态：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span> root@SunPma ~ <span style="color:#8b949e;font-style:italic"># free -m      // 查看当前Swap设置情况（可以看到当前系统并没有虚拟内存）</span>
 </span></span><span style="display:flex;"><span>               total        used        free      shared  buff/cache   available
 </span></span><span style="display:flex;"><span> Mem:            <span style="color:#a5d6ff">981</span>          <span style="color:#a5d6ff">73</span>         <span style="color:#a5d6ff">807</span>           <span style="color:#a5d6ff">0</span>          <span style="color:#a5d6ff">99</span>         <span style="color:#a5d6ff">787</span>
@@ -169,14 +172,14 @@ root@SunPma ~ # free -m // 查看当前Swap设置情况（可以看到当前系�
 </span></span><span style="display:flex;"><span>               total        used        free      shared  buff/cache   available
 </span></span><span style="display:flex;"><span> Mem:            <span style="color:#a5d6ff">981</span>          <span style="color:#a5d6ff">74</span>          <span style="color:#a5d6ff">67</span>           <span style="color:#a5d6ff">0</span>         <span style="color:#a5d6ff">839</span>         <span style="color:#a5d6ff">761</span>
 </span></span><span style="display:flex;"><span> Swap:          <span style="color:#a5d6ff">2047</span>           <span style="color:#a5d6ff">0</span>        <span style="color:#a5d6ff">2047</span>
-</span></span></code></pre></div><p><strong>注意：设置完成后的虚拟内存会在重新启动后失效；</strong> 如果需要永久生效，可以修改 /etc/fstab 文件，在最后添加如下代码：</p>
+</span></span></code></pre></div><p>注意：这样设置完的虚拟内存<strong>重启之后就没了</strong>。想让它永久生效，得改 <code>/etc/fstab</code>，在最后面添上这么一行：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span> // 编辑<span style="color:#a5d6ff">`</span>/etc/fstab<span style="color:#a5d6ff">`</span>文件
 </span></span><span style="display:flex;"><span> vi /etc/fstab
 </span></span><span style="display:flex;"><span> 
 </span></span><span style="display:flex;"><span> // 在最后添加以下代码
 </span></span><span style="display:flex;"><span> /swap/swapfile swap swap defaults <span style="color:#a5d6ff">0</span> <span style="color:#a5d6ff">0</span>
-</span></span></code></pre></div><h3 id="删除swap">删除SWAP</h3>
-<p>使用 <strong>free -m</strong> 命令查看系统 <strong>Swap</strong> 设置情况；</p>
+</span></span></code></pre></div><h3 id="不想要了怎么删">不想要了怎么删</h3>
+<p>删之前我还是先 <code>free -m</code> 看一眼现在挂了多少，心里有数再动手：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span> root@SunPma ~ <span style="color:#8b949e;font-style:italic"># free -m             // 查看当前Swap设置情况（当前系统设置有1162MB的虚拟内存）</span>
 </span></span><span style="display:flex;"><span>               total        used        free      shared  buff/cache   available
 </span></span><span style="display:flex;"><span> Mem:            <span style="color:#a5d6ff">981</span>         <span style="color:#a5d6ff">270</span>         <span style="color:#a5d6ff">240</span>           <span style="color:#a5d6ff">6</span>         <span style="color:#a5d6ff">470</span>         <span style="color:#a5d6ff">564</span>
@@ -191,7 +194,8 @@ root@SunPma ~ # free -m // 查看当前Swap设置情况（可以看到当前系�
 </span></span><span style="display:flex;"><span> root@SunPma ~ <span style="color:#8b949e;font-style:italic"># rm /swapfile        // 删除Swap分区文件</span>
 </span></span><span style="display:flex;"><span> 
 </span></span><span style="display:flex;"><span> root@SunPma ~ <span style="color:#8b949e;font-style:italic"># vi /etc/fstab       // 删除开机启动项目</span>
-</span></span></code></pre></div>
+</span></span></code></pre></div><p>踩坑心得：<code>/swap/swapfile</code> 这个路径得和 <code>fstab</code> 里写的一致，删的时候也一样——先 <code>swapoff</code> 再删文件，顺序反了容易出乱子。2G 的 SWAP 对 1G 内存的小机器来说差不多够用了，别贪多占着磁盘😂</p>
+
     </div>
     <div class="post-footer">
       

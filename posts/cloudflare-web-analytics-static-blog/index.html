@@ -15,26 +15,24 @@
     
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="给静态博客加上访客统计：Cloudflare Web Analytics 接入记">
-	<meta name="twitter:description" content="静态博客没有后端，装不了统计插件。这篇记录我给博客接上访客统计的全过程——为什么选 Cloudflare Web Analytics、灰云橙云的区别、怎么拿到 token、脚本往哪放，以及中途踩的一个 git 坑。文中的 token、域名、内网地址均已用占位符替换。
-为什么选 Cloudflare Web Analytics 博客是纯静态的（Hugo 生成，GitHub Pages 托管），可选的方案大概三类：
-方案 费用 隐私 国内加载 结论 Cloudflare Web Analytics 免费、无浏览量上限 无 Cookie、无指纹 脚本很轻 ✅ 最合适 Google Analytics 免费 有 Cookie、需隐私弹窗 经常加载失败 放弃 Umami 自托管 免费 数据自主 取决于服务器 要额外维护 我域名本来就在 Cloudflare，Web Analytics 又是免费的、不采集 Cookie，还能看到热门页面、来源、地域分布——没有理由不选它。
-一个前提要先讲清楚：它的统计靠页面里一段 JS 信标（beacon），不是服务器日志分析。所以装了广告拦截器的访客会漏统计，这是所有 JS 统计的通病。
-绕不开的一课：灰云和橙云 接入时卡了半天，根源就是没搞清楚这两个概念。
+	<meta name="twitter:description" content="博客建起来有阵子了，我一直好奇到底有没有人看、都从哪儿摸过来的。可它是纯静态的，没后端，装不了那种统计插件。折腾一圈下来，最后用 Cloudflare Web Analytics 搞定了，过程里还顺手踩了个 git 的坑。这篇就把为什么选它、灰云橙云那点事、token 怎么拿、脚本往哪塞，还有那个坑，从头捋一遍。文中的 token、域名、内网地址我都用占位符替换了。
+为啥最后选了 Cloudflare Web Analytics 我博客是纯静态的（Hugo 生成，GitHub Pages 托管），能选的方案大概三类：
+方案 费用 隐私 国内加载 结论 Cloudflare Web Analytics 免费、无浏览量上限 无 Cookie、无指纹 脚本很轻 ✅ 最合适 Google Analytics 免费 有 Cookie、需隐私弹窗 经常加载失败 放弃 Umami 自托管 免费 数据自主 取决于服务器 要额外维护 我域名本来就在 Cloudflare，Web Analytics 又免费、不采集 Cookie，还能看热门页面、来源、地域分布——实在没理由不选它。
+有个前提得先说清楚：它的统计靠页面里一段 JS 信标（beacon），不是分析服务器日志。所以装了广告拦截器的访客会漏统计，这是所有 JS 统计的通病，认了。
+绕不开的一课：灰云和橙云 接入时我卡了半天，根源就是这俩概念没搞明白。
 Cloudflare 里每个域名记录有两种状态：
-灰云（DNS only）：Cloudflare 只做域名解析，把域名翻译成 IP，访客直接连你的源站。流量不过 Cloudflare。 橙云（Proxied）：访客先连 Cloudflare，再由它转发到源站。流量经过 Cloudflare，隐藏真实 IP、有 CDN 加速，还能自动修改页面内容。 关键点来了：
-Web Analytics 的&#34;自动注入&#34;只对橙云有效——因为只有流量经过 Cloudflare，它才能在返回的 HTML 里塞进统计脚本。">
+灰云（DNS only）：Cloudflare 只做域名解析，把域名翻译成 IP，访客直接连你的源站。流量不过 Cloudflare。 橙云（Proxied）：访客先连 Cloudflare，再由它转发到源站。流量经过 Cloudflare，隐藏真实 IP、有 CDN 加速，还能自动修改页面内容。 关键点来了：">
 
     <meta property="og:url" content="https://blog.sydrz.com/posts/cloudflare-web-analytics-static-blog/">
 	<meta property="og:site_name" content="我的 Hugo 博客">
 	<meta property="og:title" content="给静态博客加上访客统计：Cloudflare Web Analytics 接入记">
-	<meta property="og:description" content="静态博客没有后端，装不了统计插件。这篇记录我给博客接上访客统计的全过程——为什么选 Cloudflare Web Analytics、灰云橙云的区别、怎么拿到 token、脚本往哪放，以及中途踩的一个 git 坑。文中的 token、域名、内网地址均已用占位符替换。
-为什么选 Cloudflare Web Analytics 博客是纯静态的（Hugo 生成，GitHub Pages 托管），可选的方案大概三类：
-方案 费用 隐私 国内加载 结论 Cloudflare Web Analytics 免费、无浏览量上限 无 Cookie、无指纹 脚本很轻 ✅ 最合适 Google Analytics 免费 有 Cookie、需隐私弹窗 经常加载失败 放弃 Umami 自托管 免费 数据自主 取决于服务器 要额外维护 我域名本来就在 Cloudflare，Web Analytics 又是免费的、不采集 Cookie，还能看到热门页面、来源、地域分布——没有理由不选它。
-一个前提要先讲清楚：它的统计靠页面里一段 JS 信标（beacon），不是服务器日志分析。所以装了广告拦截器的访客会漏统计，这是所有 JS 统计的通病。
-绕不开的一课：灰云和橙云 接入时卡了半天，根源就是没搞清楚这两个概念。
+	<meta property="og:description" content="博客建起来有阵子了，我一直好奇到底有没有人看、都从哪儿摸过来的。可它是纯静态的，没后端，装不了那种统计插件。折腾一圈下来，最后用 Cloudflare Web Analytics 搞定了，过程里还顺手踩了个 git 的坑。这篇就把为什么选它、灰云橙云那点事、token 怎么拿、脚本往哪塞，还有那个坑，从头捋一遍。文中的 token、域名、内网地址我都用占位符替换了。
+为啥最后选了 Cloudflare Web Analytics 我博客是纯静态的（Hugo 生成，GitHub Pages 托管），能选的方案大概三类：
+方案 费用 隐私 国内加载 结论 Cloudflare Web Analytics 免费、无浏览量上限 无 Cookie、无指纹 脚本很轻 ✅ 最合适 Google Analytics 免费 有 Cookie、需隐私弹窗 经常加载失败 放弃 Umami 自托管 免费 数据自主 取决于服务器 要额外维护 我域名本来就在 Cloudflare，Web Analytics 又免费、不采集 Cookie，还能看热门页面、来源、地域分布——实在没理由不选它。
+有个前提得先说清楚：它的统计靠页面里一段 JS 信标（beacon），不是分析服务器日志。所以装了广告拦截器的访客会漏统计，这是所有 JS 统计的通病，认了。
+绕不开的一课：灰云和橙云 接入时我卡了半天，根源就是这俩概念没搞明白。
 Cloudflare 里每个域名记录有两种状态：
-灰云（DNS only）：Cloudflare 只做域名解析，把域名翻译成 IP，访客直接连你的源站。流量不过 Cloudflare。 橙云（Proxied）：访客先连 Cloudflare，再由它转发到源站。流量经过 Cloudflare，隐藏真实 IP、有 CDN 加速，还能自动修改页面内容。 关键点来了：
-Web Analytics 的&#34;自动注入&#34;只对橙云有效——因为只有流量经过 Cloudflare，它才能在返回的 HTML 里塞进统计脚本。">
+灰云（DNS only）：Cloudflare 只做域名解析，把域名翻译成 IP，访客直接连你的源站。流量不过 Cloudflare。 橙云（Proxied）：访客先连 Cloudflare，再由它转发到源站。流量经过 Cloudflare，隐藏真实 IP、有 CDN 加速，还能自动修改页面内容。 关键点来了：">
 	<meta property="og:locale" content="zh_cn">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
@@ -154,9 +152,9 @@ Web Analytics 的&#34;自动注入&#34;只对橙云有效——因为只有流�
       </div>
     </header>
     <div class="post-content">
-      <p>静态博客没有后端，装不了统计插件。这篇记录我给博客接上访客统计的全过程——为什么选 Cloudflare Web Analytics、灰云橙云的区别、怎么拿到 token、脚本往哪放，以及中途踩的一个 git 坑。文中的 token、域名、内网地址均已用占位符替换。</p>
-<h2 id="为什么选-cloudflare-web-analytics">为什么选 Cloudflare Web Analytics</h2>
-<p>博客是纯静态的（Hugo 生成，GitHub Pages 托管），可选的方案大概三类：</p>
+      <p>博客建起来有阵子了，我一直好奇到底有没有人看、都从哪儿摸过来的。可它是纯静态的，没后端，装不了那种统计插件。折腾一圈下来，最后用 Cloudflare Web Analytics 搞定了，过程里还顺手踩了个 git 的坑。这篇就把为什么选它、灰云橙云那点事、token 怎么拿、脚本往哪塞，还有那个坑，从头捋一遍。文中的 token、域名、内网地址我都用占位符替换了。</p>
+<h2 id="为啥最后选了-cloudflare-web-analytics">为啥最后选了 Cloudflare Web Analytics</h2>
+<p>我博客是纯静态的（Hugo 生成，GitHub Pages 托管），能选的方案大概三类：</p>
 <table>
 	<thead>
 			<tr>
@@ -191,10 +189,10 @@ Web Analytics 的&#34;自动注入&#34;只对橙云有效——因为只有流�
 			</tr>
 	</tbody>
 </table>
-<p>我域名本来就在 Cloudflare，Web Analytics 又是免费的、不采集 Cookie，还能看到热门页面、来源、地域分布——没有理由不选它。</p>
-<p>一个前提要先讲清楚：<strong>它的统计靠页面里一段 JS 信标（beacon）</strong>，不是服务器日志分析。所以装了广告拦截器的访客会漏统计，这是所有 JS 统计的通病。</p>
+<p>我域名本来就在 Cloudflare，Web Analytics 又免费、不采集 Cookie，还能看热门页面、来源、地域分布——实在没理由不选它。</p>
+<p>有个前提得先说清楚：<strong>它的统计靠页面里一段 JS 信标（beacon）</strong>，不是分析服务器日志。所以装了广告拦截器的访客会漏统计，这是所有 JS 统计的通病，认了。</p>
 <h2 id="绕不开的一课灰云和橙云">绕不开的一课：灰云和橙云</h2>
-<p>接入时卡了半天，根源就是没搞清楚这两个概念。</p>
+<p>接入时我卡了半天，根源就是这俩概念没搞明白。</p>
 <p>Cloudflare 里每个域名记录有两种状态：</p>
 <ul>
 <li><strong>灰云（DNS only）</strong>：Cloudflare 只做域名解析，把域名翻译成 IP，访客直接连你的源站。流量不过 Cloudflare。</li>
@@ -204,11 +202,11 @@ Web Analytics 的&#34;自动注入&#34;只对橙云有效——因为只有流�
 <blockquote>
 <p><strong>Web Analytics 的&quot;自动注入&quot;只对橙云有效</strong>——因为只有流量经过 Cloudflare，它才能在返回的 HTML 里塞进统计脚本。</p>
 </blockquote>
-<p>但我的站托管在 GitHub Pages 上，<strong>必须用灰云</strong>。因为 GitHub Pages 自己会签证书，套上橙云后 Cloudflare 也要签，两边互相重定向，网站直接打不开（循环重定向）。所以当初配 DNS 时特意选了灰云，这是正确且必要的。</p>
-<p>两个需求就冲突了：GitHub Pages 要灰云，自动统计要橙云。解决办法只有一个——<strong>走手动模式，自己把脚本放进网页</strong>。Cloudflare 对非代理站点是支持的（上限 10 个），只是不给自动注入而已。</p>
+<p>坏就坏在我的站托管在 GitHub Pages 上，<strong>必须用灰云</strong>。GitHub Pages 自己会签证书，套上橙云后 Cloudflare 也要签，两边互相重定向，网站直接打不开（循环重定向）。所以当初配 DNS 时我特意选了灰云，这是对的，也是必须的。</p>
+<p>这下俩需求打架了：GitHub Pages 要灰云，自动统计要橙云。解法只有一个——<strong>走手动模式，自己把脚本塞进网页</strong>。Cloudflare 对非代理站点是支持的（上限 10 个），只是不给你自动注入而已。</p>
 <h2 id="拿-token-的正确姿势">拿 token 的正确姿势</h2>
-<p>在 Cloudflare 后台走&quot;添加站点&quot;的向导时，如果它检测到你的域名在账号下，会默认走&quot;自动安装&quot;——对灰云无效，而且<strong>这时候页面上看不到 token</strong>。</p>
-<p>token 藏在 <strong>Manage site</strong> 里：</p>
+<p>在 Cloudflare 后台走&quot;添加站点&quot;向导时，如果它发现你域名在账号下，会默认走&quot;自动安装&quot;——对灰云没用，而且<strong>这时候页面上看不到 token</strong>。</p>
+<p>我找了半天，token 其实藏在 <strong>Manage site</strong> 里：</p>
 <ol>
 <li>打开 Web Analytics 页面，找到你添加的站点</li>
 <li>点那一行的 <code>⋯</code> → <strong>Manage site</strong></li>
@@ -225,26 +223,26 @@ Web Analytics 的&#34;自动注入&#34;只对橙云有效——因为只有流�
 </span></span><span style="display:flex;"><span>&lt;<span style="color:#7ee787">script</span> type<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#39;module&#39;</span> src<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#39;https://static.cloudflareinsights.com/beacon.min.js&#39;</span>
 </span></span><span style="display:flex;"><span>  data-cf-beacon<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#39;{&#34;token&#34;: &#34;&lt;你的token&gt;&#34;}&#39;</span>&gt;&lt;/<span style="color:#7ee787">script</span>&gt;
 </span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">&lt;!-- End Cloudflare Web Analytics --&gt;</span>
-</span></span></code></pre></div><p>那个 32 位的 <code>&lt;你的token&gt;</code> 就是关键。顺带一提，切换这个选项<strong>只影响脚本加载方式，不会动你的 DNS、不会把灰云变橙云</strong>，放心改。</p>
+</span></span></code></pre></div><p>那串 32 位的 <code>&lt;你的token&gt;</code> 就是关键。顺带说一句，切这个选项<strong>只影响脚本加载方式，不会动你的 DNS、不会把灰云变橙云</strong>，放心改。</p>
 <h2 id="脚本往哪放layout-覆盖的坑">脚本往哪放：layout 覆盖的坑</h2>
-<p>拿到代码后，要把它插进 Hugo 生成的所有页面。最直接的想法是改主题的 <code>baseof.html</code>，把脚本加到 <code>&lt;/body&gt;</code> 前——但这里有个坑：</p>
+<p>拿到代码后，得把它插进 Hugo 生成的所有页面。最直觉的想法是改主题的 <code>baseof.html</code>，把脚本加到 <code>&lt;/body&gt;</code> 前——但这里有个坑：</p>
 <blockquote>
 <p>主题是 <strong>git submodule</strong>，直接改主题文件，主仓库跟踪不到，以后更新主题就没了。</p>
 </blockquote>
-<p>正确做法是用 <strong>Hugo 的布局覆盖机制</strong>：在主仓库根目录建 <code>layouts/_default/baseof.html</code>，内容照抄主题的模板，在 <code>&lt;/body&gt;</code> 前加上那段脚本。Hugo 构建时会优先用主仓库的这份，submodule 怎么更新都不影响。</p>
+<p>正确做法是用 <strong>Hugo 的布局覆盖机制</strong>：在主仓库根目录建 <code>layouts/_default/baseof.html</code>，内容照抄主题的模板，在 <code>&lt;/body&gt;</code> 前加上那段脚本。这样 Hugo 构建时会优先用主仓库这份，submodule 怎么更新都不影响。</p>
 <p>然后照常生成静态页，验证脚本确实注入了：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>hugo -b <span style="color:#a5d6ff">&#34;&lt;你的baseURL&gt;&#34;</span> --cleanDestinationDir
 </span></span><span style="display:flex;"><span>grep -rl <span style="color:#a5d6ff">&#39;cloudflareinsights.com/beacon.min.js&#39;</span> public --include<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#39;*.html&#39;</span> | wc -l
-</span></span></code></pre></div><p>文章首页、文章页都会带上脚本。分类页、标签页和跳转页有没有无所谓——访客真正会停留的是正文。</p>
+</span></span></code></pre></div><p>文章首页、文章页都会带上脚本。分类页、标签页、跳转页有没有无所谓——访客真正会停留的是正文。</p>
 <h2 id="中途踩的-git-坑">中途踩的 git 坑</h2>
-<p>推送时遇到一个有意思的问题：一键发布脚本明明打印了&quot;推送成功&quot;，但公网死活不更新。</p>
-<p>查下来发现，脚本里写的是 <code>git push | tail -3</code>——管道会吞掉 push 的退出码，所以<strong>推送被拒绝了，脚本却误报成功</strong>。</p>
-<p>真正的原因是分叉：我之前在 GitHub 网页上手动创建过一个 <code>CNAME</code> 文件，产生了一个本地没有的提交，导致本地 push 是非快进的，被服务端拒绝。</p>
-<p>处理方法：</p>
+<p>推送时碰到个挺有意思的事：一键发布脚本明明打印了&quot;推送成功&quot;，可公网死活不更新。</p>
+<p>查下来发现，脚本里写的是 <code>git push | tail -3</code>——管道把 push 的退出码吞了，所以<strong>推送其实被拒绝了，脚本却误报成功</strong>。</p>
+<p>真正原因是分叉：我之前在 GitHub 网页上手动建过一个 <code>CNAME</code> 文件，产生了一个本地没有的提交，导致本地 push 是非快进的，被服务端拒了。</p>
+<p>处理办法：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>git fetch github main
 </span></span><span style="display:flex;"><span>git rebase github/main   <span style="color:#8b949e;font-style:italic"># 把远端多出来的提交并进来</span>
 </span></span><span style="display:flex;"><span>git push github main
-</span></span></code></pre></div><p>内网仓库如果也被 rebase 改写了历史，用 <code>--force-with-lease</code> 对齐——它会确认远端没被别人动过才覆盖，比直接 <code>-f</code> 安全：</p>
+</span></span></code></pre></div><p>内网仓库要是也被 rebase 改写了历史，用 <code>--force-with-lease</code> 对齐——它会确认远端没被别人动过才覆盖，比直接 <code>-f</code> 安全：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>git push --force-with-lease origin main
 </span></span></code></pre></div><p>最后确认本地、内网、GitHub 三方 HEAD 一致，工作区干净。GitHub Actions 重新构建后，用 curl 抓一下真实页面，看到 token 就说明彻底生效了。</p>
 <h2 id="怎么查看数据">怎么查看数据</h2>
@@ -257,8 +255,8 @@ Web Analytics 的&#34;自动注入&#34;只对橙云有效——因为只有流�
 <li>顶部可切换时间范围</li>
 <li>附带 Core Web Vitals（LCP、CLS 等），能看出页面加载快不快</li>
 </ul>
-<p>数据<strong>不是实时的</strong>，有延迟，通常几分钟到几小时才汇总。想验证是否生效，用无痕窗口访问几次自己的博客，过几分钟再回来看数字有没有涨。</p>
-<p>它是无 Cookie 统计，看不到&quot;具体是谁&quot;，只有汇总数字——这既是隐私友好的体现，也是免费的原因。</p>
+<p>数据<strong>不是实时的</strong>，有延迟，通常几分钟到几小时才汇总。想验证生效没，用无痕窗口访问几次自己博客，过几分钟回来看数字涨没涨。</p>
+<p>它是无 Cookie 统计，看不到&quot;具体是谁&quot;，只有汇总数字——这既是隐私友好的地方，也是免费的原因。</p>
 <h2 id="小结">小结</h2>
 <p>整个流程走下来，核心就三点：</p>
 <ol>
@@ -266,7 +264,7 @@ Web Analytics 的&#34;自动注入&#34;只对橙云有效——因为只有流�
 <li>GitHub Pages 必须灰云，所以统计要走手动 beacon 模式，token 在 Manage site 里切</li>
 <li>脚本放进主仓库的 <code>layouts/_default/baseof.html</code>，绕开 submodule 的坑</li>
 </ol>
-<p>唯一要留意的坑是发布脚本——如果你也写了 <code>git push | tail</code> 这种管道，记得检查退出码，别让&quot;成功&quot;的假象骗了你。</p>
+<p>唯一要盯紧的坑就是发布脚本——你要是也写了 <code>git push | tail</code> 这种管道，记得查退出码，别让那个&quot;成功&quot;的假象给骗了😂</p>
 
     </div>
     <div class="post-footer">

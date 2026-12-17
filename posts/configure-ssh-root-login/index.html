@@ -15,14 +15,24 @@
     
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="配置Debian11服务器允许root用户远程SSH登录">
-	<meta name="twitter:description" content="安装 Vim apt-get install vim 用 Vim 打开并修改 /etc/ssh/sshd_config 文件 将 PermitRootLogin 设置为 yes，PasswordAuthentication 设置为 yes 即可，然后用 :wq 保存退出。
-vim /etc/ssh/sshd_config PermitRootLogin yes PasswordAuthentication yes 重启 SSH 服务 /etc/init.d/ssh restart">
+	<meta name="twitter:description" content="玩客云那台 Debian 刚刷好，我用 root 账号 ssh 登进去，结果直接吃了个闭门羹——默认压根不让 root 远程登录。折腾半天发现就差两行配置，顺手记一下，免得下回又抓瞎。
+先把 Vim 装上 没编辑器改个啥？第一步老老实实装 Vim：
+apt-get install vim 改 sshd_config，把 root 登录放开 核心就改 /etc/ssh/sshd_config 这个文件。先用 Vim 打开它：
+vim /etc/ssh/sshd_config PermitRootLogin yes PasswordAuthentication yes 进去之后找到这两行，把 PermitRootLogin 设成 yes，PasswordAuthentication 也设成 yes。别光改完就跑，记得 :wq 保存退出，不然白忙活。
+重启一下 SSH 才生效 改完配置不会自动生效，得把 SSH 服务重启一下：
+/etc/init.d/ssh restart 然后重新拿 root 连一次，能登进去就算成了。
+踩坑心得：这俩开关一个管&#34;允不允许 root 登&#34;，一个管&#34;能不能用密码登&#34;，缺哪个都连不上。改之前最好留一个已经登录的会话别断，万一把自己锁门外就尴尬了😂">
 
     <meta property="og:url" content="https://blog.sydrz.com/posts/configure-ssh-root-login/">
 	<meta property="og:site_name" content="我的 Hugo 博客">
 	<meta property="og:title" content="配置Debian11服务器允许root用户远程SSH登录">
-	<meta property="og:description" content="安装 Vim apt-get install vim 用 Vim 打开并修改 /etc/ssh/sshd_config 文件 将 PermitRootLogin 设置为 yes，PasswordAuthentication 设置为 yes 即可，然后用 :wq 保存退出。
-vim /etc/ssh/sshd_config PermitRootLogin yes PasswordAuthentication yes 重启 SSH 服务 /etc/init.d/ssh restart">
+	<meta property="og:description" content="玩客云那台 Debian 刚刷好，我用 root 账号 ssh 登进去，结果直接吃了个闭门羹——默认压根不让 root 远程登录。折腾半天发现就差两行配置，顺手记一下，免得下回又抓瞎。
+先把 Vim 装上 没编辑器改个啥？第一步老老实实装 Vim：
+apt-get install vim 改 sshd_config，把 root 登录放开 核心就改 /etc/ssh/sshd_config 这个文件。先用 Vim 打开它：
+vim /etc/ssh/sshd_config PermitRootLogin yes PasswordAuthentication yes 进去之后找到这两行，把 PermitRootLogin 设成 yes，PasswordAuthentication 也设成 yes。别光改完就跑，记得 :wq 保存退出，不然白忙活。
+重启一下 SSH 才生效 改完配置不会自动生效，得把 SSH 服务重启一下：
+/etc/init.d/ssh restart 然后重新拿 root 连一次，能登进去就算成了。
+踩坑心得：这俩开关一个管&#34;允不允许 root 登&#34;，一个管&#34;能不能用密码登&#34;，缺哪个都连不上。改之前最好留一个已经登录的会话别断，万一把自己锁门外就尴尬了😂">
 	<meta property="og:locale" content="zh_cn">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
@@ -140,17 +150,23 @@ vim /etc/ssh/sshd_config PermitRootLogin yes PasswordAuthentication yes 重启 S
       </div>
     </header>
     <div class="post-content">
-      <h2 id="安装-vim">安装 Vim</h2>
+      <p>玩客云那台 Debian 刚刷好，我用 root 账号 ssh 登进去，结果直接吃了个闭门羹——默认压根不让 root 远程登录。折腾半天发现就差两行配置，顺手记一下，免得下回又抓瞎。</p>
+<h2 id="先把-vim-装上">先把 Vim 装上</h2>
+<p>没编辑器改个啥？第一步老老实实装 Vim：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>apt-get install vim
-</span></span></code></pre></div><h2 id="用-vim-打开并修改-etcsshsshd_config-文件">用 Vim 打开并修改 /etc/ssh/sshd_config 文件</h2>
-<p>将 <code>PermitRootLogin</code> 设置为 <code>yes</code>，<code>PasswordAuthentication</code> 设置为 <code>yes</code> 即可，然后用 <code>:wq</code> 保存退出。</p>
+</span></span></code></pre></div><h2 id="改-sshd_config把-root-登录放开">改 sshd_config，把 root 登录放开</h2>
+<p>核心就改 <code>/etc/ssh/sshd_config</code> 这个文件。先用 Vim 打开它：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>vim /etc/ssh/sshd_config
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>PermitRootLogin yes
 </span></span><span style="display:flex;"><span>PasswordAuthentication yes
-</span></span></code></pre></div><h2 id="重启-ssh-服务">重启 SSH 服务</h2>
+</span></span></code></pre></div><p>进去之后找到这两行，把 <code>PermitRootLogin</code> 设成 <code>yes</code>，<code>PasswordAuthentication</code> 也设成 <code>yes</code>。别光改完就跑，记得 <code>:wq</code> 保存退出，不然白忙活。</p>
+<h2 id="重启一下-ssh-才生效">重启一下 SSH 才生效</h2>
+<p>改完配置不会自动生效，得把 SSH 服务重启一下：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>/etc/init.d/ssh restart
-</span></span></code></pre></div>
+</span></span></code></pre></div><p>然后重新拿 root 连一次，能登进去就算成了。</p>
+<p>踩坑心得：这俩开关一个管&quot;允不允许 root 登&quot;，一个管&quot;能不能用密码登&quot;，缺哪个都连不上。改之前最好留一个已经登录的会话别断，万一把自己锁门外就尴尬了😂</p>
+
     </div>
     <div class="post-footer">
       

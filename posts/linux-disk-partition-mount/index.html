@@ -15,18 +15,22 @@
     
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Linux 磁盘分区、格式化、目录挂载">
-	<meta name="twitter:description" content="实验环境：Citrix 虚拟化，RHEL6.4 系统环境。 本文目的：熟悉 Linux 的基本磁盘分区、格式化、目录挂载。
-显示当前主机目录 磁盘分区 磁盘格式化 挂载目录 1. 显示当前主机目录 命令 df -h：
-[root@localhost ~]# df -h Filesystem Size Used Avail Use% Mounted on /dev/mapper/VolGroup-lv_root 26G 2.9G 22G 13% / tmpfs 1.9G 0 1.9G 0% /dev/shm /dev/xvda1 485M 32M 428M 7% /boot 2. 磁盘分区 2.1 显示机器当前的磁盘 命令 fdisk -l：
-[root@localhost ~]# fdisk -l /dev/xvdb Disk /dev/xvdb: 53.7 GB, 53687091200 bytes 255 heads, 63 sectors/track, 6527 cylinders Units = cylinders of 16065 * 512 = 8225280 bytes Sector size (logical/physical): 512 bytes / 512 bytes I/O size (minimum/optimal): 512 bytes / 512 bytes Disk identifier: 0x00000000 注：这里已经知道新增磁盘为 /dev/xvdb，就直接指定了，以缩减显示篇幅。">
+	<meta name="twitter:description" content="给虚拟机加了块盘，本以为几分钟搞定，结果在 fdisk 里一顿敲，心里还是有点没底😂 干脆把整套流程记下来：分区、格式化、挂载，从头走一遍就踏实了。
+实验环境：Citrix 虚拟化，RHEL6.4 系统环境。
+目的就一个：把 Linux 的基本磁盘分区、格式化、目录挂载这套流程走通。
+显示当前主机目录 磁盘分区 磁盘格式化 挂载目录 1. 先看看现在的磁盘用成啥样了 先敲个 df -h 看一眼：
+[root@localhost ~]# df -h Filesystem Size Used Avail Use% Mounted on /dev/mapper/VolGroup-lv_root 26G 2.9G 22G 13% / tmpfs 1.9G 0 1.9G 0% /dev/shm /dev/xvda1 485M 32M 428M 7% /boot 2. 给新盘分区 2.1 先确认新盘是哪块 命令 fdisk -l：
+[root@localhost ~]# fdisk -l /dev/xvdb Disk /dev/xvdb: 53.7 GB, 53687091200 bytes 255 heads, 63 sectors/track, 6527 cylinders Units = cylinders of 16065 * 512 = 8225280 bytes Sector size (logical/physical): 512 bytes / 512 bytes I/O size (minimum/optimal): 512 bytes / 512 bytes Disk identifier: 0x00000000 我这边已经知道新盘是 /dev/xvdb，就直接指定了，省点篇幅。">
 
     <meta property="og:url" content="https://blog.sydrz.com/posts/linux-disk-partition-mount/">
 	<meta property="og:site_name" content="我的 Hugo 博客">
 	<meta property="og:title" content="Linux 磁盘分区、格式化、目录挂载">
-	<meta property="og:description" content="实验环境：Citrix 虚拟化，RHEL6.4 系统环境。 本文目的：熟悉 Linux 的基本磁盘分区、格式化、目录挂载。
-显示当前主机目录 磁盘分区 磁盘格式化 挂载目录 1. 显示当前主机目录 命令 df -h：
-[root@localhost ~]# df -h Filesystem Size Used Avail Use% Mounted on /dev/mapper/VolGroup-lv_root 26G 2.9G 22G 13% / tmpfs 1.9G 0 1.9G 0% /dev/shm /dev/xvda1 485M 32M 428M 7% /boot 2. 磁盘分区 2.1 显示机器当前的磁盘 命令 fdisk -l：
-[root@localhost ~]# fdisk -l /dev/xvdb Disk /dev/xvdb: 53.7 GB, 53687091200 bytes 255 heads, 63 sectors/track, 6527 cylinders Units = cylinders of 16065 * 512 = 8225280 bytes Sector size (logical/physical): 512 bytes / 512 bytes I/O size (minimum/optimal): 512 bytes / 512 bytes Disk identifier: 0x00000000 注：这里已经知道新增磁盘为 /dev/xvdb，就直接指定了，以缩减显示篇幅。">
+	<meta property="og:description" content="给虚拟机加了块盘，本以为几分钟搞定，结果在 fdisk 里一顿敲，心里还是有点没底😂 干脆把整套流程记下来：分区、格式化、挂载，从头走一遍就踏实了。
+实验环境：Citrix 虚拟化，RHEL6.4 系统环境。
+目的就一个：把 Linux 的基本磁盘分区、格式化、目录挂载这套流程走通。
+显示当前主机目录 磁盘分区 磁盘格式化 挂载目录 1. 先看看现在的磁盘用成啥样了 先敲个 df -h 看一眼：
+[root@localhost ~]# df -h Filesystem Size Used Avail Use% Mounted on /dev/mapper/VolGroup-lv_root 26G 2.9G 22G 13% / tmpfs 1.9G 0 1.9G 0% /dev/shm /dev/xvda1 485M 32M 428M 7% /boot 2. 给新盘分区 2.1 先确认新盘是哪块 命令 fdisk -l：
+[root@localhost ~]# fdisk -l /dev/xvdb Disk /dev/xvdb: 53.7 GB, 53687091200 bytes 255 heads, 63 sectors/track, 6527 cylinders Units = cylinders of 16065 * 512 = 8225280 bytes Sector size (logical/physical): 512 bytes / 512 bytes I/O size (minimum/optimal): 512 bytes / 512 bytes Disk identifier: 0x00000000 我这边已经知道新盘是 /dev/xvdb，就直接指定了，省点篇幅。">
 	<meta property="og:locale" content="zh_cn">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
@@ -142,24 +146,25 @@
       </div>
     </header>
     <div class="post-content">
-      <p>实验环境：Citrix 虚拟化，RHEL6.4 系统环境。
-本文目的：熟悉 Linux 的基本磁盘分区、格式化、目录挂载。</p>
+      <p>给虚拟机加了块盘，本以为几分钟搞定，结果在 fdisk 里一顿敲，心里还是有点没底😂 干脆把整套流程记下来：分区、格式化、挂载，从头走一遍就踏实了。</p>
+<p>实验环境：Citrix 虚拟化，RHEL6.4 系统环境。</p>
+<p>目的就一个：把 Linux 的基本磁盘分区、格式化、目录挂载这套流程走通。</p>
 <ol>
-<li><a href="https://www.cnblogs.com/jyzhao/p/4778657.html#1">显示当前主机目录</a></li>
-<li><a href="https://www.cnblogs.com/jyzhao/p/4778657.html#2">磁盘分区</a></li>
-<li><a href="https://www.cnblogs.com/jyzhao/p/4778657.html#3">磁盘格式化</a></li>
-<li><a href="https://www.cnblogs.com/jyzhao/p/4778657.html#4">挂载目录</a></li>
+<li>显示当前主机目录</li>
+<li>磁盘分区</li>
+<li>磁盘格式化</li>
+<li>挂载目录</li>
 </ol>
-<h2 id="1-显示当前主机目录">1. 显示当前主机目录</h2>
-<p>命令 <code>df -h</code>：</p>
+<h2 id="1-先看看现在的磁盘用成啥样了">1. 先看看现在的磁盘用成啥样了</h2>
+<p>先敲个 <code>df -h</code> 看一眼：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#ff7b72;font-weight:bold">[</span>root@localhost ~<span style="color:#ff7b72;font-weight:bold">]</span><span style="color:#8b949e;font-style:italic"># df -h</span>
 </span></span><span style="display:flex;"><span>Filesystem            Size  Used Avail Use% Mounted on
 </span></span><span style="display:flex;"><span>/dev/mapper/VolGroup-lv_root
 </span></span><span style="display:flex;"><span>                       26G  2.9G   22G  13% /
 </span></span><span style="display:flex;"><span>tmpfs                 1.9G     <span style="color:#a5d6ff">0</span>  1.9G   0% /dev/shm
 </span></span><span style="display:flex;"><span>/dev/xvda1            485M   32M  428M   7% /boot
-</span></span></code></pre></div><h2 id="2-磁盘分区">2. 磁盘分区</h2>
-<h3 id="21-显示机器当前的磁盘">2.1 显示机器当前的磁盘</h3>
+</span></span></code></pre></div><h2 id="2-给新盘分区">2. 给新盘分区</h2>
+<h3 id="21-先确认新盘是哪块">2.1 先确认新盘是哪块</h3>
 <p>命令 <code>fdisk -l</code>：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>[root@localhost ~]# fdisk -l /dev/xvdb 
 </span></span><span style="display:flex;"><span>
@@ -169,9 +174,9 @@
 </span></span><span style="display:flex;"><span>Sector size (logical/physical): 512 bytes / 512 bytes
 </span></span><span style="display:flex;"><span>I/O size (minimum/optimal): 512 bytes / 512 bytes
 </span></span><span style="display:flex;"><span>Disk identifier: 0x00000000
-</span></span></code></pre></div><p>注：这里已经知道新增磁盘为 /dev/xvdb，就直接指定了，以缩减显示篇幅。</p>
-<h3 id="22-fdisk-分区-devxvdb">2.2 fdisk 分区 /dev/xvdb</h3>
-<p><code>fdisk /dev/xvdb</code> 根据帮助提示分区，这里是把 /dev/xvdb 分成一个区。</p>
+</span></span></code></pre></div><p>我这边已经知道新盘是 /dev/xvdb，就直接指定了，省点篇幅。</p>
+<h3 id="22-fdisk-开干把-devxvdb-分成一个区">2.2 fdisk 开干，把 /dev/xvdb 分成一个区</h3>
+<p><code>fdisk /dev/xvdb</code> 然后根据帮助提示分区，这里是把 /dev/xvdb 分成一个区。</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>[root@localhost ~]# fdisk /dev/xvdb
 </span></span><span style="display:flex;"><span>Device contains neither a valid DOS partition table, nor Sun, SGI or OSF disklabel
 </span></span><span style="display:flex;"><span>Building a new DOS disklabel with disk identifier 0x0adfd119.
@@ -231,7 +236,7 @@
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>Calling ioctl() to re-read partition table.
 </span></span><span style="display:flex;"><span>Syncing disks.
-</span></span></code></pre></div><h2 id="3-磁盘格式化">3. 磁盘格式化</h2>
+</span></span></code></pre></div><h2 id="3-格式化成-ext4">3. 格式化成 ext4</h2>
 <p>命令 <code>mkfs.ext4 /dev/xvdb1</code> 把分区格式化为 ext4 文件系统。</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>[root@localhost ~]# mkfs.ext4 /dev/xvdb1 
 </span></span><span style="display:flex;"><span>mke2fs 1.41.12 (17-May-2010)
@@ -257,16 +262,16 @@
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>This filesystem will be automatically checked every 28 mounts or
 </span></span><span style="display:flex;"><span>180 days, whichever comes first.  Use tune2fs -c or -i to override.
-</span></span></code></pre></div><h2 id="4-挂载目录">4. 挂载目录</h2>
-<h3 id="41-手工挂载">4.1 手工挂载</h3>
-<p>新建目录 /u01：<code>mkdir -p /u01</code>
-挂载设备到目录 /u01：<code>mount /dev/xvdb1 /u01</code></p>
+</span></span></code></pre></div><h2 id="4-挂到目录上">4. 挂到目录上</h2>
+<h3 id="41-先手工挂上试试">4.1 先手工挂上试试</h3>
+<p>新建目录 /u01：<code>mkdir -p /u01</code></p>
+<p>挂载设备到目录 /u01：<code>mount /dev/xvdb1 /u01</code></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#ff7b72;font-weight:bold">[</span>root@localhost ~<span style="color:#ff7b72;font-weight:bold">]</span><span style="color:#8b949e;font-style:italic"># mkdir -p /u01</span>
 </span></span><span style="display:flex;"><span><span style="color:#ff7b72;font-weight:bold">[</span>root@localhost ~<span style="color:#ff7b72;font-weight:bold">]</span><span style="color:#8b949e;font-style:italic"># mount /dev/xvdb1 /u01</span>
-</span></span></code></pre></div><h3 id="42-开机自动挂载">4.2 开机自动挂载</h3>
+</span></span></code></pre></div><h3 id="42-重启也不掉线写进-etcfstab">4.2 重启也不掉线：写进 /etc/fstab</h3>
 <p>修改 <code>/etc/fstab</code> 配置文件，在末尾添加一行：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>/dev/xvdb1              /u01                    ext4    defaults        <span style="color:#a5d6ff">0</span> <span style="color:#a5d6ff">0</span>
-</span></span></code></pre></div><p>显示当前目录，/u01 目录已成功挂载：</p>
+</span></span></code></pre></div><p>再显示当前目录，/u01 目录已成功挂载：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#ff7b72;font-weight:bold">[</span>root@localhost ~<span style="color:#ff7b72;font-weight:bold">]</span><span style="color:#8b949e;font-style:italic"># df -h</span>
 </span></span><span style="display:flex;"><span>Filesystem            Size  Used Avail Use% Mounted on
 </span></span><span style="display:flex;"><span>/dev/mapper/VolGroup-lv_root
@@ -274,7 +279,8 @@
 </span></span><span style="display:flex;"><span>tmpfs                 1.9G     <span style="color:#a5d6ff">0</span>  1.9G   0% /dev/shm
 </span></span><span style="display:flex;"><span>/dev/xvda1            485M   32M  428M   7% /boot
 </span></span><span style="display:flex;"><span>/dev/xvdb1             50G  180M   47G   1% /u01
-</span></span></code></pre></div>
+</span></span></code></pre></div><p>这套下来其实就三步：分区、格式化、挂载。我的心得是——<code>fdisk</code> 里 <code>w</code> 一敲就真写了，敲之前多看一眼 <code>p</code> 的结果；<code>mkfs</code> 之后记得 <code>mount</code> 验证，最后 <code>/etc/fstab</code> 那行千万别写错，不然重启起不来就尴尬了😂</p>
+
     </div>
     <div class="post-footer">
       
