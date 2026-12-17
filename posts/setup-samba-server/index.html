@@ -15,14 +15,14 @@
     
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="搭建Samba文件共享服务器">
-	<meta name="twitter:description" content="搭建Samba文件共享服务器 安装samba sudo apt-get -y install samba 创建共享目录 mkdir -p /share/public vim file.txt mkdir -p /share/files 创建samba用户 useradd &lt;用户名&gt; smbpasswd -a &lt;用户名&gt; 编译smb.conf文件 ​	/media/&lt;用户名&gt;
-$ vim /etc/samba/smb.conf root@Server02:/etc/samba# vim smb.conf 自定义共享模块可以复制配置文件现成的，节约时间 [public] #共享名称 comment = public #共享描述 path = /share/public #共享路径 browseable = yes #允许该共享可以被其他用户查看 隐藏共享，默认yes read only = yes #开启只读 guest ok = yes #允许匿名用户登录 [files] comment = files path = /share/files browseable = yes guest ok = no create mask = 660 #设置上传文件的默认权限 directory mask = 770 #设置创建目录的默认权限 valid users = zhangsan, wangwu #允许访问的用户 admin users = zhangsan #该共享的管理者 writable = no #不允许写入 write list = zhangsan, wangwu #允许写入该共享的用户 vim /etc/samba/smb.conf [video] # 共享文件夹备注 comment = video # 文件夹的真实路径 path = /media/&lt;用户名&gt;/video # 新建文件的权限 create mask = 0744 # 文件夹的权限 directory mask = 0744 # 有效的访问用户 valid users = &lt;用户名&gt; # 局域网内是否可见 browseable = yes # 是否可写 writable = yes # 是否只读 read only = no # 是否公开（指是否可以无账号访问） public = no # 是否访客开放（指是否可以无账号访问） guest ok = no [&lt;用户名&gt;downloads] # 共享文件夹备注 comment = downloads # 文件夹的真实路径 path = /media/&lt;用户名&gt;/downloads # 新建文件的权限 create mask = 0744 # 文件夹的权限 directory mask = 0744 # 有效的访问用户 valid users = &lt;用户名&gt; # 局域网内是否可见 browseable = yes # 是否可写 writable = yes # 是否只读 read only = no # 是否公开（指是否可以无账号访问） public = no # 是否访客开放（指是否可以无账号访问） guest ok = no //最终 方便的 可用的 [&lt;用户名&gt;] comment = &lt;用户名&gt; # 共享文件夹备注 path = /media/&lt;用户名&gt; # 文件夹的真实路径 browseable = yes # 局域网内是否可见 read only = no # 是否只读 create mask = 0755 # 新建文件的权限 directory mask = 0755 # 文件夹的权限 root@Server02:~# chmod 777 /share/files/ #设置777权限，使用户能够进入，并且可以创建文件 root@Server02:~# chown zhangsan /share/files/ #设置共享目录的所有者为zhangsan root@Server02:~# chmod o&#43;t /share/files #设置t权限，与配置文件选项create mask配合使用，使wangwu不能查看和删除别人的文件，但是此番修改导致zhangsan不能查看别人的文件了，可以删除别人的文件。针对此问题有两种解决方法 第一种: 可以在smb.conf配置文件中添加admin users = zhangsan 这个选项，使zhangsan成为共享目录的管理员 第二种: groupadd admin chown :admin /share/files/ chmod g&#43;s /share/files/ gpasswd -a zhangsan admin 比赛中推荐第一种，省时间，如果觉得第一种太过简单，不好理解，可以使用第二种 由于本人能力有限，只能想到这两种方法，如果大家有其他的方法可以私下和我交流 重启">
+	<meta name="twitter:description" content="搭建Samba文件共享服务器 安装 samba sudo apt-get -y install samba 创建共享目录 mkdir -p /share/public vim file.txt mkdir -p /share/files 创建 samba 用户 useradd &lt;用户名&gt; smbpasswd -a &lt;用户名&gt; 编辑 smb.conf 文件 /media/&lt;用户名&gt;
+$ vim /etc/samba/smb.conf root@Server02:/etc/samba# vim smb.conf 自定义共享模块可以复制配置文件里现成的，节约时间 [public] #共享名称 comment = public #共享描述 path = /share/public #共享路径 browseable = yes #允许该共享可以被其他用户查看 隐藏共享，默认yes read only = yes #开启只读 guest ok = yes #允许匿名用户登录 [files] comment = files path = /share/files browseable = yes guest ok = no create mask = 660 #设置上传文件的默认权限 directory mask = 770 #设置创建目录的默认权限 valid users = zhangsan, wangwu #允许访问的用户 admin users = zhangsan #该共享的管理者 writable = no #不允许写入 write list = zhangsan, wangwu #允许写入该共享的用户 vim /etc/samba/smb.conf [video] # 共享文件夹备注 comment = video # 文件夹的真实路径 path = /media/&lt;用户名&gt;/video # 新建文件的权限 create mask = 0744 # 文件夹的权限 directory mask = 0744 # 有效的访问用户 valid users = &lt;用户名&gt; # 局域网内是否可见 browseable = yes # 是否可写 writable = yes # 是否只读 read only = no # 是否公开（指是否可以无账号访问） public = no # 是否访客开放（指是否可以无账号访问） guest ok = no [&lt;用户名&gt;downloads] # 共享文件夹备注 comment = downloads # 文件夹的真实路径 path = /media/&lt;用户名&gt;/downloads # 新建文件的权限 create mask = 0744 # 文件夹的权限 directory mask = 0744 # 有效的访问用户 valid users = &lt;用户名&gt; # 局域网内是否可见 browseable = yes # 是否可写 writable = yes # 是否只读 read only = no # 是否公开（指是否可以无账号访问） public = no # 是否访客开放（指是否可以无账号访问） guest ok = no //最终 方便的 可用的 [&lt;用户名&gt;] comment = &lt;用户名&gt; # 共享文件夹备注 path = /media/&lt;用户名&gt; # 文件夹的真实路径 browseable = yes # 局域网内是否可见 read only = no # 是否只读 create mask = 0755 # 新建文件的权限 directory mask = 0755 # 文件夹的权限 root@Server02:~# chmod 777 /share/files/ #设置777权限，使用户能够进入，并且可以创建文件 root@Server02:~# chown zhangsan /share/files/ #设置共享目录的所有者为zhangsan root@Server02:~# chmod o&#43;t /share/files #设置t权限，与配置文件选项create mask配合使用，使wangwu不能查看和删除别人的文件，但是此番修改导致zhangsan不能查看别人的文件了，可以删除别人的文件。针对此问题有两种解决方法 第一种： 可以在smb.conf配置文件中添加admin users = zhangsan 这个选项，使zhangsan成为共享目录的管理员 第二种： groupadd admin chown :admin /share/files/ chmod g&#43;s /share/files/ gpasswd -a zhangsan admin 比赛中推荐第一种，省时间，如果觉得第一种太过简单，不好理解，可以使用第二种 由于本人能力有限，只能想到这两种方法，如果大家有其他的方法可以私下和我交流 重启">
 
     <meta property="og:url" content="https://blog.sydrz.com/posts/setup-samba-server/">
 	<meta property="og:site_name" content="我的 Hugo 博客">
 	<meta property="og:title" content="搭建Samba文件共享服务器">
-	<meta property="og:description" content="搭建Samba文件共享服务器 安装samba sudo apt-get -y install samba 创建共享目录 mkdir -p /share/public vim file.txt mkdir -p /share/files 创建samba用户 useradd &lt;用户名&gt; smbpasswd -a &lt;用户名&gt; 编译smb.conf文件 ​	/media/&lt;用户名&gt;
-$ vim /etc/samba/smb.conf root@Server02:/etc/samba# vim smb.conf 自定义共享模块可以复制配置文件现成的，节约时间 [public] #共享名称 comment = public #共享描述 path = /share/public #共享路径 browseable = yes #允许该共享可以被其他用户查看 隐藏共享，默认yes read only = yes #开启只读 guest ok = yes #允许匿名用户登录 [files] comment = files path = /share/files browseable = yes guest ok = no create mask = 660 #设置上传文件的默认权限 directory mask = 770 #设置创建目录的默认权限 valid users = zhangsan, wangwu #允许访问的用户 admin users = zhangsan #该共享的管理者 writable = no #不允许写入 write list = zhangsan, wangwu #允许写入该共享的用户 vim /etc/samba/smb.conf [video] # 共享文件夹备注 comment = video # 文件夹的真实路径 path = /media/&lt;用户名&gt;/video # 新建文件的权限 create mask = 0744 # 文件夹的权限 directory mask = 0744 # 有效的访问用户 valid users = &lt;用户名&gt; # 局域网内是否可见 browseable = yes # 是否可写 writable = yes # 是否只读 read only = no # 是否公开（指是否可以无账号访问） public = no # 是否访客开放（指是否可以无账号访问） guest ok = no [&lt;用户名&gt;downloads] # 共享文件夹备注 comment = downloads # 文件夹的真实路径 path = /media/&lt;用户名&gt;/downloads # 新建文件的权限 create mask = 0744 # 文件夹的权限 directory mask = 0744 # 有效的访问用户 valid users = &lt;用户名&gt; # 局域网内是否可见 browseable = yes # 是否可写 writable = yes # 是否只读 read only = no # 是否公开（指是否可以无账号访问） public = no # 是否访客开放（指是否可以无账号访问） guest ok = no //最终 方便的 可用的 [&lt;用户名&gt;] comment = &lt;用户名&gt; # 共享文件夹备注 path = /media/&lt;用户名&gt; # 文件夹的真实路径 browseable = yes # 局域网内是否可见 read only = no # 是否只读 create mask = 0755 # 新建文件的权限 directory mask = 0755 # 文件夹的权限 root@Server02:~# chmod 777 /share/files/ #设置777权限，使用户能够进入，并且可以创建文件 root@Server02:~# chown zhangsan /share/files/ #设置共享目录的所有者为zhangsan root@Server02:~# chmod o&#43;t /share/files #设置t权限，与配置文件选项create mask配合使用，使wangwu不能查看和删除别人的文件，但是此番修改导致zhangsan不能查看别人的文件了，可以删除别人的文件。针对此问题有两种解决方法 第一种: 可以在smb.conf配置文件中添加admin users = zhangsan 这个选项，使zhangsan成为共享目录的管理员 第二种: groupadd admin chown :admin /share/files/ chmod g&#43;s /share/files/ gpasswd -a zhangsan admin 比赛中推荐第一种，省时间，如果觉得第一种太过简单，不好理解，可以使用第二种 由于本人能力有限，只能想到这两种方法，如果大家有其他的方法可以私下和我交流 重启">
+	<meta property="og:description" content="搭建Samba文件共享服务器 安装 samba sudo apt-get -y install samba 创建共享目录 mkdir -p /share/public vim file.txt mkdir -p /share/files 创建 samba 用户 useradd &lt;用户名&gt; smbpasswd -a &lt;用户名&gt; 编辑 smb.conf 文件 /media/&lt;用户名&gt;
+$ vim /etc/samba/smb.conf root@Server02:/etc/samba# vim smb.conf 自定义共享模块可以复制配置文件里现成的，节约时间 [public] #共享名称 comment = public #共享描述 path = /share/public #共享路径 browseable = yes #允许该共享可以被其他用户查看 隐藏共享，默认yes read only = yes #开启只读 guest ok = yes #允许匿名用户登录 [files] comment = files path = /share/files browseable = yes guest ok = no create mask = 660 #设置上传文件的默认权限 directory mask = 770 #设置创建目录的默认权限 valid users = zhangsan, wangwu #允许访问的用户 admin users = zhangsan #该共享的管理者 writable = no #不允许写入 write list = zhangsan, wangwu #允许写入该共享的用户 vim /etc/samba/smb.conf [video] # 共享文件夹备注 comment = video # 文件夹的真实路径 path = /media/&lt;用户名&gt;/video # 新建文件的权限 create mask = 0744 # 文件夹的权限 directory mask = 0744 # 有效的访问用户 valid users = &lt;用户名&gt; # 局域网内是否可见 browseable = yes # 是否可写 writable = yes # 是否只读 read only = no # 是否公开（指是否可以无账号访问） public = no # 是否访客开放（指是否可以无账号访问） guest ok = no [&lt;用户名&gt;downloads] # 共享文件夹备注 comment = downloads # 文件夹的真实路径 path = /media/&lt;用户名&gt;/downloads # 新建文件的权限 create mask = 0744 # 文件夹的权限 directory mask = 0744 # 有效的访问用户 valid users = &lt;用户名&gt; # 局域网内是否可见 browseable = yes # 是否可写 writable = yes # 是否只读 read only = no # 是否公开（指是否可以无账号访问） public = no # 是否访客开放（指是否可以无账号访问） guest ok = no //最终 方便的 可用的 [&lt;用户名&gt;] comment = &lt;用户名&gt; # 共享文件夹备注 path = /media/&lt;用户名&gt; # 文件夹的真实路径 browseable = yes # 局域网内是否可见 read only = no # 是否只读 create mask = 0755 # 新建文件的权限 directory mask = 0755 # 文件夹的权限 root@Server02:~# chmod 777 /share/files/ #设置777权限，使用户能够进入，并且可以创建文件 root@Server02:~# chown zhangsan /share/files/ #设置共享目录的所有者为zhangsan root@Server02:~# chmod o&#43;t /share/files #设置t权限，与配置文件选项create mask配合使用，使wangwu不能查看和删除别人的文件，但是此番修改导致zhangsan不能查看别人的文件了，可以删除别人的文件。针对此问题有两种解决方法 第一种： 可以在smb.conf配置文件中添加admin users = zhangsan 这个选项，使zhangsan成为共享目录的管理员 第二种： groupadd admin chown :admin /share/files/ chmod g&#43;s /share/files/ gpasswd -a zhangsan admin 比赛中推荐第一种，省时间，如果觉得第一种太过简单，不好理解，可以使用第二种 由于本人能力有限，只能想到这两种方法，如果大家有其他的方法可以私下和我交流 重启">
 	<meta property="og:locale" content="zh_cn">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
@@ -79,127 +79,127 @@ $ vim /etc/samba/smb.conf root@Server02:/etc/samba# vim smb.conf 自定义共享
       </div>
     </header>
     <div class="post-content">
-      <h1 id="搭建samba文件共享服务器">搭建Samba文件共享服务器</h1>
+      <h2 id="搭建samba文件共享服务器">搭建Samba文件共享服务器</h2>
 <ol>
-<li>安装samba</li>
+<li>安装 samba</li>
 </ol>
-<pre tabindex="0"><code class="language-none" data-lang="none">sudo apt-get -y install samba
-</code></pre><ol>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo apt-get -y install samba
+</span></span></code></pre></div><ol>
 <li>创建共享目录</li>
 </ol>
-<pre tabindex="0"><code class="language-none" data-lang="none">mkdir -p /share/public
-vim file.txt
-mkdir -p /share/files
-</code></pre><ol>
-<li>创建samba用户</li>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>mkdir -p /share/public
+</span></span><span style="display:flex;"><span>vim file.txt
+</span></span><span style="display:flex;"><span>mkdir -p /share/files
+</span></span></code></pre></div><ol>
+<li>创建 samba 用户</li>
 </ol>
-<pre tabindex="0"><code class="language-none" data-lang="none">useradd &lt;用户名&gt;
-smbpasswd -a &lt;用户名&gt;
-</code></pre><ol>
-<li>编译smb.conf文件</li>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>useradd &lt;用户名&gt;
+</span></span><span style="display:flex;"><span>smbpasswd -a &lt;用户名&gt;
+</span></span></code></pre></div><ol>
+<li>编辑 smb.conf 文件</li>
 </ol>
-<p>​	/media/&lt;用户名&gt;</p>
-<pre tabindex="0"><code class="language-none" data-lang="none">$ vim /etc/samba/smb.conf 
-
-root@Server02:/etc/samba# vim smb.conf
-自定义共享模块可以复制配置文件现成的，节约时间
-[public] #共享名称
-   comment = public #共享描述
-   path = /share/public #共享路径
-   browseable = yes  #允许该共享可以被其他用户查看 隐藏共享，默认yes
-   read only = yes #开启只读
-   guest ok = yes #允许匿名用户登录
-
-[files]
-   comment = files
-   path = /share/files
-   browseable = yes
-   guest ok = no
-   create mask = 660 #设置上传文件的默认权限
-   directory mask = 770 #设置创建目录的默认权限
-   valid users = zhangsan, wangwu  #允许访问的用户
-   admin users = zhangsan #该共享的管理者
-   writable = no #不允许写入
-   write list = zhangsan, wangwu #允许写入该共享的用户
-   
-   
-  vim /etc/samba/smb.conf
-   [video]
-   # 共享文件夹备注
-   comment = video
-   # 文件夹的真实路径
-   path = /media/&lt;用户名&gt;/video
-   # 新建文件的权限
-   create mask = 0744
-   # 文件夹的权限
-   directory mask = 0744
-   # 有效的访问用户
-   valid users = &lt;用户名&gt;
-   # 局域网内是否可见
-   browseable = yes
-   # 是否可写
-   writable = yes
-   # 是否只读
-   read only = no
-   # 是否公开（指是否可以无账号访问）
-   public = no
-   # 是否访客开放（指是否可以无账号访问）
-   guest ok = no
-   
-   [&lt;用户名&gt;downloads]
-   # 共享文件夹备注
-   comment = downloads
-   # 文件夹的真实路径
-   path = /media/&lt;用户名&gt;/downloads
-   # 新建文件的权限
-   create mask = 0744
-   # 文件夹的权限
-   directory mask = 0744
-   # 有效的访问用户
-   valid users = &lt;用户名&gt;
-   # 局域网内是否可见
-   browseable = yes
-   # 是否可写
-   writable = yes
-   # 是否只读
-   read only = no
-   # 是否公开（指是否可以无账号访问）
-   public = no
-   # 是否访客开放（指是否可以无账号访问）
-   guest ok = no
-   
-   //最终 方便的 可用的
-   [&lt;用户名&gt;]
-   comment = &lt;用户名&gt; # 共享文件夹备注
-   path = /media/&lt;用户名&gt; # 文件夹的真实路径
-   browseable = yes # 局域网内是否可见
-   read only = no # 是否只读
-   create mask = 0755 # 新建文件的权限
-   directory mask = 0755 # 文件夹的权限
-</code></pre><ol>
+<p>/media/&lt;用户名&gt;</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>$ vim /etc/samba/smb.conf 
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>root@Server02:/etc/samba# vim smb.conf
+</span></span><span style="display:flex;"><span>自定义共享模块可以复制配置文件里现成的，节约时间
+</span></span><span style="display:flex;"><span>[public] #共享名称
+</span></span><span style="display:flex;"><span>   comment = public #共享描述
+</span></span><span style="display:flex;"><span>   path = /share/public #共享路径
+</span></span><span style="display:flex;"><span>   browseable = yes  #允许该共享可以被其他用户查看 隐藏共享，默认yes
+</span></span><span style="display:flex;"><span>   read only = yes #开启只读
+</span></span><span style="display:flex;"><span>   guest ok = yes #允许匿名用户登录
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>[files]
+</span></span><span style="display:flex;"><span>   comment = files
+</span></span><span style="display:flex;"><span>   path = /share/files
+</span></span><span style="display:flex;"><span>   browseable = yes
+</span></span><span style="display:flex;"><span>   guest ok = no
+</span></span><span style="display:flex;"><span>   create mask = 660 #设置上传文件的默认权限
+</span></span><span style="display:flex;"><span>   directory mask = 770 #设置创建目录的默认权限
+</span></span><span style="display:flex;"><span>   valid users = zhangsan, wangwu  #允许访问的用户
+</span></span><span style="display:flex;"><span>   admin users = zhangsan #该共享的管理者
+</span></span><span style="display:flex;"><span>   writable = no #不允许写入
+</span></span><span style="display:flex;"><span>   write list = zhangsan, wangwu #允许写入该共享的用户
+</span></span><span style="display:flex;"><span>   
+</span></span><span style="display:flex;"><span>   
+</span></span><span style="display:flex;"><span>  vim /etc/samba/smb.conf
+</span></span><span style="display:flex;"><span>   [video]
+</span></span><span style="display:flex;"><span>   # 共享文件夹备注
+</span></span><span style="display:flex;"><span>   comment = video
+</span></span><span style="display:flex;"><span>   # 文件夹的真实路径
+</span></span><span style="display:flex;"><span>   path = /media/&lt;用户名&gt;/video
+</span></span><span style="display:flex;"><span>   # 新建文件的权限
+</span></span><span style="display:flex;"><span>   create mask = 0744
+</span></span><span style="display:flex;"><span>   # 文件夹的权限
+</span></span><span style="display:flex;"><span>   directory mask = 0744
+</span></span><span style="display:flex;"><span>   # 有效的访问用户
+</span></span><span style="display:flex;"><span>   valid users = &lt;用户名&gt;
+</span></span><span style="display:flex;"><span>   # 局域网内是否可见
+</span></span><span style="display:flex;"><span>   browseable = yes
+</span></span><span style="display:flex;"><span>   # 是否可写
+</span></span><span style="display:flex;"><span>   writable = yes
+</span></span><span style="display:flex;"><span>   # 是否只读
+</span></span><span style="display:flex;"><span>   read only = no
+</span></span><span style="display:flex;"><span>   # 是否公开（指是否可以无账号访问）
+</span></span><span style="display:flex;"><span>   public = no
+</span></span><span style="display:flex;"><span>   # 是否访客开放（指是否可以无账号访问）
+</span></span><span style="display:flex;"><span>   guest ok = no
+</span></span><span style="display:flex;"><span>   
+</span></span><span style="display:flex;"><span>   [&lt;用户名&gt;downloads]
+</span></span><span style="display:flex;"><span>   # 共享文件夹备注
+</span></span><span style="display:flex;"><span>   comment = downloads
+</span></span><span style="display:flex;"><span>   # 文件夹的真实路径
+</span></span><span style="display:flex;"><span>   path = /media/&lt;用户名&gt;/downloads
+</span></span><span style="display:flex;"><span>   # 新建文件的权限
+</span></span><span style="display:flex;"><span>   create mask = 0744
+</span></span><span style="display:flex;"><span>   # 文件夹的权限
+</span></span><span style="display:flex;"><span>   directory mask = 0744
+</span></span><span style="display:flex;"><span>   # 有效的访问用户
+</span></span><span style="display:flex;"><span>   valid users = &lt;用户名&gt;
+</span></span><span style="display:flex;"><span>   # 局域网内是否可见
+</span></span><span style="display:flex;"><span>   browseable = yes
+</span></span><span style="display:flex;"><span>   # 是否可写
+</span></span><span style="display:flex;"><span>   writable = yes
+</span></span><span style="display:flex;"><span>   # 是否只读
+</span></span><span style="display:flex;"><span>   read only = no
+</span></span><span style="display:flex;"><span>   # 是否公开（指是否可以无账号访问）
+</span></span><span style="display:flex;"><span>   public = no
+</span></span><span style="display:flex;"><span>   # 是否访客开放（指是否可以无账号访问）
+</span></span><span style="display:flex;"><span>   guest ok = no
+</span></span><span style="display:flex;"><span>   
+</span></span><span style="display:flex;"><span>   //最终 方便的 可用的
+</span></span><span style="display:flex;"><span>   [&lt;用户名&gt;]
+</span></span><span style="display:flex;"><span>   comment = &lt;用户名&gt; # 共享文件夹备注
+</span></span><span style="display:flex;"><span>   path = /media/&lt;用户名&gt; # 文件夹的真实路径
+</span></span><span style="display:flex;"><span>   browseable = yes # 局域网内是否可见
+</span></span><span style="display:flex;"><span>   read only = no # 是否只读
+</span></span><span style="display:flex;"><span>   create mask = 0755 # 新建文件的权限
+</span></span><span style="display:flex;"><span>   directory mask = 0755 # 文件夹的权限
+</span></span></code></pre></div><ol>
 <li></li>
 </ol>
-<pre tabindex="0"><code class="language-none" data-lang="none">root@Server02:~# chmod 777 /share/files/ #设置777权限，使用户能够进入，并且可以创建文件
-root@Server02:~# chown zhangsan /share/files/ #设置共享目录的所有者为zhangsan
-root@Server02:~# chmod o+t /share/files #设置t权限，与配置文件选项create mask配合使用，使wangwu不能查看和删除别人的文件，但是此番修改导致zhangsan不能查看别人的文件了，可以删除别人的文件。针对此问题有两种解决方法
-第一种:
-可以在smb.conf配置文件中添加admin users = zhangsan 这个选项，使zhangsan成为共享目录的管理员
-
-第二种:
-groupadd admin
-chown :admin /share/files/
-chmod g+s /share/files/
-gpasswd -a zhangsan admin
-比赛中推荐第一种，省时间，如果觉得第一种太过简单，不好理解，可以使用第二种
-
-由于本人能力有限，只能想到这两种方法，如果大家有其他的方法可以私下和我交流
-</code></pre><p>重启</p>
-<pre tabindex="0"><code class="language-none" data-lang="none">root@Server02:/share/files# systemctl restart smbd.service
-</code></pre><p>测试</p>
-<pre tabindex="0"><code class="language-none" data-lang="none">root@Client:~# smbclient //&lt;内网IP&gt;/files -U zhangsan
-
-大家也可以用Windows测试更直观
-</code></pre>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>root@Server02:~# chmod <span style="color:#ae81ff">777</span> /share/files/ <span style="color:#75715e">#设置777权限，使用户能够进入，并且可以创建文件</span>
+</span></span><span style="display:flex;"><span>root@Server02:~# chown zhangsan /share/files/ <span style="color:#75715e">#设置共享目录的所有者为zhangsan</span>
+</span></span><span style="display:flex;"><span>root@Server02:~# chmod o+t /share/files <span style="color:#75715e">#设置t权限，与配置文件选项create mask配合使用，使wangwu不能查看和删除别人的文件，但是此番修改导致zhangsan不能查看别人的文件了，可以删除别人的文件。针对此问题有两种解决方法</span>
+</span></span><span style="display:flex;"><span>第一种：
+</span></span><span style="display:flex;"><span>可以在smb.conf配置文件中添加admin users <span style="color:#f92672">=</span> zhangsan 这个选项，使zhangsan成为共享目录的管理员
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>第二种：
+</span></span><span style="display:flex;"><span>groupadd admin
+</span></span><span style="display:flex;"><span>chown :admin /share/files/
+</span></span><span style="display:flex;"><span>chmod g+s /share/files/
+</span></span><span style="display:flex;"><span>gpasswd -a zhangsan admin
+</span></span><span style="display:flex;"><span>比赛中推荐第一种，省时间，如果觉得第一种太过简单，不好理解，可以使用第二种
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>由于本人能力有限，只能想到这两种方法，如果大家有其他的方法可以私下和我交流
+</span></span></code></pre></div><p>重启</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>root@Server02:/share/files# systemctl restart smbd.service
+</span></span></code></pre></div><p>测试</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>root@Client:~# smbclient //&lt;内网IP&gt;/files -U zhangsan
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>大家也可以用 Windows 测试，更直观
+</span></span></code></pre></div>
     </div>
     <div class="post-footer">
       

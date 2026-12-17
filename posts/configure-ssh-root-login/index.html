@@ -15,14 +15,14 @@
     
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="配置Debian11服务器允许root用户远程SSH登录">
-	<meta name="twitter:description" content="安装vim apt-get install vim 利用vim打开并修改 /etc/ssh/sshd_config 文件 将PermitRootLogin设置为yes，PasswordAuthentication设置为yes即可，:wq保存退出。
-vim /etc/ssh/sshd_config PermitRootLogin yes PasswordAuthentication yes 重启ssh服务 /etc/init.d/ssh restart">
+	<meta name="twitter:description" content="安装 Vim apt-get install vim 用 Vim 打开并修改 /etc/ssh/sshd_config 文件 将 PermitRootLogin 设置为 yes，PasswordAuthentication 设置为 yes 即可，然后用 :wq 保存退出。
+vim /etc/ssh/sshd_config PermitRootLogin yes PasswordAuthentication yes 重启 SSH 服务 /etc/init.d/ssh restart">
 
     <meta property="og:url" content="https://blog.sydrz.com/posts/configure-ssh-root-login/">
 	<meta property="og:site_name" content="我的 Hugo 博客">
 	<meta property="og:title" content="配置Debian11服务器允许root用户远程SSH登录">
-	<meta property="og:description" content="安装vim apt-get install vim 利用vim打开并修改 /etc/ssh/sshd_config 文件 将PermitRootLogin设置为yes，PasswordAuthentication设置为yes即可，:wq保存退出。
-vim /etc/ssh/sshd_config PermitRootLogin yes PasswordAuthentication yes 重启ssh服务 /etc/init.d/ssh restart">
+	<meta property="og:description" content="安装 Vim apt-get install vim 用 Vim 打开并修改 /etc/ssh/sshd_config 文件 将 PermitRootLogin 设置为 yes，PasswordAuthentication 设置为 yes 即可，然后用 :wq 保存退出。
+vim /etc/ssh/sshd_config PermitRootLogin yes PasswordAuthentication yes 重启 SSH 服务 /etc/init.d/ssh restart">
 	<meta property="og:locale" content="zh_cn">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
@@ -81,15 +81,15 @@ vim /etc/ssh/sshd_config PermitRootLogin yes PasswordAuthentication yes 重启ss
       </div>
     </header>
     <div class="post-content">
-      <h2 id="安装vim">安装vim</h2>
+      <h2 id="安装-vim">安装 Vim</h2>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>apt-get install vim
-</span></span></code></pre></div><h2 id="利用vim打开并修改-etcsshsshd_config-文件">利用vim打开并修改 /etc/ssh/sshd_config 文件</h2>
-<p>将PermitRootLogin设置为yes，PasswordAuthentication设置为yes即可，:wq保存退出。</p>
+</span></span></code></pre></div><h2 id="用-vim-打开并修改-etcsshsshd_config-文件">用 Vim 打开并修改 /etc/ssh/sshd_config 文件</h2>
+<p>将 <code>PermitRootLogin</code> 设置为 <code>yes</code>，<code>PasswordAuthentication</code> 设置为 <code>yes</code> 即可，然后用 <code>:wq</code> 保存退出。</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>vim /etc/ssh/sshd_config
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>PermitRootLogin yes
 </span></span><span style="display:flex;"><span>PasswordAuthentication yes
-</span></span></code></pre></div><h2 id="重启ssh服务">重启ssh服务</h2>
+</span></span></code></pre></div><h2 id="重启-ssh-服务">重启 SSH 服务</h2>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>/etc/init.d/ssh restart
 </span></span></code></pre></div>
     </div>

@@ -15,18 +15,14 @@
     
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="安装qBittorrent-nox 并设置开机自启">
-	<meta name="twitter:description" content="安装qBittorrent-nox 并设置开机自启 安装 qBittorrent-nox
-apt update apt install qbittorrent-nox wget https://mirror.ghproxy.com/https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh bash install.sh -u &lt;用户名&gt; -p &lt;密码&gt; -w 8080 -v 4.3.0.lt.1.2.10 bash &lt;(curl -Ls https://mirror.ghproxy.com/https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh) -u &lt;用户名&gt; -p &lt;密码&gt; \ -w 8080 -v 4.3.0.lt.1.2.10 bash &lt;(curl -Ls https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh) -u aaa -p 123456 \ -w 8080 -v 4.2.5.lt.1.2.10 bash &lt;(curl -Ls https://mirror.ghproxy.com/https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh) -u &lt;用户名&gt; -p &lt;密码&gt; \ -w 8080 -v 4.2.3.lt.1.1.14 mkdir -p ~/bin &amp;&amp; source ~/.zshrc wget -qO ~/bin/qbittorrent-nox https://mirror.ghproxy.com/https://github.com/userdocs/qbittorrent-nox-static/releases/latest/download/armv7-qbittorrent-nox chmod 700 ~/bin/qbittorrent-nox wget -qO ~/bin/qbittorrent-nox https://mirror.ghproxy.com/https://github.com/userdocs/qbittorrent-nox-static/releases/latest/download/armv7-icu-qbittorrent-nox 添加开机自启动
-vim /etc/systemd/system/qbittorrent-nox.service 输入以下文本保存
-[Unit] Description=qBittorrent-nox After=network.target [Service] User=root Type=forking RemainAfterExit=yes ExecStart=/usr/bin/qbittorrent-nox -d [Install] WantedBy=multi-user.target [Unit] Description=qBittorrent-nox After=network.target [Service] User=root Type=exec Restart=always RestartSec=5 ExecStart=/root/bin/qbittorrent-nox [Install] WantedBy=multi-user.target 输入以下命令 #启动 qbittorrent-nox 并创建服务配置">
+	<meta name="twitter:description" content="安装 qBittorrent-nox 并设置开机自启 安装 qBittorrent-nox。
+apt update apt install qbittorrent-nox wget https://mirror.ghproxy.com/https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh bash install.sh -u &lt;用户名&gt; -p &lt;密码&gt; -w 8080 -v 4.3.0.lt.1.2.10 bash &lt;(curl -Ls https://mirror.ghproxy.com/https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh) -u &lt;用户名&gt; -p &lt;密码&gt; \ -w 8080 -v 4.3.0.lt.1.2.10 bash &lt;(curl -Ls https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh) -u aaa -p 123456 \ -w 8080 -v 4.2.5.lt.1.2.10 bash &lt;(curl -Ls https://mirror.ghproxy.com/https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh) -u &lt;用户名&gt; -p &lt;密码&gt; \ -w 8080 -v 4.2.3.lt.1.1.14 mkdir -p ~/bin &amp;&amp; source ~/.zshrc wget -qO ~/bin/qbittorrent-nox https://mirror.ghproxy.com/https://github.com/userdocs/qbittorrent-nox-static/releases/latest/download/armv7-qbittorrent-nox chmod 700 ~/bin/qbittorrent-nox wget -qO ~/bin/qbittorrent-nox https://mirror.ghproxy.com/https://github.com/userdocs/qbittorrent-nox-static/releases/latest/download/armv7-icu-qbittorrent-nox 添加开机自启动 vim /etc/systemd/system/qbittorrent-nox.service 输入以下文本保存：">
 
     <meta property="og:url" content="https://blog.sydrz.com/posts/install-qbittorrent-nox/">
 	<meta property="og:site_name" content="我的 Hugo 博客">
 	<meta property="og:title" content="安装qBittorrent-nox 并设置开机自启">
-	<meta property="og:description" content="安装qBittorrent-nox 并设置开机自启 安装 qBittorrent-nox
-apt update apt install qbittorrent-nox wget https://mirror.ghproxy.com/https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh bash install.sh -u &lt;用户名&gt; -p &lt;密码&gt; -w 8080 -v 4.3.0.lt.1.2.10 bash &lt;(curl -Ls https://mirror.ghproxy.com/https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh) -u &lt;用户名&gt; -p &lt;密码&gt; \ -w 8080 -v 4.3.0.lt.1.2.10 bash &lt;(curl -Ls https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh) -u aaa -p 123456 \ -w 8080 -v 4.2.5.lt.1.2.10 bash &lt;(curl -Ls https://mirror.ghproxy.com/https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh) -u &lt;用户名&gt; -p &lt;密码&gt; \ -w 8080 -v 4.2.3.lt.1.1.14 mkdir -p ~/bin &amp;&amp; source ~/.zshrc wget -qO ~/bin/qbittorrent-nox https://mirror.ghproxy.com/https://github.com/userdocs/qbittorrent-nox-static/releases/latest/download/armv7-qbittorrent-nox chmod 700 ~/bin/qbittorrent-nox wget -qO ~/bin/qbittorrent-nox https://mirror.ghproxy.com/https://github.com/userdocs/qbittorrent-nox-static/releases/latest/download/armv7-icu-qbittorrent-nox 添加开机自启动
-vim /etc/systemd/system/qbittorrent-nox.service 输入以下文本保存
-[Unit] Description=qBittorrent-nox After=network.target [Service] User=root Type=forking RemainAfterExit=yes ExecStart=/usr/bin/qbittorrent-nox -d [Install] WantedBy=multi-user.target [Unit] Description=qBittorrent-nox After=network.target [Service] User=root Type=exec Restart=always RestartSec=5 ExecStart=/root/bin/qbittorrent-nox [Install] WantedBy=multi-user.target 输入以下命令 #启动 qbittorrent-nox 并创建服务配置">
+	<meta property="og:description" content="安装 qBittorrent-nox 并设置开机自启 安装 qBittorrent-nox。
+apt update apt install qbittorrent-nox wget https://mirror.ghproxy.com/https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh bash install.sh -u &lt;用户名&gt; -p &lt;密码&gt; -w 8080 -v 4.3.0.lt.1.2.10 bash &lt;(curl -Ls https://mirror.ghproxy.com/https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh) -u &lt;用户名&gt; -p &lt;密码&gt; \ -w 8080 -v 4.3.0.lt.1.2.10 bash &lt;(curl -Ls https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh) -u aaa -p 123456 \ -w 8080 -v 4.2.5.lt.1.2.10 bash &lt;(curl -Ls https://mirror.ghproxy.com/https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh) -u &lt;用户名&gt; -p &lt;密码&gt; \ -w 8080 -v 4.2.3.lt.1.1.14 mkdir -p ~/bin &amp;&amp; source ~/.zshrc wget -qO ~/bin/qbittorrent-nox https://mirror.ghproxy.com/https://github.com/userdocs/qbittorrent-nox-static/releases/latest/download/armv7-qbittorrent-nox chmod 700 ~/bin/qbittorrent-nox wget -qO ~/bin/qbittorrent-nox https://mirror.ghproxy.com/https://github.com/userdocs/qbittorrent-nox-static/releases/latest/download/armv7-icu-qbittorrent-nox 添加开机自启动 vim /etc/systemd/system/qbittorrent-nox.service 输入以下文本保存：">
 	<meta property="og:locale" content="zh_cn">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
@@ -85,116 +81,111 @@ vim /etc/systemd/system/qbittorrent-nox.service 输入以下文本保存
       </div>
     </header>
     <div class="post-content">
-      <h1 id="安装qbittorrent-nox-并设置开机自启">安装qBittorrent-nox 并设置开机自启</h1>
-<p>安装 qBittorrent-nox</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span>apt <span style="color:#66d9ef">update</span>  
+      <h2 id="安装-qbittorrent-nox-并设置开机自启">安装 qBittorrent-nox 并设置开机自启</h2>
+<p>安装 qBittorrent-nox。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>apt update  
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>apt install qbittorrent<span style="color:#f92672">-</span>nox
+</span></span><span style="display:flex;"><span>apt install qbittorrent-nox
 </span></span><span style="display:flex;"><span>    
-</span></span><span style="display:flex;"><span>wget https:<span style="color:#f92672">//</span>mirror.ghproxy.com<span style="color:#f92672">/</span>https:<span style="color:#f92672">//</span>github.com<span style="color:#f92672">/</span>Aniverse<span style="color:#f92672">/</span>qbittorrent<span style="color:#f92672">-</span>nox<span style="color:#f92672">-</span><span style="color:#66d9ef">static</span><span style="color:#f92672">/</span>raw<span style="color:#f92672">/</span>master<span style="color:#f92672">/</span>install.sh
-</span></span><span style="display:flex;"><span>bash install.sh <span style="color:#f92672">-</span>u <span style="color:#f92672">&lt;</span><span style="color:#960050;background-color:#1e0010">用户名</span><span style="color:#f92672">&gt;</span> <span style="color:#f92672">-</span>p <span style="color:#f92672">&lt;</span><span style="color:#960050;background-color:#1e0010">密码</span><span style="color:#f92672">&gt;</span> <span style="color:#f92672">-</span>w <span style="color:#ae81ff">8080</span> <span style="color:#f92672">-</span>v <span style="color:#ae81ff">4</span>.<span style="color:#ae81ff">3</span>.<span style="color:#ae81ff">0</span>.lt.<span style="color:#ae81ff">1</span>.<span style="color:#ae81ff">2</span>.<span style="color:#ae81ff">10</span>
+</span></span><span style="display:flex;"><span>wget https://mirror.ghproxy.com/https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh
+</span></span><span style="display:flex;"><span>bash install.sh -u &lt;用户名&gt; -p &lt;密码&gt; -w <span style="color:#ae81ff">8080</span> -v 4.3.0.lt.1.2.10
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>bash <span style="color:#f92672">&lt;</span>(curl <span style="color:#f92672">-</span>Ls https:<span style="color:#f92672">//</span>mirror.ghproxy.com<span style="color:#f92672">/</span>https:<span style="color:#f92672">//</span>github.com<span style="color:#f92672">/</span>Aniverse<span style="color:#f92672">/</span>qbittorrent<span style="color:#f92672">-</span>nox<span style="color:#f92672">-</span><span style="color:#66d9ef">static</span><span style="color:#f92672">/</span>raw<span style="color:#f92672">/</span>master<span style="color:#f92672">/</span>install.sh) <span style="color:#f92672">-</span>u <span style="color:#f92672">&lt;</span><span style="color:#960050;background-color:#1e0010">用户名</span><span style="color:#f92672">&gt;</span> <span style="color:#f92672">-</span>p <span style="color:#f92672">&lt;</span><span style="color:#960050;background-color:#1e0010">密码</span><span style="color:#f92672">&gt;</span> <span style="color:#960050;background-color:#1e0010">\</span>
-</span></span><span style="display:flex;"><span><span style="color:#f92672">-</span>w <span style="color:#ae81ff">8080</span> <span style="color:#f92672">-</span>v <span style="color:#ae81ff">4</span>.<span style="color:#ae81ff">3</span>.<span style="color:#ae81ff">0</span>.lt.<span style="color:#ae81ff">1</span>.<span style="color:#ae81ff">2</span>.<span style="color:#ae81ff">10</span>
+</span></span><span style="display:flex;"><span>bash &lt;<span style="color:#f92672">(</span>curl -Ls https://mirror.ghproxy.com/https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh<span style="color:#f92672">)</span> -u &lt;用户名&gt; -p &lt;密码&gt; <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>-w <span style="color:#ae81ff">8080</span> -v 4.3.0.lt.1.2.10
 </span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>bash &lt;<span style="color:#f92672">(</span>curl -Ls https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh<span style="color:#f92672">)</span> -u aaa -p <span style="color:#ae81ff">123456</span> <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>-w <span style="color:#ae81ff">8080</span> -v 4.2.5.lt.1.2.10
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>bash <span style="color:#f92672">&lt;</span>(curl <span style="color:#f92672">-</span>Ls https:<span style="color:#f92672">//</span>github.com<span style="color:#f92672">/</span>Aniverse<span style="color:#f92672">/</span>qbittorrent<span style="color:#f92672">-</span>nox<span style="color:#f92672">-</span><span style="color:#66d9ef">static</span><span style="color:#f92672">/</span>raw<span style="color:#f92672">/</span>master<span style="color:#f92672">/</span>install.sh) <span style="color:#f92672">-</span>u aaa <span style="color:#f92672">-</span>p <span style="color:#ae81ff">123456</span> <span style="color:#960050;background-color:#1e0010">\</span>
-</span></span><span style="display:flex;"><span><span style="color:#f92672">-</span>w <span style="color:#ae81ff">8080</span> <span style="color:#f92672">-</span>v <span style="color:#ae81ff">4</span>.<span style="color:#ae81ff">2</span>.<span style="color:#ae81ff">5</span>.lt.<span style="color:#ae81ff">1</span>.<span style="color:#ae81ff">2</span>.<span style="color:#ae81ff">10</span>
+</span></span><span style="display:flex;"><span>bash &lt;<span style="color:#f92672">(</span>curl -Ls https://mirror.ghproxy.com/https://github.com/Aniverse/qbittorrent-nox-static/raw/master/install.sh<span style="color:#f92672">)</span> -u &lt;用户名&gt; -p &lt;密码&gt; <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>-w <span style="color:#ae81ff">8080</span> -v 4.2.3.lt.1.1.14
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>bash <span style="color:#f92672">&lt;</span>(curl <span style="color:#f92672">-</span>Ls https:<span style="color:#f92672">//</span>mirror.ghproxy.com<span style="color:#f92672">/</span>https:<span style="color:#f92672">//</span>github.com<span style="color:#f92672">/</span>Aniverse<span style="color:#f92672">/</span>qbittorrent<span style="color:#f92672">-</span>nox<span style="color:#f92672">-</span><span style="color:#66d9ef">static</span><span style="color:#f92672">/</span>raw<span style="color:#f92672">/</span>master<span style="color:#f92672">/</span>install.sh) <span style="color:#f92672">-</span>u <span style="color:#f92672">&lt;</span><span style="color:#960050;background-color:#1e0010">用户名</span><span style="color:#f92672">&gt;</span> <span style="color:#f92672">-</span>p <span style="color:#f92672">&lt;</span><span style="color:#960050;background-color:#1e0010">密码</span><span style="color:#f92672">&gt;</span> <span style="color:#960050;background-color:#1e0010">\</span>
-</span></span><span style="display:flex;"><span><span style="color:#f92672">-</span>w <span style="color:#ae81ff">8080</span> <span style="color:#f92672">-</span>v <span style="color:#ae81ff">4</span>.<span style="color:#ae81ff">2</span>.<span style="color:#ae81ff">3</span>.lt.<span style="color:#ae81ff">1</span>.<span style="color:#ae81ff">1</span>.<span style="color:#ae81ff">14</span>
+</span></span><span style="display:flex;"><span>mkdir -p ~/bin <span style="color:#f92672">&amp;&amp;</span> source ~/.zshrc
+</span></span><span style="display:flex;"><span>wget -qO ~/bin/qbittorrent-nox https://mirror.ghproxy.com/https://github.com/userdocs/qbittorrent-nox-static/releases/latest/download/armv7-qbittorrent-nox
+</span></span><span style="display:flex;"><span>chmod <span style="color:#ae81ff">700</span> ~/bin/qbittorrent-nox
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>mkdir <span style="color:#f92672">-</span>p <span style="color:#f92672">~/</span>bin <span style="color:#f92672">&amp;&amp;</span> <span style="color:#66d9ef">source</span> <span style="color:#f92672">~/</span>.zshrc
-</span></span><span style="display:flex;"><span>wget <span style="color:#f92672">-</span>qO <span style="color:#f92672">~/</span>bin<span style="color:#f92672">/</span>qbittorrent<span style="color:#f92672">-</span>nox https:<span style="color:#f92672">//</span>mirror.ghproxy.com<span style="color:#f92672">/</span>https:<span style="color:#f92672">//</span>github.com<span style="color:#f92672">/</span>userdocs<span style="color:#f92672">/</span>qbittorrent<span style="color:#f92672">-</span>nox<span style="color:#f92672">-</span><span style="color:#66d9ef">static</span><span style="color:#f92672">/</span>releases<span style="color:#f92672">/</span>latest<span style="color:#f92672">/</span>download<span style="color:#f92672">/</span>armv7<span style="color:#f92672">-</span>qbittorrent<span style="color:#f92672">-</span>nox
-</span></span><span style="display:flex;"><span>chmod <span style="color:#ae81ff">700</span> <span style="color:#f92672">~/</span>bin<span style="color:#f92672">/</span>qbittorrent<span style="color:#f92672">-</span>nox
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>wget <span style="color:#f92672">-</span>qO <span style="color:#f92672">~/</span>bin<span style="color:#f92672">/</span>qbittorrent<span style="color:#f92672">-</span>nox https:<span style="color:#f92672">//</span>mirror.ghproxy.com<span style="color:#f92672">/</span>https:<span style="color:#f92672">//</span>github.com<span style="color:#f92672">/</span>userdocs<span style="color:#f92672">/</span>qbittorrent<span style="color:#f92672">-</span>nox<span style="color:#f92672">-</span><span style="color:#66d9ef">static</span><span style="color:#f92672">/</span>releases<span style="color:#f92672">/</span>latest<span style="color:#f92672">/</span>download<span style="color:#f92672">/</span>armv7<span style="color:#f92672">-</span>icu<span style="color:#f92672">-</span>qbittorrent<span style="color:#f92672">-</span>nox
-</span></span></code></pre></div><p>添加开机自启动</p>
+</span></span><span style="display:flex;"><span>wget -qO ~/bin/qbittorrent-nox https://mirror.ghproxy.com/https://github.com/userdocs/qbittorrent-nox-static/releases/latest/download/armv7-icu-qbittorrent-nox
+</span></span></code></pre></div><h3 id="添加开机自启动">添加开机自启动</h3>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>vim  /etc/systemd/system/qbittorrent-nox.service
-</span></span></code></pre></div><p>输入以下文本保存</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-cobol" data-lang="cobol"><span style="display:flex;"><span><span style="color:#75715e">[Unit]</span><span style="color:#960050;background-color:#1e0010">
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e">Descri</span>ption<span style="color:#f92672">=</span>qBittorrent-nox<span style="color:#960050;background-color:#1e0010">
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e">After=</span>network.target<span style="color:#960050;background-color:#1e0010">
-</span></span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e">[Servi</span>ce<span style="color:#960050;background-color:#1e0010">]
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e">User=r</span>oot<span style="color:#960050;background-color:#1e0010">
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e">Type=f</span>orking<span style="color:#960050;background-color:#1e0010">
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e">Remain</span>AfterExit<span style="color:#f92672">=</span>yes<span style="color:#960050;background-color:#1e0010">
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e">ExecSt</span>art<span style="color:#f92672">=/</span>usr<span style="color:#f92672">/</span>bin<span style="color:#f92672">/</span>qbittorrent-nox <span style="color:#f92672">-</span>d<span style="color:#960050;background-color:#1e0010">
-</span></span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e">[Insta</span>ll<span style="color:#960050;background-color:#1e0010">]
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e">Wanted</span>By<span style="color:#f92672">=</span>multi-user.target<span style="color:#960050;background-color:#1e0010">
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e">      </span><span style="color:#960050;background-color:#1e0010">
-</span></span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e">[Unit]</span><span style="color:#960050;background-color:#1e0010">
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e">Descri</span>ption<span style="color:#f92672">=</span>qBittorrent-nox<span style="color:#960050;background-color:#1e0010">
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e">After=</span>network.target<span style="color:#960050;background-color:#1e0010">
-</span></span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e">[Servi</span>ce<span style="color:#960050;background-color:#1e0010">]
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e">User=r</span>oot<span style="color:#960050;background-color:#1e0010">
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e">Type=e</span>xec<span style="color:#960050;background-color:#1e0010">
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e">Restar</span>t<span style="color:#f92672">=</span>always<span style="color:#960050;background-color:#1e0010">
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e">Restar</span>tSec<span style="color:#f92672">=</span><span style="color:#ae81ff">5
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e">ExecSt</span>art<span style="color:#f92672">=/</span>root<span style="color:#f92672">/</span>bin<span style="color:#f92672">/</span>qbittorrent-nox<span style="color:#960050;background-color:#1e0010">
-</span></span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e">[Insta</span>ll<span style="color:#960050;background-color:#1e0010">]
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e">Wanted</span>By<span style="color:#f92672">=</span>multi-user.target<span style="color:#960050;background-color:#1e0010">
-</span></span></span></code></pre></div><p>输入以下命令
-#启动 qbittorrent-nox 并创建服务配置</p>
+</span></span></code></pre></div><p>输入以下文本保存：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ini" data-lang="ini"><span style="display:flex;"><span><span style="color:#66d9ef">[Unit]</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">Description</span><span style="color:#f92672">=</span><span style="color:#e6db74">qBittorrent-nox</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">After</span><span style="color:#f92672">=</span><span style="color:#e6db74">network.target</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">[Service]</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">User</span><span style="color:#f92672">=</span><span style="color:#e6db74">root</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">Type</span><span style="color:#f92672">=</span><span style="color:#e6db74">forking</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">RemainAfterExit</span><span style="color:#f92672">=</span><span style="color:#e6db74">yes</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">ExecStart</span><span style="color:#f92672">=</span><span style="color:#e6db74">/usr/bin/qbittorrent-nox -d</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">[Install]</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">WantedBy</span><span style="color:#f92672">=</span><span style="color:#e6db74">multi-user.target
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      </span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">[Unit]</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">Description</span><span style="color:#f92672">=</span><span style="color:#e6db74">qBittorrent-nox</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">After</span><span style="color:#f92672">=</span><span style="color:#e6db74">network.target</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">[Service]</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">User</span><span style="color:#f92672">=</span><span style="color:#e6db74">root</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">Type</span><span style="color:#f92672">=</span><span style="color:#e6db74">exec</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">Restart</span><span style="color:#f92672">=</span><span style="color:#e6db74">always</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">RestartSec</span><span style="color:#f92672">=</span><span style="color:#e6db74">5</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">ExecStart</span><span style="color:#f92672">=</span><span style="color:#e6db74">/root/bin/qbittorrent-nox</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">[Install]</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">WantedBy</span><span style="color:#f92672">=</span><span style="color:#e6db74">multi-user.target</span>
+</span></span></code></pre></div><p>输入以下命令，启动 qbittorrent-nox 并创建服务配置：</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>    systemctl start qbittorrent-nox  
-</span></span></code></pre></div><h2 id="设置开机自动启动-qbittorrent-nox">设置开机自动启动 qbittorrent-nox</h2>
+</span></span></code></pre></div><h3 id="设置开机自动启动-qbittorrent-nox">设置开机自动启动 qbittorrent-nox</h3>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>    systemctl enable qbittorrent-nox 
-</span></span></code></pre></div><h3 id="3常用命令">3.常用命令</h3>
-<p>启动Qbittorrent：</p>
-<pre tabindex="0"><code class="language-linux" data-lang="linux">qbittorrent-nox
-</code></pre><p>在后台启动Qbittorrent：</p>
-<pre tabindex="0"><code class="language-linux" data-lang="linux">qbittorrent-nox -d
-</code></pre><p>查看Qbittorrent版本：</p>
-<pre tabindex="0"><code>qbittorrent-nox -v
-</code></pre><p>启动 Qbittorrent 并指定 Web 面板的端口:</p>
-<pre tabindex="0"><code>qbittorrent-nox --webui-port=xxxx
-</code></pre><p>查看帮助：</p>
-<pre tabindex="0"><code>qbittorrent-nox -h
-</code></pre><h2 id="安装qbittorrent">安装qBittorrent</h2>
+</span></span></code></pre></div><h3 id="常用命令">常用命令</h3>
+<p>启动 Qbittorrent：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>qbittorrent-nox
+</span></span></code></pre></div><p>在后台启动 Qbittorrent：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>qbittorrent-nox -d
+</span></span></code></pre></div><p>查看 Qbittorrent 版本：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>qbittorrent-nox -v
+</span></span></code></pre></div><p>启动 Qbittorrent 并指定 Web 面板的端口：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>qbittorrent-nox --webui-port<span style="color:#f92672">=</span>xxxx
+</span></span></code></pre></div><p>查看帮助：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>qbittorrent-nox -h
+</span></span></code></pre></div><h2 id="安装-qbittorrent">安装 qBittorrent</h2>
 <h3 id="安装软件">安装软件</h3>
-<p>运行安装qb的命令：</p>
-<pre tabindex="0"><code>apt install qbittorrent-nox
-</code></pre><p>等待命令执行完即可。</p>
+<p>运行安装 qb 的命令：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>apt install qbittorrent-nox
+</span></span></code></pre></div><p>等待命令执行完即可。</p>
 <h3 id="创建服务">创建服务</h3>
-<p>安装完成后，我们创建qBittorrent这个服务，方便设置开机自启。</p>
+<p>安装完成后，我们创建 qBittorrent 服务，方便设置开机自启。</p>
 <p>执行如下命令：</p>
-<pre tabindex="0"><code>vim /etc/systemd/system/qbittorrent.service
-</code></pre><p>然后将下面的内容粘贴并保存：</p>
-<pre tabindex="0"><code>[Unit]
-Description=qBittorrent Daemon Service
-After=network.target
-[Service]
-User=root
-ExecStart=/usr/bin/qbittorrent-nox
-ExecStop=/usr/bin/killall -w qbittorrent-nox
-[Install]
-WantedBy=multi-user.target
-</code></pre><p>执行下面的命令更新服务：</p>
-<pre tabindex="0"><code>systemctl daemon-reload
-</code></pre><h3 id="常用命令">常用命令</h3>
-<pre tabindex="0"><code>启动qb
-service qbittorrent start
-
-关闭qb
-service qbittorrent stop
-
-查看qb状态
-service qbittorrent status
-
-开机自启
-systemctl enable qbittorrent
-
-关闭开机自启
-systemctl disable qbitorrent
-</code></pre>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>vim /etc/systemd/system/qbittorrent.service
+</span></span></code></pre></div><p>然后将下面的内容粘贴并保存：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ini" data-lang="ini"><span style="display:flex;"><span><span style="color:#66d9ef">[Unit]</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">Description</span><span style="color:#f92672">=</span><span style="color:#e6db74">qBittorrent Daemon Service</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">After</span><span style="color:#f92672">=</span><span style="color:#e6db74">network.target</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">[Service]</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">User</span><span style="color:#f92672">=</span><span style="color:#e6db74">root</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">ExecStart</span><span style="color:#f92672">=</span><span style="color:#e6db74">/usr/bin/qbittorrent-nox</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">ExecStop</span><span style="color:#f92672">=</span><span style="color:#e6db74">/usr/bin/killall -w qbittorrent-nox</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">[Install]</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">WantedBy</span><span style="color:#f92672">=</span><span style="color:#e6db74">multi-user.target</span>
+</span></span></code></pre></div><p>执行下面的命令更新服务：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>systemctl daemon-reload
+</span></span></code></pre></div><h3 id="常用命令-1">常用命令</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>启动qb
+</span></span><span style="display:flex;"><span>service qbittorrent start
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>关闭qb
+</span></span><span style="display:flex;"><span>service qbittorrent stop
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>查看qb状态
+</span></span><span style="display:flex;"><span>service qbittorrent status
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>开机自启
+</span></span><span style="display:flex;"><span>systemctl enable qbittorrent
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>关闭开机自启
+</span></span><span style="display:flex;"><span>systemctl disable qbitorrent
+</span></span></code></pre></div>
     </div>
     <div class="post-footer">
       

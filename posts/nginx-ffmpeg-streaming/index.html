@@ -15,18 +15,18 @@
     
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="FFmpeg &#43; Nginx 实现 B 站推流直播">
-	<meta name="twitter:description" content="简介 本教程以b站为例，介绍如何利用一台云服务器实现b站不间断推流直播。其他直播平台操作步骤大致相同，详细请参考平台介绍。
-硬件要求 一台云服务器（带宽最好2M以上）
-配置教程 搭建nginx rtmp服务器 操作步骤参考树莓派FFmpeg搭配rtmp服务器实现直播推流 也可以直接执行一键安装脚本
-sudo apt-get update sudo apt install build-essential -y sudo apt install libssl-dev -y gcc --version g&#43;&#43; --version cd /usr/local wget github.com/PCRE2Project/pcre2/releases/download/pcre2-10.40/pcre2-10.40.tar.gz tar -zxf pcre2-10.40.tar.gz cd pcre2-10.40 ./configure make sudo make install cd .. wget http://zlib.net/zlib-1.2.13.tar.gz tar -zxf zlib-1.2.13.tar.gz cd zlib-1.2.13 ./configure make sudo make install cd .. sudo apt install libssl-dev wget https://nginx.org/download/nginx-1.24.0.tar.gz wget https://nginx.org/download/nginx-1.22.1.tar.gz tar zxf nginx-1.22.1.tar.gz git clone https://mirror.ghproxy.com/https://github.com/winshining/nginx-http-flv-module.git cd nginx-1.22.1 ./configure --add-module=/usr/local/nginx-http-flv-module make sudo make install 获取b站推流码 传送门：https://link.bilibili.com/p/center/index#/my-room/start-live">
+	<meta name="twitter:description" content="简介 本教程以 B 站为例，介绍如何利用一台云服务器实现 B 站不间断推流直播。其他直播平台的操作步骤大致相同，详细配置请参考各平台介绍。
+硬件要求 一台云服务器（带宽最好 2M 以上）。
+配置教程 搭建 nginx rtmp 服务器 操作步骤参考树莓派 FFmpeg 搭配 rtmp 服务器实现直播推流，也可以直接执行一键安装脚本：
+sudo apt-get update sudo apt install build-essential -y sudo apt install libssl-dev -y gcc --version g&#43;&#43; --version cd /usr/local wget github.com/PCRE2Project/pcre2/releases/download/pcre2-10.40/pcre2-10.40.tar.gz tar -zxf pcre2-10.40.tar.gz cd pcre2-10.40 ./configure make sudo make install cd .. wget http://zlib.net/zlib-1.2.13.tar.gz tar -zxf zlib-1.2.13.tar.gz cd zlib-1.2.13 ./configure make sudo make install cd .. sudo apt install libssl-dev wget https://nginx.org/download/nginx-1.24.0.tar.gz wget https://nginx.org/download/nginx-1.22.1.tar.gz tar zxf nginx-1.22.1.tar.gz git clone https://mirror.ghproxy.com/https://github.com/winshining/nginx-http-flv-module.git cd nginx-1.22.1 ./configure --add-module=/usr/local/nginx-http-flv-module make sudo make install 获取 B 站推流码 传送门：https://link.bilibili.com/p/center/index#/my-room/start-live">
 
     <meta property="og:url" content="https://blog.sydrz.com/posts/nginx-ffmpeg-streaming/">
 	<meta property="og:site_name" content="我的 Hugo 博客">
 	<meta property="og:title" content="FFmpeg &#43; Nginx 实现 B 站推流直播">
-	<meta property="og:description" content="简介 本教程以b站为例，介绍如何利用一台云服务器实现b站不间断推流直播。其他直播平台操作步骤大致相同，详细请参考平台介绍。
-硬件要求 一台云服务器（带宽最好2M以上）
-配置教程 搭建nginx rtmp服务器 操作步骤参考树莓派FFmpeg搭配rtmp服务器实现直播推流 也可以直接执行一键安装脚本
-sudo apt-get update sudo apt install build-essential -y sudo apt install libssl-dev -y gcc --version g&#43;&#43; --version cd /usr/local wget github.com/PCRE2Project/pcre2/releases/download/pcre2-10.40/pcre2-10.40.tar.gz tar -zxf pcre2-10.40.tar.gz cd pcre2-10.40 ./configure make sudo make install cd .. wget http://zlib.net/zlib-1.2.13.tar.gz tar -zxf zlib-1.2.13.tar.gz cd zlib-1.2.13 ./configure make sudo make install cd .. sudo apt install libssl-dev wget https://nginx.org/download/nginx-1.24.0.tar.gz wget https://nginx.org/download/nginx-1.22.1.tar.gz tar zxf nginx-1.22.1.tar.gz git clone https://mirror.ghproxy.com/https://github.com/winshining/nginx-http-flv-module.git cd nginx-1.22.1 ./configure --add-module=/usr/local/nginx-http-flv-module make sudo make install 获取b站推流码 传送门：https://link.bilibili.com/p/center/index#/my-room/start-live">
+	<meta property="og:description" content="简介 本教程以 B 站为例，介绍如何利用一台云服务器实现 B 站不间断推流直播。其他直播平台的操作步骤大致相同，详细配置请参考各平台介绍。
+硬件要求 一台云服务器（带宽最好 2M 以上）。
+配置教程 搭建 nginx rtmp 服务器 操作步骤参考树莓派 FFmpeg 搭配 rtmp 服务器实现直播推流，也可以直接执行一键安装脚本：
+sudo apt-get update sudo apt install build-essential -y sudo apt install libssl-dev -y gcc --version g&#43;&#43; --version cd /usr/local wget github.com/PCRE2Project/pcre2/releases/download/pcre2-10.40/pcre2-10.40.tar.gz tar -zxf pcre2-10.40.tar.gz cd pcre2-10.40 ./configure make sudo make install cd .. wget http://zlib.net/zlib-1.2.13.tar.gz tar -zxf zlib-1.2.13.tar.gz cd zlib-1.2.13 ./configure make sudo make install cd .. sudo apt install libssl-dev wget https://nginx.org/download/nginx-1.24.0.tar.gz wget https://nginx.org/download/nginx-1.22.1.tar.gz tar zxf nginx-1.22.1.tar.gz git clone https://mirror.ghproxy.com/https://github.com/winshining/nginx-http-flv-module.git cd nginx-1.22.1 ./configure --add-module=/usr/local/nginx-http-flv-module make sudo make install 获取 B 站推流码 传送门：https://link.bilibili.com/p/center/index#/my-room/start-live">
 	<meta property="og:locale" content="zh_cn">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
@@ -87,86 +87,85 @@ sudo apt-get update sudo apt install build-essential -y sudo apt install libssl-
       </div>
     </header>
     <div class="post-content">
-      <h1 id="简介">简介</h1>
-<p>本教程以b站为例，介绍如何利用一台云服务器实现b站不间断推流直播。其他直播平台操作步骤大致相同，详细请参考平台介绍。</p>
-<h1 id="硬件要求">硬件要求</h1>
-<p>一台云服务器（带宽最好2M以上）</p>
-<h1 id="配置教程">配置教程</h1>
-<h2 id="搭建nginx-rtmp服务器">搭建nginx rtmp服务器</h2>
-<p>操作步骤参考树莓派FFmpeg搭配rtmp服务器实现直播推流
-也可以直接执行一键安装脚本</p>
-<pre tabindex="0"><code>sudo apt-get update
-sudo apt install build-essential -y
-sudo apt install libssl-dev -y
-gcc --version
-g++ --version
-
-
-cd /usr/local
-wget github.com/PCRE2Project/pcre2/releases/download/pcre2-10.40/pcre2-10.40.tar.gz
-tar -zxf pcre2-10.40.tar.gz
-cd pcre2-10.40
-./configure
-make
-sudo make install
-cd ..
-wget http://zlib.net/zlib-1.2.13.tar.gz
-tar -zxf zlib-1.2.13.tar.gz
-cd zlib-1.2.13
-./configure
-make
-sudo make install
-cd ..
-sudo apt install libssl-dev
-
-wget https://nginx.org/download/nginx-1.24.0.tar.gz
-wget https://nginx.org/download/nginx-1.22.1.tar.gz
-tar zxf nginx-1.22.1.tar.gz
-git clone https://mirror.ghproxy.com/https://github.com/winshining/nginx-http-flv-module.git
-cd nginx-1.22.1
-./configure --add-module=/usr/local/nginx-http-flv-module
-make
-sudo make install
-</code></pre><h2 id="获取b站推流码">获取b站推流码</h2>
+      <h2 id="简介">简介</h2>
+<p>本教程以 B 站为例，介绍如何利用一台云服务器实现 B 站不间断推流直播。其他直播平台的操作步骤大致相同，详细配置请参考各平台介绍。</p>
+<h2 id="硬件要求">硬件要求</h2>
+<p>一台云服务器（带宽最好 2M 以上）。</p>
+<h2 id="配置教程">配置教程</h2>
+<h3 id="搭建-nginx-rtmp-服务器">搭建 nginx rtmp 服务器</h3>
+<p>操作步骤参考树莓派 FFmpeg 搭配 rtmp 服务器实现直播推流，也可以直接执行一键安装脚本：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo apt-get update
+</span></span><span style="display:flex;"><span>sudo apt install build-essential -y
+</span></span><span style="display:flex;"><span>sudo apt install libssl-dev -y
+</span></span><span style="display:flex;"><span>gcc --version
+</span></span><span style="display:flex;"><span>g++ --version
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>cd /usr/local
+</span></span><span style="display:flex;"><span>wget github.com/PCRE2Project/pcre2/releases/download/pcre2-10.40/pcre2-10.40.tar.gz
+</span></span><span style="display:flex;"><span>tar -zxf pcre2-10.40.tar.gz
+</span></span><span style="display:flex;"><span>cd pcre2-10.40
+</span></span><span style="display:flex;"><span>./configure
+</span></span><span style="display:flex;"><span>make
+</span></span><span style="display:flex;"><span>sudo make install
+</span></span><span style="display:flex;"><span>cd ..
+</span></span><span style="display:flex;"><span>wget http://zlib.net/zlib-1.2.13.tar.gz
+</span></span><span style="display:flex;"><span>tar -zxf zlib-1.2.13.tar.gz
+</span></span><span style="display:flex;"><span>cd zlib-1.2.13
+</span></span><span style="display:flex;"><span>./configure
+</span></span><span style="display:flex;"><span>make
+</span></span><span style="display:flex;"><span>sudo make install
+</span></span><span style="display:flex;"><span>cd ..
+</span></span><span style="display:flex;"><span>sudo apt install libssl-dev
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>wget https://nginx.org/download/nginx-1.24.0.tar.gz
+</span></span><span style="display:flex;"><span>wget https://nginx.org/download/nginx-1.22.1.tar.gz
+</span></span><span style="display:flex;"><span>tar zxf nginx-1.22.1.tar.gz
+</span></span><span style="display:flex;"><span>git clone https://mirror.ghproxy.com/https://github.com/winshining/nginx-http-flv-module.git
+</span></span><span style="display:flex;"><span>cd nginx-1.22.1
+</span></span><span style="display:flex;"><span>./configure --add-module<span style="color:#f92672">=</span>/usr/local/nginx-http-flv-module
+</span></span><span style="display:flex;"><span>make
+</span></span><span style="display:flex;"><span>sudo make install
+</span></span></code></pre></div><h3 id="获取-b-站推流码">获取 B 站推流码</h3>
 <p>传送门：https://link.bilibili.com/p/center/index#/my-room/start-live</p>
-<p>点击<strong>开始直播</strong>即可获取推流码</p>
-<h2 id="配置启动nginx">配置启动nginx</h2>
-<p>新增配置文件</p>
-<pre tabindex="0"><code>sudo vi /etc/nginx/conf/push.conf
-</code></pre><p>填写b站推流&quot;服务器地址&quot;和&quot;串流秘钥&quot;</p>
-<pre tabindex="0"><code>push rtmp://live-push.bilivideo.com/live-bvc/?streamname=live_361173529_2744015&amp;key=0deb63c629be39bb86d7de52c1a814c2&amp;schedule=rtmp&amp;pflag=1;# 不要忘了分号
-</code></pre><p>如果需要推流到其他平台可继续添加push，多个推流地址之间注意用分号隔开。</p>
-<p>修改nginx配置文件，加入如下配置</p>
-<pre tabindex="0"><code>sudo vi /usr/local/nginx/conf/nginx.conf
-rtmp {
-
-    server {
-
-        listen 1935;
-
-        chunk_size 4000;
-
-        application live {
-                live on;
-                record off;
-                include /etc/nginx/conf/push.conf;
-                }
-        }
-}
-</code></pre><p>启动nginx</p>
-<pre tabindex="0"><code>./usr/local/nginx/sbin/nginx
-</code></pre><h2 id="安装ffmpeg">安装FFmpeg</h2>
-<pre tabindex="0"><code>apt install ffmpeg
-</code></pre><p>新增节目单文件playlist.txt</p>
-<pre tabindex="0"><code>sudo vi playlist.txt
-</code></pre><p>添加节目</p>
-<pre tabindex="0"><code>file &#39;/root/TomAndJerry/01.m4v&#39;
-file &#39;/root/TomAndJerry/02.m4v&#39;
-file &#39;/root/TomAndJerry/03.m4v&#39;
-file &#39;/root/TomAndJerry/04.m4v&#39;
-</code></pre><p>启动FFmpeg开始推流</p>
-<pre tabindex="0"><code>ffmpeg -re -hide_banner -stream_loop -1 -f concat -safe 0 -i playlist.txt -c copy -f flv rtmp://127.0.0.1:1935/live/猫和老鼠1963【不停播】                                                                        
-</code></pre><p>直播成功。</p>
+<p>点击<strong>开始直播</strong>即可获取推流码。</p>
+<h3 id="配置并启动-nginx">配置并启动 nginx</h3>
+<p>新增配置文件：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo vi /etc/nginx/conf/push.conf
+</span></span></code></pre></div><p>填写 B 站推流的「服务器地址」和「串流秘钥」：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>push rtmp://live-push.bilivideo.com/live-bvc/?streamname=live_361173529_2744015&amp;key=0deb63c629be39bb86d7de52c1a814c2&amp;schedule=rtmp&amp;pflag=1;# 不要忘了分号
+</span></span></code></pre></div><p>如果需要推流到其他平台，可继续添加 push；多个推流地址之间注意用分号隔开。</p>
+<p>修改 nginx 配置文件，加入如下配置：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>sudo vi /usr/local/nginx/conf/nginx.conf
+</span></span><span style="display:flex;"><span>rtmp {
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    server {
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        listen 1935;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        chunk_size 4000;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        application live {
+</span></span><span style="display:flex;"><span>                live on;
+</span></span><span style="display:flex;"><span>                record off;
+</span></span><span style="display:flex;"><span>                include /etc/nginx/conf/push.conf;
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>启动 nginx：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>./usr/local/nginx/sbin/nginx
+</span></span></code></pre></div><h3 id="安装-ffmpeg">安装 FFmpeg</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>apt install ffmpeg
+</span></span></code></pre></div><p>新增节目单文件 playlist.txt：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo vi playlist.txt
+</span></span></code></pre></div><p>添加节目：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>file &#39;/root/TomAndJerry/01.m4v&#39;
+</span></span><span style="display:flex;"><span>file &#39;/root/TomAndJerry/02.m4v&#39;
+</span></span><span style="display:flex;"><span>file &#39;/root/TomAndJerry/03.m4v&#39;
+</span></span><span style="display:flex;"><span>file &#39;/root/TomAndJerry/04.m4v&#39;
+</span></span></code></pre></div><p>启动 FFmpeg 开始推流：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ffmpeg -re -hide_banner -stream_loop -1 -f concat -safe <span style="color:#ae81ff">0</span> -i playlist.txt -c copy -f flv rtmp://127.0.0.1:1935/live/猫和老鼠1963【不停播】                                                                        
+</span></span></code></pre></div><p>直播成功。</p>
 
     </div>
     <div class="post-footer">

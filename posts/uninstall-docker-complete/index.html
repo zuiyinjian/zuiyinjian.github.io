@@ -15,30 +15,26 @@
     
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Debian/Ubuntu 完全卸载删除 Docker">
-	<meta name="twitter:description" content="卸载Docker的命令如下：
-# 卸载Docker CE sudo apt-get purge docker-ce # 卸载Docker EE sudo apt-get purge docker-ee # 删除Docker镜像、容器、数据卷等文件 sudo rm -rf /var/lib/docker 在完成这些操作之后，运行以下命令检查系统中是否还存在docker文件：
-sudo find / -name &#39;*docker*&#39; 可能仍然存在一些docker文件。这个时候，你可以执行一下删除方式，再次进行卸载。
+	<meta name="twitter:description" content="卸载 Docker 的命令如下：
+# 卸载Docker CE sudo apt-get purge docker-ce # 卸载Docker EE sudo apt-get purge docker-ee # 删除Docker镜像、容器、数据卷等文件 sudo rm -rf /var/lib/docker 在完成这些操作之后，运行以下命令检查系统中是否还存在 docker 文件：
+sudo find / -name &#39;*docker*&#39; 可能仍然存在一些 docker 文件。这个时候，你可以执行一下删除操作，再次进行卸载。
 删除安装时自动安装的所有包
-sudo apt-get autoremove docker docker-ce docker-engine docker.io containerd runc 查看删除docker其他有没有没有卸载干净的包
+sudo apt-get autoremove docker docker-ce docker-engine docker.io containerd runc 查看是否还有没卸载干净的 docker 包
 dpkg -l | grep docker 卸载相应的包
-sudo apt-get autoremove docker-ce-* 删除docker的相关配置&amp;目录
-sudo rm -rf /etc/systemd/system/docker.service.d sudo rm -rf /var/lib/docker sudo rm /etc/apparmor.d/docker sudo groupdel docker sudo rm -rf /var/run/docker.sock 确定docker卸载完毕
-docker --version 最后可以再执行一遍检查：
-sudo find / -name &#34;*docker*&#34; -exec `rm -rf` {} &#43; 删除所有相关文件即可。">
+sudo apt-get autoremove docker-ce-* 删除 docker 的相关配置和目录
+sudo rm -rf /etc/systemd/system/docker.service.d sudo rm -rf /var/lib/docker sudo rm /etc/apparmor.d/docker sudo groupdel docker sudo rm -rf /var/run/docker.sock 确定 docker 卸载完毕">
 
     <meta property="og:url" content="https://blog.sydrz.com/posts/uninstall-docker-complete/">
 	<meta property="og:site_name" content="我的 Hugo 博客">
 	<meta property="og:title" content="Debian/Ubuntu 完全卸载删除 Docker">
-	<meta property="og:description" content="卸载Docker的命令如下：
-# 卸载Docker CE sudo apt-get purge docker-ce # 卸载Docker EE sudo apt-get purge docker-ee # 删除Docker镜像、容器、数据卷等文件 sudo rm -rf /var/lib/docker 在完成这些操作之后，运行以下命令检查系统中是否还存在docker文件：
-sudo find / -name &#39;*docker*&#39; 可能仍然存在一些docker文件。这个时候，你可以执行一下删除方式，再次进行卸载。
+	<meta property="og:description" content="卸载 Docker 的命令如下：
+# 卸载Docker CE sudo apt-get purge docker-ce # 卸载Docker EE sudo apt-get purge docker-ee # 删除Docker镜像、容器、数据卷等文件 sudo rm -rf /var/lib/docker 在完成这些操作之后，运行以下命令检查系统中是否还存在 docker 文件：
+sudo find / -name &#39;*docker*&#39; 可能仍然存在一些 docker 文件。这个时候，你可以执行一下删除操作，再次进行卸载。
 删除安装时自动安装的所有包
-sudo apt-get autoremove docker docker-ce docker-engine docker.io containerd runc 查看删除docker其他有没有没有卸载干净的包
+sudo apt-get autoremove docker docker-ce docker-engine docker.io containerd runc 查看是否还有没卸载干净的 docker 包
 dpkg -l | grep docker 卸载相应的包
-sudo apt-get autoremove docker-ce-* 删除docker的相关配置&amp;目录
-sudo rm -rf /etc/systemd/system/docker.service.d sudo rm -rf /var/lib/docker sudo rm /etc/apparmor.d/docker sudo groupdel docker sudo rm -rf /var/run/docker.sock 确定docker卸载完毕
-docker --version 最后可以再执行一遍检查：
-sudo find / -name &#34;*docker*&#34; -exec `rm -rf` {} &#43; 删除所有相关文件即可。">
+sudo apt-get autoremove docker-ce-* 删除 docker 的相关配置和目录
+sudo rm -rf /etc/systemd/system/docker.service.d sudo rm -rf /var/lib/docker sudo rm /etc/apparmor.d/docker sudo groupdel docker sudo rm -rf /var/run/docker.sock 确定 docker 卸载完毕">
 	<meta property="og:locale" content="zh_cn">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
@@ -97,33 +93,33 @@ sudo find / -name &#34;*docker*&#34; -exec `rm -rf` {} &#43; 删除所有相关�
       </div>
     </header>
     <div class="post-content">
-      <p>卸载Docker的命令如下：</p>
-<pre tabindex="0"><code># 卸载Docker CE
-sudo apt-get purge docker-ce
-# 卸载Docker EE
-sudo apt-get purge docker-ee
-# 删除Docker镜像、容器、数据卷等文件
-sudo rm -rf /var/lib/docker
-</code></pre><p>在完成这些操作之后，运行以下命令检查系统中是否还存在docker文件：</p>
-<pre tabindex="0"><code>sudo find / -name &#39;*docker*&#39;
-</code></pre><p>可能仍然存在一些docker文件。这个时候，你可以执行一下删除方式，再次进行卸载。</p>
+      <p>卸载 Docker 的命令如下：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 卸载Docker CE</span>
+</span></span><span style="display:flex;"><span>sudo apt-get purge docker-ce
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 卸载Docker EE</span>
+</span></span><span style="display:flex;"><span>sudo apt-get purge docker-ee
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 删除Docker镜像、容器、数据卷等文件</span>
+</span></span><span style="display:flex;"><span>sudo rm -rf /var/lib/docker
+</span></span></code></pre></div><p>在完成这些操作之后，运行以下命令检查系统中是否还存在 docker 文件：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo find / -name <span style="color:#e6db74">&#39;*docker*&#39;</span>
+</span></span></code></pre></div><p>可能仍然存在一些 docker 文件。这个时候，你可以执行一下删除操作，再次进行卸载。</p>
 <p>删除安装时自动安装的所有包</p>
-<pre tabindex="0"><code>sudo apt-get autoremove docker docker-ce docker-engine docker.io containerd runc
-</code></pre><p>查看删除docker其他有没有没有卸载干净的包</p>
-<pre tabindex="0"><code>dpkg -l | grep docker
-</code></pre><p>卸载相应的包</p>
-<pre tabindex="0"><code>sudo apt-get autoremove docker-ce-*
-</code></pre><p>删除docker的相关配置&amp;目录</p>
-<pre tabindex="0"><code>sudo rm -rf /etc/systemd/system/docker.service.d
-sudo rm -rf /var/lib/docker
-sudo rm /etc/apparmor.d/docker
-sudo groupdel docker
-sudo rm -rf /var/run/docker.sock
-</code></pre><p>确定docker卸载完毕</p>
-<pre tabindex="0"><code>docker --version
-</code></pre><p>最后可以再执行一遍检查：</p>
-<pre tabindex="0"><code>sudo find / -name &#34;*docker*&#34; -exec `rm -rf` {} +
-</code></pre><p>删除所有相关文件即可。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo apt-get autoremove docker docker-ce docker-engine docker.io containerd runc
+</span></span></code></pre></div><p>查看是否还有没卸载干净的 docker 包</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>dpkg -l | grep docker
+</span></span></code></pre></div><p>卸载相应的包</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo apt-get autoremove docker-ce-*
+</span></span></code></pre></div><p>删除 docker 的相关配置和目录</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo rm -rf /etc/systemd/system/docker.service.d
+</span></span><span style="display:flex;"><span>sudo rm -rf /var/lib/docker
+</span></span><span style="display:flex;"><span>sudo rm /etc/apparmor.d/docker
+</span></span><span style="display:flex;"><span>sudo groupdel docker
+</span></span><span style="display:flex;"><span>sudo rm -rf /var/run/docker.sock
+</span></span></code></pre></div><p>确定 docker 卸载完毕</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker --version
+</span></span></code></pre></div><p>最后可以再执行一遍检查：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo find / -name <span style="color:#e6db74">&#34;*docker*&#34;</span> -exec <span style="color:#e6db74">`</span>rm -rf<span style="color:#e6db74">`</span> <span style="color:#f92672">{}</span> +
+</span></span></code></pre></div><p>删除所有相关文件即可。</p>
 
     </div>
     <div class="post-footer">
