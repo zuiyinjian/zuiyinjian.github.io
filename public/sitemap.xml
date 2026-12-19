@@ -3,21 +3,36 @@
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://blog.sydrz.com/categories/</loc>
-    <lastmod>2026-12-17T09:08:06+08:00</lastmod>
+    <lastmod>2026-12-19T21:14:00+08:00</lastmod>
+  </url><url>
+    <loc>https://blog.sydrz.com/tags/esp32/</loc>
+    <lastmod>2026-12-19T21:14:00+08:00</lastmod>
+  </url><url>
+    <loc>https://blog.sydrz.com/posts/alphapi-novel-player/</loc>
+    <lastmod>2026-12-19T21:14:00+08:00</lastmod>
+  </url><url>
+    <loc>https://blog.sydrz.com/tags/ffmpeg/</loc>
+    <lastmod>2026-12-19T21:14:00+08:00</lastmod>
+  </url><url>
+    <loc>https://blog.sydrz.com/posts/</loc>
+    <lastmod>2026-12-19T21:14:00+08:00</lastmod>
+  </url><url>
+    <loc>https://blog.sydrz.com/tags/</loc>
+    <lastmod>2026-12-19T21:14:00+08:00</lastmod>
+  </url><url>
+    <loc>https://blog.sydrz.com/</loc>
+    <lastmod>2026-12-19T21:14:00+08:00</lastmod>
+  </url><url>
+    <loc>https://blog.sydrz.com/categories/%E7%8E%A9%E5%AE%A2%E4%BA%91/</loc>
+    <lastmod>2026-12-19T21:14:00+08:00</lastmod>
+  </url><url>
+    <loc>https://blog.sydrz.com/tags/%E7%8E%A9%E5%AE%A2%E4%BA%91/</loc>
+    <lastmod>2026-12-19T21:14:00+08:00</lastmod>
   </url><url>
     <loc>https://blog.sydrz.com/tags/hugo/</loc>
     <lastmod>2026-12-17T09:08:06+08:00</lastmod>
   </url><url>
-    <loc>https://blog.sydrz.com/posts/</loc>
-    <lastmod>2026-12-17T09:08:06+08:00</lastmod>
-  </url><url>
-    <loc>https://blog.sydrz.com/tags/</loc>
-    <lastmod>2026-12-17T09:08:06+08:00</lastmod>
-  </url><url>
     <loc>https://blog.sydrz.com/categories/%E5%8D%9A%E5%AE%A2/</loc>
-    <lastmod>2026-12-17T09:08:06+08:00</lastmod>
-  </url><url>
-    <loc>https://blog.sydrz.com/</loc>
     <lastmod>2026-12-17T09:08:06+08:00</lastmod>
   </url><url>
     <loc>https://blog.sydrz.com/posts/cloudflare-web-analytics-static-blog/</loc>
@@ -48,9 +63,6 @@
     <lastmod>2026-06-26T15:41:26+08:00</lastmod>
   </url><url>
     <loc>https://blog.sydrz.com/tags/docker/</loc>
-    <lastmod>2026-06-26T15:41:26+08:00</lastmod>
-  </url><url>
-    <loc>https://blog.sydrz.com/tags/ffmpeg/</loc>
     <lastmod>2026-06-26T15:41:26+08:00</lastmod>
   </url><url>
     <loc>https://blog.sydrz.com/posts/nginx-ffmpeg-streaming/</loc>
@@ -96,12 +108,6 @@
     <lastmod>2026-06-26T15:41:26+08:00</lastmod>
   </url><url>
     <loc>https://blog.sydrz.com/posts/setup-samba-server/</loc>
-    <lastmod>2026-06-26T15:41:26+08:00</lastmod>
-  </url><url>
-    <loc>https://blog.sydrz.com/categories/%E7%8E%A9%E5%AE%A2%E4%BA%91/</loc>
-    <lastmod>2026-06-26T15:41:26+08:00</lastmod>
-  </url><url>
-    <loc>https://blog.sydrz.com/tags/%E7%8E%A9%E5%AE%A2%E4%BA%91/</loc>
     <lastmod>2026-06-26T15:41:26+08:00</lastmod>
   </url><url>
     <loc>https://blog.sydrz.com/posts/install-docker-arm/</loc>
