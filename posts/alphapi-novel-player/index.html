@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-cn">
+  <head>
+    <title>ESP32-C3 小说机：把解码交给服务器，让小板子只管按节拍喂字节 // 我的 Hugo 博客</title>
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <meta charset="utf-8" />
+    <meta name="generator" content="Hugo 0.163.3">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="author" content="你的名字" />
+    <meta name="description" content="" />
+    <link rel="stylesheet" href="/css/main.min.bf046f8745c6ab32b4d0fdf6fde110a5586710e428b9900adef5fb186be8dbaf.css" />
+    
+
+    
+    
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="ESP32-C3 小说机：把解码交给服务器，让小板子只管按节拍喂字节">
+	<meta name="twitter:description" content="家里有块 AlphaPi 小板子（ESP32-C3），之前折腾过收音机，闲置了一阵。最近想把一套较长的小说音频做成&#34;插上电就自己播&#34;的机器——不依赖电脑、不用打开手机 App，关机断电再上电还能接着上次听。
+做下来发现，真正要想清楚的不是代码怎么写，而是谁来干什么活。小板子算力小得可怜，硬扛解码必卡；服务器有的是力气，但它不该管播放。把这条线划清楚，后面就顺了。
+一、最终效果 先说结果，免得看一堆原理不知道图什么：
+板子一上电自动连 Wi-Fi、自动续播，不用开电脑、不用打开我写的控制台； 600 多集的有声书，按 A/B 上一集下一集，长按 C 调音量； 桌面控制台有个集内进度条，拖到哪就从哪播，松手才发请求； 断电再上电，从上次进度往回退 15 秒接着播——正好避开断在半句话中间的尴尬； Mac 关机也照播，播放链路里压根没有电脑这一环。 二、核心取舍：ESP32 不解码 MP3 这是整套设计的关键决定。
+ESP32-C3 单核 160MHz、内存几百 KB，让它解 MP3 会卡到怀疑人生。所以分工是这样：
+玩客云（常开的小服务器）：存音频文件，装了 ffmpeg，实时把 mp3 转成 24kHz / 8bit 单声道裸 PCM； ESP32 板子：只做网络搬运 &#43; 定时喂字节，完全不解码； N32 协控芯片：真正把数字变成声音的角色，恒定速率消费 PCM。 裸 PCM 有多朴素？就是采样值一个字节一个字节排着队，没有任何压缩和封装。板子连解析都不用，读到字节直接按节拍送。
+一开始我还想着把服务器换成性能更强的 x86 机器，实测下来没必要：一台老旧 ARM 玩客云全速转一集只要约 50 秒，相当于 30 倍实时速度，实时播放只用到 3% 的能力。专门为了这 3% 去加装 ffmpeg、多一跳网络，纯属绕远。
+三、播放主流程 一次完整循环就六步：
+开机自启、读小文件——板子从 flash 里的 /state.json 取出集号、音量、已播秒数，秒数回退 15 秒当作起点； 板子主动发 GET——拼出 /pcm/第N集?ss=起点秒 这样的地址，向服务器要数据； 服务器现转现发——收到请求才调 ffmpeg 转码，先攒 0.75 秒缓冲再回包，防止起播卡顿；响应头里带回本集总时长； 板子按节拍喂帧——攒够缓冲后，每 160 字节打一帧、每 6.667 毫秒喂给协控，每帧还得等对方回 ACK，少收了就重发； 协控出声——它按 24000 字节/秒恒速消费，所以第 4 步的节拍必须准，快一点慢一点都不行； 存进度、进下一集——每 5 秒把进度写回 /state.json，一集播完自动切下一集，回到第 2 步重新拉流。 有个容易搞反的点：服务器不是&#34;等着板子给信号&#34;，它是被动应答方。它一直监听端口，板子主动来连、主动拉，服务器从不主动找板子。用 ss 看连接状态就很清楚——监听是服务器的，ESTAB 连接是板子发起的。">
+
+    <meta property="og:url" content="https://blog.sydrz.com/posts/alphapi-novel-player/">
+	<meta property="og:site_name" content="我的 Hugo 博客">
+	<meta property="og:title" content="ESP32-C3 小说机：把解码交给服务器，让小板子只管按节拍喂字节">
+	<meta property="og:description" content="家里有块 AlphaPi 小板子（ESP32-C3），之前折腾过收音机，闲置了一阵。最近想把一套较长的小说音频做成&#34;插上电就自己播&#34;的机器——不依赖电脑、不用打开手机 App，关机断电再上电还能接着上次听。
+做下来发现，真正要想清楚的不是代码怎么写，而是谁来干什么活。小板子算力小得可怜，硬扛解码必卡；服务器有的是力气，但它不该管播放。把这条线划清楚，后面就顺了。
+一、最终效果 先说结果，免得看一堆原理不知道图什么：
+板子一上电自动连 Wi-Fi、自动续播，不用开电脑、不用打开我写的控制台； 600 多集的有声书，按 A/B 上一集下一集，长按 C 调音量； 桌面控制台有个集内进度条，拖到哪就从哪播，松手才发请求； 断电再上电，从上次进度往回退 15 秒接着播——正好避开断在半句话中间的尴尬； Mac 关机也照播，播放链路里压根没有电脑这一环。 二、核心取舍：ESP32 不解码 MP3 这是整套设计的关键决定。
+ESP32-C3 单核 160MHz、内存几百 KB，让它解 MP3 会卡到怀疑人生。所以分工是这样：
+玩客云（常开的小服务器）：存音频文件，装了 ffmpeg，实时把 mp3 转成 24kHz / 8bit 单声道裸 PCM； ESP32 板子：只做网络搬运 &#43; 定时喂字节，完全不解码； N32 协控芯片：真正把数字变成声音的角色，恒定速率消费 PCM。 裸 PCM 有多朴素？就是采样值一个字节一个字节排着队，没有任何压缩和封装。板子连解析都不用，读到字节直接按节拍送。
+一开始我还想着把服务器换成性能更强的 x86 机器，实测下来没必要：一台老旧 ARM 玩客云全速转一集只要约 50 秒，相当于 30 倍实时速度，实时播放只用到 3% 的能力。专门为了这 3% 去加装 ffmpeg、多一跳网络，纯属绕远。
+三、播放主流程 一次完整循环就六步：
+开机自启、读小文件——板子从 flash 里的 /state.json 取出集号、音量、已播秒数，秒数回退 15 秒当作起点； 板子主动发 GET——拼出 /pcm/第N集?ss=起点秒 这样的地址，向服务器要数据； 服务器现转现发——收到请求才调 ffmpeg 转码，先攒 0.75 秒缓冲再回包，防止起播卡顿；响应头里带回本集总时长； 板子按节拍喂帧——攒够缓冲后，每 160 字节打一帧、每 6.667 毫秒喂给协控，每帧还得等对方回 ACK，少收了就重发； 协控出声——它按 24000 字节/秒恒速消费，所以第 4 步的节拍必须准，快一点慢一点都不行； 存进度、进下一集——每 5 秒把进度写回 /state.json，一集播完自动切下一集，回到第 2 步重新拉流。 有个容易搞反的点：服务器不是&#34;等着板子给信号&#34;，它是被动应答方。它一直监听端口，板子主动来连、主动拉，服务器从不主动找板子。用 ss 看连接状态就很清楚——监听是服务器的，ESTAB 连接是板子发起的。">
+	<meta property="og:locale" content="zh_cn">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2026-12-19T21:14:00+08:00">
+		<meta property="article:modified_time" content="2026-12-19T21:14:00+08:00">
+		<meta property="article:tag" content="ESP32">
+		<meta property="article:tag" content="FFmpeg">
+		<meta property="article:tag" content="玩客云">
+
+
+    
+    
+    <style>
+      .app-container table {
+        border-collapse: collapse;
+        width: 100%;
+        margin: 1.2em 0;
+        font-size: .95em;
+      }
+      .app-container th,
+      .app-container td {
+        border: 1px solid rgba(74, 67, 54, .28);
+        padding: 8px 12px;
+        text-align: left;
+        vertical-align: top;
+      }
+      .app-container th {
+        background: rgba(74, 67, 54, .09);
+        color: #2f2a22;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .app-container tr:nth-child(even) td {
+        background: rgba(74, 67, 54, .035);
+      }
+       
+      .app-container .highlight pre code {
+        color: inherit;
+      }
+       
+      .app-container .highlight:has(code[data-lang="bash"]) > pre,
+      .app-container .highlight:has(code[data-lang="shell"]) > pre {
+        border-left-color: #7ee787;
+      }
+      .app-container .highlight:has(code[data-lang="json"]) > pre {
+        border-left-color: #58a6ff;
+      }
+      .app-container .highlight:has(code[data-lang="html"]) > pre,
+      .app-container .highlight:has(code[data-lang="xml"]) > pre {
+        border-left-color: #ffa657;
+      }
+      .app-container .highlight:has(code[data-lang="css"]) > pre {
+        border-left-color: #d2a8ff;
+      }
+      .app-container .highlight:has(code[data-lang="yaml"]) > pre,
+      .app-container .highlight:has(code[data-lang="toml"]) > pre,
+      .app-container .highlight:has(code[data-lang="ini"]) > pre {
+        border-left-color: #a5d6ff;
+      }
+      .app-container .highlight:has(code[data-lang="python"]) > pre {
+        border-left-color: #ff7b72;
+      }
+      .app-container .highlight:has(code[data-lang="text"]) > pre,
+      .app-container .highlight:has(code[data-lang="markdown"]) > pre,
+      .app-container .highlight:has(code[data-lang="cron"]) > pre {
+        border-left-color: #6e7681;
+      }
+    </style>
+
+  </head>
+  <body>
+    <header class="app-header">
+      <a href="/"><img class="app-header-avatar" src="/images/avatar.png" alt="你的名字" /></a>
+      <span class="app-header-title">我的 Hugo 博客</span>
+      <nav class="app-header-menu">
+          <a class="app-header-menu-item" href="/">主页</a>
+             - 
+          
+          <a class="app-header-menu-item" href="/tags/">标签</a>
+             - 
+          
+          <a class="app-header-menu-item" href="/about/">关于我</a>
+      </nav>
+      <p>一个热爱技术与生活的博主</p>
+      <div class="app-header-social">
+        
+          <a href="https://space.bilibili.com/337405147" target="_blank" rel="noreferrer noopener me">
+            <svg class="icon icon-brand-bilibili" viewBox="0 0 24 24" fill="currentColor"><title>Bilibili</title><path d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 0 1-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373.347 0 .653.124.92.373L9.653 4.44c.071.071.134.142.187.213h4.267a.836.836 0 0 1 .16-.213l2.853-2.747c.267-.249.573-.373.92-.373.347 0 .662.151.929.4.267.249.391.551.391.907 0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c0-.373.129-.689.386-.947.258-.257.574-.386.947-.386zm8 0c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373Z"/></svg>
+          </a>
+        
+      </div>
+    </header>
+    <main class="app-container">
+      
+  <article class="post">
+    <header class="post-header">
+      <h1 class ="post-title">ESP32-C3 小说机：把解码交给服务器，让小板子只管按节拍喂字节</h1>
+      <div class="post-meta">
+        <div>
+          <svg class="icon icon-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><title>calendar</title><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          Dec 19, 2026
+        </div>
+        <div>
+          <svg class="icon icon-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><title>clock</title><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          2 min read
+        </div>
+        <div>
+          <svg class="icon icon-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><title>tag</title><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+              <a class="tag" href="/tags/esp32/">ESP32</a>
+              <a class="tag" href="/tags/ffmpeg/">FFmpeg</a>
+              <a class="tag" href="/tags/%E7%8E%A9%E5%AE%A2%E4%BA%91/">玩客云</a>
+        </div>
+      </div>
+    </header>
+    <div class="post-content">
+      <p>家里有块 AlphaPi 小板子（ESP32-C3），之前折腾过收音机，闲置了一阵。最近想把一套较长的小说音频做成&quot;插上电就自己播&quot;的机器——不依赖电脑、不用打开手机 App，关机断电再上电还能接着上次听。</p>
+<p>做下来发现，真正要想清楚的不是代码怎么写，而是<strong>谁来干什么活</strong>。小板子算力小得可怜，硬扛解码必卡；服务器有的是力气，但它不该管播放。把这条线划清楚，后面就顺了。</p>
+<h2 id="一最终效果">一、最终效果</h2>
+<p>先说结果，免得看一堆原理不知道图什么：</p>
+<ul>
+<li>板子一上电自动连 Wi-Fi、自动续播，不用开电脑、不用打开我写的控制台；</li>
+<li>600 多集的有声书，按 A/B 上一集下一集，长按 C 调音量；</li>
+<li>桌面控制台有个<strong>集内进度条</strong>，拖到哪就从哪播，松手才发请求；</li>
+<li>断电再上电，从上次进度<strong>往回退 15 秒</strong>接着播——正好避开断在半句话中间的尴尬；</li>
+<li>Mac 关机也照播，播放链路里压根没有电脑这一环。</li>
+</ul>
+<h2 id="二核心取舍esp32-不解码-mp3">二、核心取舍：ESP32 不解码 MP3</h2>
+<p>这是整套设计的关键决定。</p>
+<p>ESP32-C3 单核 160MHz、内存几百 KB，让它解 MP3 会卡到怀疑人生。所以分工是这样：</p>
+<ul>
+<li><strong>玩客云（常开的小服务器）</strong>：存音频文件，装了 ffmpeg，实时把 mp3 转成 <code>24kHz / 8bit 单声道裸 PCM</code>；</li>
+<li><strong>ESP32 板子</strong>：只做网络搬运 + 定时喂字节，完全不解码；</li>
+<li><strong>N32 协控芯片</strong>：真正把数字变成声音的角色，恒定速率消费 PCM。</li>
+</ul>
+<p>裸 PCM 有多朴素？就是采样值一个字节一个字节排着队，没有任何压缩和封装。板子连解析都不用，读到字节直接按节拍送。</p>
+<p>一开始我还想着把服务器换成性能更强的 x86 机器，实测下来没必要：一台老旧 ARM 玩客云全速转一集只要约 50 秒，相当于 <strong>30 倍实时速度</strong>，实时播放只用到 3% 的能力。专门为了这 3% 去加装 ffmpeg、多一跳网络，纯属绕远。</p>
+<h2 id="三播放主流程">三、播放主流程</h2>
+<p><img src="/images/alphapi-play-flow.png" alt="播放主流程"></p>
+<p>一次完整循环就六步：</p>
+<ol>
+<li><strong>开机自启、读小文件</strong>——板子从 flash 里的 <code>/state.json</code> 取出集号、音量、已播秒数，秒数回退 15 秒当作起点；</li>
+<li><strong>板子主动发 GET</strong>——拼出 <code>/pcm/第N集?ss=起点秒</code> 这样的地址，向服务器要数据；</li>
+<li><strong>服务器现转现发</strong>——收到请求才调 ffmpeg 转码，先攒 0.75 秒缓冲再回包，防止起播卡顿；响应头里带回本集总时长；</li>
+<li><strong>板子按节拍喂帧</strong>——攒够缓冲后，每 160 字节打一帧、每 6.667 毫秒喂给协控，每帧还得等对方回 ACK，少收了就重发；</li>
+<li><strong>协控出声</strong>——它按 24000 字节/秒恒速消费，所以第 4 步的节拍必须准，快一点慢一点都不行；</li>
+<li><strong>存进度、进下一集</strong>——每 5 秒把进度写回 <code>/state.json</code>，一集播完自动切下一集，回到第 2 步重新拉流。</li>
+</ol>
+<p>有个容易搞反的点：<strong>服务器不是&quot;等着板子给信号&quot;，它是被动应答方</strong>。它一直监听端口，板子主动来连、主动拉，服务器从不主动找板子。用 <code>ss</code> 看连接状态就很清楚——监听是服务器的，ESTAB 连接是板子发起的。</p>
+<p>这也解释了为什么关掉服务器板子就没声：板子自己没有原料，也不会提前囤一集，而是边拉边播。</p>
+<h2 id="四控制那一路">四、控制那一路</h2>
+<p><img src="/images/alphapi-control-flow.png" alt="控制流程"></p>
+<p>板上按键（A/B/C）和桌面 App 的 HTTP 请求，看起来是两路输入，最后其实汇入同一堆全局变量——所以两边控制的是同一个&quot;第几集、音量、进度&quot;，不会打架。</p>
+<p>按<strong>要不要重连</strong>分成两类：</p>
+<table>
+	<thead>
+			<tr>
+					<th>类型</th>
+					<th>操作</th>
+					<th>做法</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>打断型</td>
+					<td>换集、拖进度条</td>
+					<td>改集号/起点秒数 → 置切换标志 → 当前播放函数立刻返回 → 用新状态重新发 GET</td>
+			</tr>
+			<tr>
+					<td>原地型</td>
+					<td>暂停、调音量</td>
+					<td>只改标志位，不动当前连接；音量在帧间隙插入避免爆音，暂停时持续排空 socket 防止断流</td>
+			</tr>
+	</tbody>
+</table>
+<p>控制动作都放在帧间隙处理——每 6.667ms 喂一帧之间的空档，协作式，不打断播放节拍。</p>
+<p>按键那头还有一堆防抖细节：连续 5 次读到按下（约 30ms）才确认、600ms 事件冷却、起播 2 秒静默期。这些都是被误触教出来的——调试时 C 键就曾在开机瞬间误触发暂停。</p>
+<p>至于进度条为什么&quot;拖动时只预览、松手才发请求&quot;：拖一下发一堆 seek 会把板子淹掉。现在只有松手那一刻才发一次 <code>/seek?sec=N</code>，服务器那边用 ffmpeg 的 <code>-ss</code> 从指定秒起播，板子收到新流后位置自然就对上了。</p>
+<h2 id="五断点续播一个小文件就够">五、断点续播：一个小文件就够</h2>
+<p>续播这件事，最直觉的想法是&quot;去翻运行日志，看看上次播到哪&quot;。这个思路有两个坑：</p>
+<ul>
+<li>日志是给人排障看的纯文本，越写越大，解析它费内存还不可靠；</li>
+<li>ESP32 内存本来就紧张，读一大段文本再拆分，纯属折腾自己。</li>
+</ul>
+<p>所以拆成两个完全不同的东西：</p>
+<ul>
+<li><code>/radio.log</code>：只写不读，给人看；</li>
+<li><code>/state.json</code>：一行结构化 JSON，给程序读，里面就三个数字——集号、音量、已播秒数。</li>
+</ul>
+<p>关键点有三个：</p>
+<ol>
+<li><strong>秒数必须和集号一起存</strong>。只存秒数的话，切集后会串——上一集播到 600 秒，新集一上来也从 600 秒开始，那就乱了。切集时先把秒数清零再落盘。</li>
+<li><strong>不能只在切集时存</strong>。断电随时可能发生，所以播放中每 5 秒自动落盘一次，放在帧间隙写，不影响节拍。最坏情况丢最近 5 秒，但这 5 秒本来就包含在回退的 15 秒里，听感上没损失。</li>
+<li><strong>开机读回后往回退 15 秒</strong>。断电那一刻大概率断在半句话中间，退一点反而更自然。</li>
+</ol>
+<h2 id="六踩过的几个坑">六、踩过的几个坑</h2>
+<p><strong>一次序列化 654 个集名，把板子搞 OOM 了。</strong> 板子内存小，让它一次性返回 654 个名字的 JSON（5.4KB）直接触发 MemoryError，App 那边分集列表一直&quot;加载失败&quot;。改法是板子的接口只回总数，完整清单由 App 经本地代理直接从服务器拿——板子只管播放控制，别让它扛大 JSON。</p>
+<p><strong>漏写一个 <code>global</code>，自动下一集就断流。</strong> 播放循环里重置几个状态变量时没声明 global，变成了局部变量，自动下一集时抛 NameError。这种错静态扫一遍赋值语句就能抓出来，比对着日志猜快得多。</p>
+<p><strong>调试口一连上，播放就停。</strong> 用 <code>mpremote</code> 连 USB 读文件会把板子中断进 REPL，播放循环跟着停，控制端口也就掉了。不是故障，是调试口的特性。所以平时 USB 只供电就行，真要调试，连完记得复位或重新插拔一次。</p>
+<p><strong>App 直连局域网被系统拦。</strong> ad-hoc 签名的 Electron 应用直连局域网会报 <code>EHOSTUNREACH</code>，绕法是主进程内置一个回环代理，界面访问 <code>127.0.0.1</code> 再转发到板子。这也是为什么 App 开着关着都不影响播放——它只是个遥控器。</p>
+<h2 id="七现在的状态">七、现在的状态</h2>
+<p>链路已经缩到最短：<code>服务器转码 → 板子直连拉流 → 协控出声</code>。以前中间还绕着一台机器转码，现在那台已经彻底退出，服务也关停留档了。</p>
+<p>回退秒数写死在常量 <code>RESUME_BACKSEC = 15</code>，落盘间隔是 <code>SAVE_EVERY = 5.0</code>，想调随时改。</p>
+<p>要说还差什么，大概就是&quot;续播精确到集内秒数&quot;这件事已经做完了，暂时没想到非做不可的改进。折腾这类小设备的乐趣就在这儿——把复杂的活分出去，让每一层只干自己擅长的那一点，剩下的就交给它自己跑吧。</p>
+
+    </div>
+    <div class="post-footer">
+      
+    </div>
+  </article>
+
+    </main>
+
+    
+    <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b0698d688efd4c4c8cc7591ad9c9d0e2"}'></script>
+    
+  </body>
+</html>

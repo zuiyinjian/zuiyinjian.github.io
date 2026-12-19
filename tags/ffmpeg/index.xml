@@ -10,9 +10,16 @@
 		
 		
 		
-			<lastBuildDate>Fri, 26 Jun 2026 15:41:26 +0800</lastBuildDate>
+			<lastBuildDate>Sat, 19 Dec 2026 21:14:00 +0800</lastBuildDate>
 		
 			<atom:link href="https://blog.sydrz.com/tags/ffmpeg/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>ESP32-C3 小说机：把解码交给服务器，让小板子只管按节拍喂字节</title>
+				<link>https://blog.sydrz.com/posts/alphapi-novel-player/</link>
+				<pubDate>Sat, 19 Dec 2026 21:14:00 +0800</pubDate>
+				<guid>https://blog.sydrz.com/posts/alphapi-novel-player/</guid>
+				<description>&lt;p&gt;家里有块 AlphaPi 小板子（ESP32-C3），之前折腾过收音机，闲置了一阵。最近想把一套较长的小说音频做成&amp;quot;插上电就自己播&amp;quot;的机器——不依赖电脑、不用打开手机 App，关机断电再上电还能接着上次听。&lt;/p&gt;&#xA;&lt;p&gt;做下来发现，真正要想清楚的不是代码怎么写，而是&lt;strong&gt;谁来干什么活&lt;/strong&gt;。小板子算力小得可怜，硬扛解码必卡；服务器有的是力气，但它不该管播放。把这条线划清楚，后面就顺了。&lt;/p&gt;&#xA;&lt;h2 id=&#34;一最终效果&#34;&gt;一、最终效果&lt;/h2&gt;&#xA;&lt;p&gt;先说结果，免得看一堆原理不知道图什么：&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;板子一上电自动连 Wi-Fi、自动续播，不用开电脑、不用打开我写的控制台；&lt;/li&gt;&#xA;&lt;li&gt;600 多集的有声书，按 A/B 上一集下一集，长按 C 调音量；&lt;/li&gt;&#xA;&lt;li&gt;桌面控制台有个&lt;strong&gt;集内进度条&lt;/strong&gt;，拖到哪就从哪播，松手才发请求；&lt;/li&gt;&#xA;&lt;li&gt;断电再上电，从上次进度&lt;strong&gt;往回退 15 秒&lt;/strong&gt;接着播——正好避开断在半句话中间的尴尬；&lt;/li&gt;&#xA;&lt;li&gt;Mac 关机也照播，播放链路里压根没有电脑这一环。&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;二核心取舍esp32-不解码-mp3&#34;&gt;二、核心取舍：ESP32 不解码 MP3&lt;/h2&gt;&#xA;&lt;p&gt;这是整套设计的关键决定。&lt;/p&gt;&#xA;&lt;p&gt;ESP32-C3 单核 160MHz、内存几百 KB，让它解 MP3 会卡到怀疑人生。所以分工是这样：&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;玩客云（常开的小服务器）&lt;/strong&gt;：存音频文件，装了 ffmpeg，实时把 mp3 转成 &lt;code&gt;24kHz / 8bit 单声道裸 PCM&lt;/code&gt;；&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;ESP32 板子&lt;/strong&gt;：只做网络搬运 + 定时喂字节，完全不解码；&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;N32 协控芯片&lt;/strong&gt;：真正把数字变成声音的角色，恒定速率消费 PCM。&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;裸 PCM 有多朴素？就是采样值一个字节一个字节排着队，没有任何压缩和封装。板子连解析都不用，读到字节直接按节拍送。&lt;/p&gt;&#xA;&lt;p&gt;一开始我还想着把服务器换成性能更强的 x86 机器，实测下来没必要：一台老旧 ARM 玩客云全速转一集只要约 50 秒，相当于 &lt;strong&gt;30 倍实时速度&lt;/strong&gt;，实时播放只用到 3% 的能力。专门为了这 3% 去加装 ffmpeg、多一跳网络，纯属绕远。&lt;/p&gt;&#xA;&lt;h2 id=&#34;三播放主流程&#34;&gt;三、播放主流程&lt;/h2&gt;&#xA;&lt;p&gt;&lt;img src=&#34;https://blog.sydrz.com/images/alphapi-play-flow.png&#34; alt=&#34;播放主流程&#34;&gt;&lt;/p&gt;&#xA;&lt;p&gt;一次完整循环就六步：&lt;/p&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;&lt;strong&gt;开机自启、读小文件&lt;/strong&gt;——板子从 flash 里的 &lt;code&gt;/state.json&lt;/code&gt; 取出集号、音量、已播秒数，秒数回退 15 秒当作起点；&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;板子主动发 GET&lt;/strong&gt;——拼出 &lt;code&gt;/pcm/第N集?ss=起点秒&lt;/code&gt; 这样的地址，向服务器要数据；&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;服务器现转现发&lt;/strong&gt;——收到请求才调 ffmpeg 转码，先攒 0.75 秒缓冲再回包，防止起播卡顿；响应头里带回本集总时长；&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;板子按节拍喂帧&lt;/strong&gt;——攒够缓冲后，每 160 字节打一帧、每 6.667 毫秒喂给协控，每帧还得等对方回 ACK，少收了就重发；&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;协控出声&lt;/strong&gt;——它按 24000 字节/秒恒速消费，所以第 4 步的节拍必须准，快一点慢一点都不行；&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;存进度、进下一集&lt;/strong&gt;——每 5 秒把进度写回 &lt;code&gt;/state.json&lt;/code&gt;，一集播完自动切下一集，回到第 2 步重新拉流。&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;p&gt;有个容易搞反的点：&lt;strong&gt;服务器不是&amp;quot;等着板子给信号&amp;quot;，它是被动应答方&lt;/strong&gt;。它一直监听端口，板子主动来连、主动拉，服务器从不主动找板子。用 &lt;code&gt;ss&lt;/code&gt; 看连接状态就很清楚——监听是服务器的，ESTAB 连接是板子发起的。&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>FFmpeg &#43; Nginx 实现 B 站推流直播</title>
 				<link>https://blog.sydrz.com/posts/nginx-ffmpeg-streaming/</link>
