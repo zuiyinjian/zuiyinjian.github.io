@@ -34,6 +34,11 @@ theme = "hugo-theme-m10c"                       # 使用的主题名称
     name = "我的 B站"
     url = "https://space.bilibili.com/337405147"
 
+  [[params.social]]
+    icon = "brand-github"
+    name = "我的 GitHub"
+    url = "https://github.com/zuiyinjian"
+
 # ============================================
 # 导航菜单配置
 # ============================================
