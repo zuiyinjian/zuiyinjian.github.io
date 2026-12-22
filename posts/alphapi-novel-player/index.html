@@ -36,8 +36,8 @@
 	<meta property="og:locale" content="zh_cn">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
-		<meta property="article:published_time" content="2026-12-19T21:53:00+08:00">
-		<meta property="article:modified_time" content="2026-12-19T21:53:00+08:00">
+		<meta property="article:published_time" content="2026-12-22T20:54:00+08:00">
+		<meta property="article:modified_time" content="2026-12-22T20:54:00+08:00">
 		<meta property="article:tag" content="ESP32">
 		<meta property="article:tag" content="FFmpeg">
 		<meta property="article:tag" content="玩客云">
@@ -137,11 +137,11 @@
       <div class="post-meta">
         <div>
           <svg class="icon icon-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><title>calendar</title><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-          Dec 19, 2026
+          Dec 22, 2026
         </div>
         <div>
           <svg class="icon icon-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><title>clock</title><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-          2 min read
+          3 min read
         </div>
         <div>
           <svg class="icon icon-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><title>tag</title><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
@@ -288,6 +288,40 @@
 <h3 id="这段的收获">这段的收获</h3>
 <p>一是<strong>先量再动手</strong>：没那组诊断计数器，我八成会一直咬着网络不放，南辕北辙地去调 Wi-Fi。二是<strong>协议得看场合</strong>：ACK 流控放在不可靠的链路上是好事，可这条线实测一次都没重发过，它就纯属添堵。技术没有银弹，合不合适才是关键。</p>
 <p>诊断字段我保留下来了（<code>/status</code> 里的 <code>diag</code>），以后再卡能直接读出原因，而且对播放几乎零开销。</p>
+<h3 id="几天后又卡了这回凶手换了">几天后又卡了，这回凶手换了</h3>
+<p>以为这事到此为止，结果没几天，又听它&quot;一卡一卡&quot;了。第一反应是老毛病复发，可诊断计数器一读，傻眼了：<code>ackrt=0</code>、<code>empty=0</code>、<code>bufmin</code> 死死钉在 1920（约 80 毫秒），帧数走得稳稳当当——缓冲这次一口都没断过，跟上一回完全不是一回事。</p>
+<p>再往节拍侧看，问题浮出来了：<code>reset</code> 在涨，而且涨得没规律。高频采 20 秒，<code>reset</code> 从 6 蹦到 18，平均一秒多就摔一次（每次 reset 就是一次超过 40 毫秒的停顿，耳朵正好听出&quot;咯噔&quot;一下）。更有意思的是把这些跳变的间隔记下来，好多都落在 <strong>3.1 秒</strong>附近——正好对上桌面控制台每 3 秒轮询一次 <code>/status</code>。</p>
+<p>做了个最朴素的对照：静置 20 秒、一个请求都不发，<code>reset</code> 只涨 2 次，<code>lag</code> 回落到 3.0% 的基线；同样 20 秒、带着密集请求，涨 12 次。卡顿跟 HTTP 请求强相关，跟缓冲、Wi-Fi、服务器转码统统无关（顺手测了服务器吐 PCM，371 KB/s，十几倍实时，压根不是瓶颈）。</p>
+<p>真凶藏在板子回 HTTP 的那几行里。桌面 App 要读状态、读分集列表，板子为了把几 KB 的响应稳稳发完，会临时把 socket 切成阻塞、<code>sendall</code> 发，最长给 2 秒超时。可板子是单线程协作式循环，每 6.667 毫秒得给协控喂一帧，只能在帧与帧的缝里顺手处理 HTTP。只要某次 <code>sendall</code> 碰上对端收得慢，主循环就卡那么几十毫秒，帧节拍被顶掉，直接触发 <code>reset</code> 重对齐、丢了相位。</p>
+<p>改法是把这段阻塞发送彻底拆成非阻塞的分块状态机：响应先备好，每帧间隙最多发 512 字节，发完就关，发不出去记一笔、下回接着来，绝不原地干等。板子自己按帧推进，HTTP 请求被摊到缝隙里慢慢做完，谁也不耽误谁。</p>
+<table>
+	<thead>
+			<tr>
+					<th>场景</th>
+					<th>修复前 <code>reset</code>（&gt;40ms 停顿）</th>
+					<th>修复后</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>高频请求 20 秒</td>
+					<td>+12</td>
+					<td><strong>+0</strong></td>
+			</tr>
+			<tr>
+					<td>静置 20 秒（仅 App 轮询）</td>
+					<td>+2</td>
+					<td><strong>+0</strong></td>
+			</tr>
+			<tr>
+					<td><code>lag</code> 率</td>
+					<td>7.1%</td>
+					<td>2.9%（回到基线）</td>
+			</tr>
+	</tbody>
+</table>
+<p><code>empty=0</code>、<code>bufmin=1920</code>、<code>ackrt=0</code> 全程不动，HTTP 控制响应 23~53 毫秒，桌面 App 遥控照常灵。</p>
+<p>两回卡顿，一个是串口等 ACK，一个是 HTTP 阻塞发送，<strong>入口不同，病根却是一类</strong>：协作式单线程里，但凡有一处敢阻塞，就够把 6.667 毫秒的帧预算顶穿。头一回只治了串口那处，这回索性把 HTTP 也一并 non-blocking 了，才算真干净。</p>
 <h2 id="七踩过的几个坑">七、踩过的几个坑</h2>
 <p><strong>暂停一会，回来发现自动跳了下一集。</strong> 这个 bug 挺有意思，是两块设计各自&quot;合理&quot;凑到一起才出的。服务器那边是全速转码——一集 26 分钟的音频约 50 秒就全发完了；板子这边暂停时却在&quot;勤快地&quot;排空 socket（把发来的数据 <code>recv</code> 掉丢弃），还顺手把缓冲区里没播的数据也清了。结果就是：你暂停一小会，socket 就被读到&quot;结束&quot;了；等你按继续，<code>readinto</code> 返回 0，程序以为&quot;这集播完了&quot;，自动切下一集。</p>
 <p>改法是反过来——暂停时<strong>只停发声音，数据一点不读、一点不丢</strong>。TCP 缓冲满了服务器自然就暂停发送了，根本不需要主动排空。恢复时重新对齐节拍，从暂停点无缝接着播。实测暂停 60 秒（远超服务端发完一集的时间）后恢复，仍停在同一集、进度从暂停处接着走，服务端也没有多起 ffmpeg 进程。</p>
@@ -297,7 +331,7 @@
 <p><strong>调试口一连上，播放就停。</strong> 用 <code>mpremote</code> 连 USB 读文件会把板子中断进 REPL，播放循环跟着停，控制端口也就掉了。不是故障，是调试口的特性。所以平时 USB 只供电就行，真要调试，连完记得复位或重新插拔一次。</p>
 <p><strong>App 直连局域网被系统拦。</strong> ad-hoc 签名的 Electron 应用直连局域网会报 <code>EHOSTUNREACH</code>，绕法是主进程内置一个回环代理，界面访问 <code>127.0.0.1</code> 再转发到板子。这也是为什么 App 开着关着都不影响播放——它只是个遥控器。</p>
 <h2 id="八现在的状态">八、现在的状态</h2>
-<p>链路已经缩到最短：<code>服务器转码 → 板子直连拉流 → 协控出声</code>。以前中间还绕着一台机器转码，现在那台已经彻底退出，服务也关停留档了。播放卡顿和暂停跳集都按上面那套方法解决了，目前稳定运行。</p>
+<p>链路已经缩到最短：<code>服务器转码 → 板子直连拉流 → 协控出声</code>。以前中间还绕着一台机器转码，现在那台已经彻底退出，服务也关停留档了。播放卡顿前后治了两回（等 ACK、HTTP 阻塞发送）、暂停跳集也按上面那套方法解决了，目前稳定运行。</p>
 <p>几个想调就能调的常量：<code>RESUME_BACKSEC = 15</code>（续播回退秒数）、<code>SAVE_EVERY = 5.0</code>（进度落盘间隔）、<code>bufmin/lag/reset</code>（诊断字段，在 <code>/status</code> 的 <code>diag</code> 里实时看）。</p>
 <p>折腾这类小设备的乐趣就在这儿——把复杂的活分出去，让每一层只干自己擅长的那一点；出了问题不靠猜，靠数据把它揪出来。剩下的就交给它自己跑吧。</p>
 <p>小朋友不用再等大人帮忙点开 App，摁下电源就有故事听；那块差点一直在抽屉里吃灰的小板子，总算派上了用场。</p>
