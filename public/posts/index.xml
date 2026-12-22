@@ -10,13 +10,13 @@
 		
 		
 		
-			<lastBuildDate>Sat, 19 Dec 2026 21:53:00 +0800</lastBuildDate>
+			<lastBuildDate>Tue, 22 Dec 2026 20:54:00 +0800</lastBuildDate>
 		
 			<atom:link href="https://blog.sydrz.com/posts/index.xml" rel="self" type="application/rss+xml" />
 			<item>
 				<title>抽屉里吃灰好久的小板子，我拿它给娃做了台小说机</title>
 				<link>https://blog.sydrz.com/posts/alphapi-novel-player/</link>
-				<pubDate>Sat, 19 Dec 2026 21:53:00 +0800</pubDate>
+				<pubDate>Tue, 22 Dec 2026 20:54:00 +0800</pubDate>
 				<guid>https://blog.sydrz.com/posts/alphapi-novel-player/</guid>
 				<description>&lt;p&gt;抽屉里有块 AlphaPi STEM 小板子，吃灰好久了。黑乎乎的，巴掌大，正面是 A/B/C 三个按键和一块 5×5 红色点阵，背面印着「CODING ROBOTICS KIT」和一个 ON/OFF 开关，主控是 ESP32-C3。当初给小朋友报编程课，教材里附的它；课上完，拿去折腾过一回收音机，之后就一直搁在抽屉里。&lt;/p&gt;&#xA;&lt;p&gt;最近小朋友迷上了一套长篇有声小说，总不能每回都大人帮着开手机、点 App。于是打起这块旧板子的主意：把它改造成一台&lt;strong&gt;插上电就自己播&lt;/strong&gt;的小说机——不用开电脑、不用开 App，断电再上电还能接着上次听。闲着也是闲着，正好废物利用一下。&lt;/p&gt;&#xA;&lt;p&gt;真做下来发现，要想清楚的不是代码怎么写，而是&lt;strong&gt;谁来干什么活&lt;/strong&gt;。小板子算力小得可怜，硬扛解码必卡；服务器有的是力气，但它不该管播放。把这条线划清楚，后面就顺了。&lt;/p&gt;&#xA;&lt;h2 id=&#34;一最终效果&#34;&gt;一、最终效果&lt;/h2&gt;&#xA;&lt;p&gt;先说结果，免得看一堆原理不知道图什么：&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;板子一上电自动连 Wi-Fi、自动续播，不用开电脑、不用打开我写的控制台；&lt;/li&gt;&#xA;&lt;li&gt;600 多集的有声书，按 A/B 上一集下一集，长按 C 调音量；&lt;/li&gt;&#xA;&lt;li&gt;桌面控制台有个&lt;strong&gt;集内进度条&lt;/strong&gt;，拖到哪就从哪播，松手才发请求；&lt;/li&gt;&#xA;&lt;li&gt;断电再上电，从上次进度&lt;strong&gt;往回退 15 秒&lt;/strong&gt;接着播——正好避开断在半句话中间的尴尬；&lt;/li&gt;&#xA;&lt;li&gt;Mac 关机也照播，播放链路里压根没有电脑这一环。&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;二最关键的一个决定不让-esp32-解-mp3&#34;&gt;二、最关键的一个决定：不让 ESP32 解 MP3&lt;/h2&gt;&#xA;&lt;p&gt;先得认识一下这块板子：它里头其实是&lt;strong&gt;两颗芯片&lt;/strong&gt;——一颗 ESP32-C3 管联网和跑逻辑，另一颗国产 N32 协控专门管出声和那块 5×5 点阵，两颗靠串口连着。所以要放音，得由 C3 把音频按节拍一点点喂给 N32。&lt;/p&gt;&#xA;&lt;p&gt;麻烦就在这儿：C3 那点算力，一边连 Wi-Fi 拉流、一边解 MP3、一边还得掐着点喂，必卡。干脆把解码这活儿整个甩给服务器，分工是这样：&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;玩客云（常开的小服务器）&lt;/strong&gt;：存音频文件，装了 ffmpeg，实时把 mp3 转成 &lt;code&gt;24kHz / 8bit 单声道裸 PCM&lt;/code&gt;；&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;ESP32-C3&lt;/strong&gt;：只做网络搬运 + 定时喂字节，完全不解码；&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;N32 协控&lt;/strong&gt;：真正把数字变成声音的角色，恒定速率消费 PCM。&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;裸 PCM 有多朴素？就是采样值一个字节一个字节排着队，没有任何压缩和封装。板子连解析都不用，读到字节直接按节拍送。&lt;/p&gt;</description>
 			</item>
